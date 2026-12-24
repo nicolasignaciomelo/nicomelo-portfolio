@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nicolás Ignacio Melo — Director y director de fotografía</title>
-  <meta name="description" content="Portafolio de Nicolás Ignacio Melo para su solicitud al INSAS: narrativa y documental, estudios de luz, piezas comerciales y musicales, CV y contacto.">
+  <meta name="description" content="Reel y portafolio de Nicolás Ignacio Melo para su solicitud al INSAS: narrativa, comerciales y branded content, CV y contacto.">
   <meta name="author" content="Nicolás Ignacio Melo">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070708">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="nicomelo.com">
   <meta property="og:title" content="Nicolás Ignacio Melo — Director y director de fotografía">
-  <meta property="og:description" content="Portafolio de Nicolás Ignacio Melo para su solicitud al INSAS: narrativa y documental, estudios de luz, piezas comerciales y musicales, CV y contacto.">
+  <meta property="og:description" content="Reel y portafolio de Nicolás Ignacio Melo para su solicitud al INSAS: narrativa, comerciales y branded content, CV y contacto.">
   <meta property="og:url" content="https://nicomelo.com/">
   <meta property="og:locale" content="es_ES">
   <meta property="og:locale:alternate" content="fr_FR">
@@ -35,6 +35,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
 
     html {
       scroll-behavior: smooth;
@@ -55,7 +56,8 @@
     }
 
     h1, h2, h3, p { margin: 0; }
-    ul { margin: 0; padding: 0; }
+    ul, dl, dd { margin: 0; padding: 0; }
+    ul { list-style: none; }
     a { color: inherit; }
     img, iframe { max-width: 100%; }
 
@@ -66,7 +68,9 @@
       outline-offset: 3px;
       border-radius: 6px;
     }
-    .btn:focus-visible, .lang button:focus-visible { border-radius: 999px; }
+    .btn:focus-visible, .lang button:focus-visible, .filter:focus-visible, .copy-btn:focus-visible {
+      border-radius: 999px;
+    }
 
     .container {
       width: min(var(--container), calc(100% - 2.5rem));
@@ -112,6 +116,7 @@
       stroke-linejoin: round;
       vertical-align: -.14em;
     }
+    .icon--fill { fill: currentColor; stroke: none; }
 
     .skip {
       position: absolute;
@@ -301,25 +306,19 @@
 
     .btn--sm { padding: .72rem 1.15rem; font-size: .82rem; }
 
-    /* Hero */
+    /* Hero con reel */
     .hero {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: calc(100vh - 7.5rem);
-      min-height: calc(100svh - 7.5rem);
-      padding-block: clamp(2.5rem, 5vw, 4.5rem) 2rem;
+      padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(2.25rem, 4.5vw, 3.25rem);
     }
 
     .hero__inner {
       display: flex;
       flex-direction: column;
       align-items: center;
-      max-width: 56rem;
       text-align: center;
     }
 
-    .hero .pill { margin-bottom: 1.6rem; }
+    .hero .pill { margin-bottom: 1.15rem; }
 
     .hero__title {
       font-weight: 700;
@@ -329,23 +328,132 @@
 
     .hero__name {
       display: block;
-      font-size: clamp(2.5rem, 6.8vw, 5rem);
+      font-size: clamp(2.35rem, 5.4vw, 4.25rem);
       line-height: 1.02;
     }
 
     .hero__role {
       display: block;
-      margin-top: .45rem;
+      margin-top: .35rem;
       color: var(--muted);
-      font-size: clamp(1.2rem, 2.8vw, 2.05rem);
+      font-size: clamp(1.1rem, 2.2vw, 1.6rem);
       font-weight: 600;
       line-height: 1.15;
       letter-spacing: -.025em;
     }
 
+    .reel {
+      position: relative;
+      width: 100%;
+      max-width: 64rem;
+      aspect-ratio: 16 / 9;
+      margin-top: clamp(1.5rem, 3vw, 2.25rem);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: radial-gradient(110% 130% at 50% 0%, #202024 0%, #131315 58%, #0d0d0f 100%);
+      box-shadow: 0 30px 80px -40px rgba(227, 176, 92, .35);
+    }
+
+    .reel__facade {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .reel__poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .8s var(--ease);
+    }
+
+    .reel__facade:hover .reel__poster { transform: scale(1.025); }
+
+    .reel__shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7, 7, 8, .62), rgba(7, 7, 8, .05) 55%, rgba(7, 7, 8, .22));
+      transition: opacity .3s ease;
+    }
+
+    .reel__facade:hover .reel__shade { opacity: .85; }
+
+    .reel__badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      display: inline-flex;
+      align-items: center;
+      padding: .4rem .7rem;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 999px;
+      background: rgba(7, 7, 8, .62);
+      color: #f4f4f5;
+      font-size: .64rem;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .reel__play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: grid;
+      place-items: center;
+      width: 5rem;
+      height: 5rem;
+      border: 1px solid rgba(255, 255, 255, .55);
+      border-radius: 50%;
+      background: rgba(7, 7, 8, .5);
+      color: #fff;
+      transform: translate(-50%, -50%);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      transition: transform .3s var(--ease), background-color .3s ease, border-color .3s ease, color .3s ease;
+    }
+
+    .reel__play .icon { width: 1.55rem; height: 1.55rem; margin-left: .18rem; }
+
+    .reel__facade:hover .reel__play {
+      transform: translate(-50%, -50%) scale(1.06);
+      background: #fafafa;
+      border-color: #fafafa;
+      color: #09090b;
+    }
+
+    .reel__facade:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+
+    .reel iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+    }
+
     .hero__lead {
       max-width: 42rem;
-      margin-top: 1.6rem;
+      margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
       color: var(--muted);
       font-size: clamp(1rem, 1.35vw, 1.125rem);
       line-height: 1.75;
@@ -356,7 +464,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: .75rem;
-      margin-top: 2rem;
+      margin-top: 1.6rem;
     }
 
     .scroll-cue {
@@ -364,7 +472,7 @@
       flex-direction: column;
       align-items: center;
       gap: .55rem;
-      margin-top: clamp(2.5rem, 5.5vh, 4rem);
+      margin-top: clamp(1.75rem, 4vh, 2.75rem);
       color: #71717a;
       font-size: .62rem;
       letter-spacing: .18em;
@@ -378,7 +486,7 @@
       position: relative;
       display: block;
       width: 1px;
-      height: 2.5rem;
+      height: 2.25rem;
       overflow: hidden;
       background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, .28));
     }
@@ -397,14 +505,14 @@
     @keyframes scroll-dot {
       0% { transform: translateY(-1rem); opacity: 0; }
       25% { opacity: 1; }
-      100% { transform: translateY(2.5rem); opacity: 0; }
+      100% { transform: translateY(2.25rem); opacity: 0; }
     }
 
     /* Secciones */
     .section { padding-block: clamp(4rem, 8vw, 6.5rem); }
 
     .section__head {
-      max-width: 44rem;
+      max-width: 46rem;
       margin: 0 auto clamp(2.25rem, 4vw, 3rem);
       text-align: center;
     }
@@ -419,11 +527,43 @@
     }
 
     .section__desc {
-      max-width: 40rem;
+      max-width: 42rem;
       margin: .9rem auto 0;
       color: var(--muted);
       font-size: 1rem;
       line-height: 1.7;
+    }
+
+    /* Filtros de trabajos */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .5rem;
+      margin-bottom: clamp(2rem, 4vw, 2.75rem);
+    }
+
+    .filter {
+      padding: .55rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .03);
+      color: var(--muted);
+      font: inherit;
+      font-size: .8rem;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+    }
+
+    .filter:hover { color: #fff; border-color: var(--line-strong); }
+
+    .filter[aria-pressed="true"],
+    .filter[aria-pressed="true"]:hover {
+      background: #fafafa;
+      border-color: #fafafa;
+      color: #09090b;
     }
 
     /* Trabajos y marcadores de video */
@@ -542,16 +682,22 @@
       background: #000;
     }
 
-    .work__body { padding: 1.05rem .35rem .3rem; }
-
-    .work__head {
+    .work__body {
       display: flex;
-      align-items: baseline;
+      flex: 1;
+      flex-direction: column;
+      padding: 1.05rem .35rem .35rem;
+    }
+
+    .work__top {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
       gap: 1rem;
     }
 
     .work h3 {
+      margin-top: .55rem;
       font-size: clamp(1.05rem, 1.5vw, 1.18rem);
       font-weight: 600;
       line-height: 1.3;
@@ -565,20 +711,6 @@
       font-size: .7rem;
       letter-spacing: .06em;
       font-variant-numeric: tabular-nums;
-    }
-
-    .work__desc {
-      margin-top: .45rem;
-      color: var(--muted);
-      font-size: .9rem;
-      line-height: 1.65;
-    }
-
-    .work__chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .4rem;
-      margin-top: .9rem;
     }
 
     .chip {
@@ -595,10 +727,55 @@
       letter-spacing: .01em;
     }
 
+    .chip--cat {
+      border-color: rgba(227, 176, 92, .28);
+      background: rgba(227, 176, 92, .1);
+      color: #f4f4f5;
+    }
+
+    .work__details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .work__detail {
+      grid-column: 1 / -1;
+      min-width: 0;
+      padding: .8rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .work__detail--half { grid-column: auto; }
+
+    .work__detail--half:nth-of-type(2) {
+      padding-left: 1rem;
+      border-left: 1px solid var(--line);
+    }
+
+    .work__detail:last-child { border-bottom: 0; }
+
+    .work__detail dt {
+      color: var(--dim);
+      font-size: .62rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .work__detail dd {
+      margin-top: .32rem;
+      color: #d4d4d8;
+      font-size: .86rem;
+      line-height: 1.6;
+    }
+
     /* CV y contacto */
     .cards {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
       gap: clamp(1.1rem, 2.2vw, 1.75rem);
       align-items: stretch;
     }
@@ -635,7 +812,6 @@
     .facts {
       width: 100%;
       margin-top: 1.35rem;
-      list-style: none;
       border-top: 1px solid var(--line);
     }
 
@@ -663,27 +839,97 @@
 
     .card .btn { margin-top: 1.5rem; }
 
-    .contact-mail {
-      display: inline-block;
-      max-width: 100%;
-      margin-top: 1rem;
-      color: #fafafa;
-      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+    .contact-list {
+      width: 100%;
+      margin-top: 1.35rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      padding: .85rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-item:last-child { border-bottom: 0; }
+
+    .contact-item__icon {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 2.1rem;
+      height: 2.1rem;
+      border: 1px solid var(--line);
+      border-radius: .7rem;
+      background: rgba(255, 255, 255, .03);
+      color: var(--accent);
+      font-size: .95rem;
+    }
+
+    .contact-item__body { flex: 1; min-width: 0; }
+
+    .contact-item__label {
+      display: block;
+      color: var(--dim);
+      font-size: .62rem;
       font-weight: 600;
       line-height: 1.3;
-      letter-spacing: -.02em;
-      text-decoration: underline;
-      text-decoration-color: rgba(227, 176, 92, .55);
-      text-decoration-thickness: 1px;
-      text-underline-offset: .22em;
-      overflow-wrap: anywhere;
-      transition: color .2s ease, text-decoration-color .2s ease;
+      letter-spacing: .12em;
+      text-transform: uppercase;
     }
-    .contact-mail:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+    .contact-item__value {
+      display: inline-block;
+      margin-top: .2rem;
+      color: #f4f4f5;
+      font-size: .92rem;
+      font-weight: 500;
+      line-height: 1.4;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      transition: color .2s ease;
+    }
+    .contact-item__value:hover { color: var(--accent); }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      gap: .35rem;
+      min-height: 2.2rem;
+      padding: .42rem .65rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .03);
+      color: #d4d4d8;
+      font: inherit;
+      font-size: .68rem;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, .06);
+      border-color: var(--line-strong);
+      color: #fff;
+    }
+
+    .copy-btn .icon { width: 1em; height: 1em; }
+    .copy-btn--icon {
+      min-width: 2.2rem;
+      padding: .4rem;
+      border-radius: 50%;
+    }
 
     .contact-note {
       margin: auto 0 0;
-      padding-top: 1.5rem;
+      padding-top: 1.35rem;
       color: var(--dim);
       font-size: .82rem;
       line-height: 1.6;
@@ -691,11 +937,29 @@
 
     /* Pie */
     .site-footer {
-      padding-block: 1.8rem;
+      padding-block: 1.9rem 2.1rem;
       border-top: 1px solid var(--line);
       color: var(--dim);
       font-size: .78rem;
       text-align: center;
+    }
+
+    .footer__links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      row-gap: .5rem;
+      margin-bottom: .9rem;
+      font-size: .82rem;
+    }
+
+    .footer__item { display: inline-flex; align-items: center; gap: .35rem; }
+
+    .footer__item + .footer__item::before {
+      content: "·";
+      margin-inline: .8rem;
+      color: #52525b;
     }
 
     .site-footer a {
@@ -706,7 +970,26 @@
     }
     .site-footer a:hover { color: #fff; border-color: rgba(227, 176, 92, .6); }
 
+    .footer__base { margin: 0; }
     .sep { margin-inline: .35em; color: #52525b; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      z-index: 70;
+      max-width: calc(100% - 2rem);
+      padding: .7rem 1.1rem;
+      border-radius: 999px;
+      background: #fafafa;
+      color: #09090b;
+      font-size: .82rem;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+      transform: translateX(-50%);
+    }
 
     @media (min-width: 900px) {
       .header-inner { grid-template-columns: 1fr auto 1fr; }
@@ -721,11 +1004,31 @@
       .works { grid-template-columns: 1fr; }
     }
 
+    @media (max-width: 560px) {
+      .work__details { grid-template-columns: 1fr; }
+      .work__detail--half { grid-column: 1 / -1; }
+      .work__detail--half:nth-of-type(2) {
+        padding-left: 0;
+        border-left: 0;
+      }
+    }
+
     @media (max-width: 520px) {
       .container { width: calc(100% - 2rem); }
       .embed__hint { display: none; }
       .work__body { padding: 1rem .25rem .25rem; }
       .card { padding: 1.35rem; }
+      .reel { border-radius: 14px; }
+      .reel__badge { top: .65rem; left: .65rem; padding: .3rem .55rem; font-size: .58rem; }
+      .reel__play { width: 4rem; height: 4rem; }
+      .reel__play .icon { width: 1.25rem; height: 1.25rem; }
+      .contact-item { gap: .65rem; }
+      .contact-item__icon { width: 1.9rem; height: 1.9rem; }
+      .contact-item__value { font-size: .88rem; }
+      .copy-btn { padding: .45rem; border-radius: 50%; }
+      .copy-btn__text { display: none; }
+      .footer__links { gap: .35rem 1rem; }
+      .footer__item + .footer__item::before { content: none; }
     }
 
     @media (max-width: 480px) {
@@ -745,17 +1048,23 @@
         animation: none !important;
       }
       .work:hover, .btn:hover { transform: none; }
+      .reel__facade:hover .reel__poster { transform: none; }
+      .reel__facade:hover .reel__play { transform: translate(-50%, -50%); }
       .scroll-cue__line::after { opacity: 0; }
     }
 
     @media print {
-      .bg-grid, .site-nav, .lang, .scroll-cue { display: none !important; }
+      .bg-grid, .site-nav, .lang, .scroll-cue, .filter-bar, .copy-btn, .toast { display: none !important; }
       .site-header { padding-block: 0 1rem; }
       .section { padding-block: 1.5rem; }
       .work, .card { break-inside: avoid; }
     }
   </style>
-  <noscript><style>.lang { display: none; }</style></noscript>
+  <noscript>
+    <style>
+      .lang, .reel__facade, .filter-bar, .copy-btn { display: none; }
+    </style>
+  </noscript>
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -764,15 +1073,6 @@
     <symbol id="i-film" viewBox="0 0 24 24">
       <rect x="3" y="5" width="18" height="14" rx="2"/>
       <path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>
-    </symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="4"/>
-      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-    </symbol>
-    <symbol id="i-music" viewBox="0 0 24 24">
-      <path d="M9 18V5l12-2v13"/>
-      <circle cx="6" cy="18" r="3"/>
-      <circle cx="18" cy="16" r="3"/>
     </symbol>
     <symbol id="i-file" viewBox="0 0 24 24">
       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -789,6 +1089,26 @@
       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
       <path d="m7 10 5 5 5-5M12 15V3"/>
     </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="14" height="14" rx="2"/>
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24">
+      <rect x="2" y="2" width="20" height="20" rx="5"/>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+      <path d="M17.5 6.5h.01"/>
+    </symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+      <rect x="2" y="9" width="4" height="12"/>
+      <circle cx="4" cy="4" r="2"/>
+    </symbol>
   </svg>
 
   <a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
@@ -801,9 +1121,8 @@
       </a>
 
       <nav class="site-nav" aria-label="Secciones" data-i18n-aria-label="nav.label">
-        <a href="#narrativa" data-i18n="nav.work">Narrativa</a>
-        <a href="#luz" data-i18n="nav.light">Luz</a>
-        <a href="#comercial" data-i18n="nav.commercial">Comercial</a>
+        <a href="#inicio" data-i18n="nav.reel">Reel</a>
+        <a href="#trabajos" data-i18n="nav.works">Trabajos</a>
         <a href="#cv" data-i18n="nav.cv">CV / Contacto</a>
       </nav>
 
@@ -827,33 +1146,54 @@
           <span class="hero__role" data-i18n="hero.role">Director y director de fotografía</span>
         </h1>
 
-        <p class="hero__lead" data-i18n="hero.lead">Una selección de trabajos de narrativa, documental, estudios de luz y piezas comerciales y musicales, reunida para mi candidatura al INSAS (Bruselas).</p>
+        <div class="reel" id="reel" data-embed="https://www.youtube-nocookie.com/embed/Z9Kmcygf31g?rel=0&amp;modestbranding=1">
+          <button class="reel__facade" type="button" aria-label="Reproducir reel" data-i18n-aria-label="reel.play">
+            <img class="reel__poster" src="https://i.ytimg.com/vi/Z9Kmcygf31g/maxresdefault.jpg" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+            <span class="reel__shade" aria-hidden="true"></span>
+            <span class="reel__badge" data-i18n="reel.badge">Reel 2026</span>
+            <span class="reel__play" aria-hidden="true">
+              <svg class="icon icon--fill" aria-hidden="true"><use href="#i-play"/></svg>
+            </span>
+          </button>
+          <noscript>
+            <iframe src="https://www.youtube-nocookie.com/embed/Z9Kmcygf31g?rel=0&amp;modestbranding=1" title="Reel 2026 — Nicolás Ignacio Melo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </noscript>
+        </div>
+
+        <p class="hero__lead" data-i18n="hero.lead">Dirección y fotografía. Reel y selección de trabajos entre narrativa, comerciales y branded content para mi candidatura al INSAS (Bruselas).</p>
 
         <div class="hero__actions">
-          <a class="btn btn--light" href="#narrativa">
+          <a class="btn btn--light" href="#trabajos">
             <span data-i18n="hero.cta1">Ver trabajos</span>
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
           </a>
           <a class="btn btn--ghost" href="#cv" data-i18n="hero.cta2">CV y contacto</a>
         </div>
 
-        <a class="scroll-cue" href="#narrativa">
+        <a class="scroll-cue" href="#trabajos">
           <span class="scroll-cue__line" aria-hidden="true"></span>
           <span data-i18n="hero.scroll">Desliza</span>
         </a>
       </div>
     </section>
 
-    <section class="section" id="narrativa" aria-labelledby="narrativa-title">
+    <section class="section" id="trabajos" aria-labelledby="trabajos-title">
       <div class="container">
         <header class="section__head">
           <p class="pill">
             <svg class="icon" aria-hidden="true"><use href="#i-film"/></svg>
-            <span data-i18n="s1.badge">01 — Trabajo narrativo</span>
+            <span data-i18n="s1.badge">01 — Portafolio</span>
           </p>
-          <h2 id="narrativa-title" data-i18n="s1.title">Narrativa / Documental</h2>
-          <p class="section__desc" data-i18n="s1.desc">Ficción breve y documental. Piezas donde la mirada, el encuadre y el montaje construyen la historia.</p>
+          <h2 id="trabajos-title" data-i18n="s1.title">Trabajos seleccionados</h2>
+          <p class="section__desc" data-i18n="s1.desc">Narrativa, comerciales y branded content. Filtra por categoría y explora el rol, la ficha técnica, el reto y la decisión visual de cada pieza.</p>
         </header>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar trabajos" data-i18n-aria-label="works.filterLabel">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true" data-i18n="filter.all">Todo</button>
+          <button class="filter" type="button" data-filter="narrativa" aria-pressed="false" data-i18n="filter.narrativa">Narrativa</button>
+          <button class="filter" type="button" data-filter="comerciales" aria-pressed="false" data-i18n="filter.comerciales">Comerciales</button>
+          <button class="filter" type="button" data-filter="branded" aria-pressed="false" data-i18n="filter.branded">Branded Content</button>
+        </div>
 
         <!-- Videos: cada .embed es un marcador de posición 16:9. Para publicar una pieza,
              sustituye todo el <div class="embed">…</div> por un iframe de Vimeo o YouTube:
@@ -862,141 +1202,201 @@
              YouTube: https://www.youtube-nocookie.com/embed/ID — más detalles en README.md. -->
 
         <div class="works">
-          <article class="work">
+          <article class="work" data-category="narrativa">
             <div class="embed" role="img" aria-label="Marcador de posición para un video de Vimeo o YouTube" data-i18n-aria-label="embed.label">
               <span class="embed__tag" data-i18n="embed.tag">Vimeo / YouTube</span>
               <span class="embed__play" aria-hidden="true"></span>
               <span class="embed__hint" data-i18n="embed.hint">Incrustar video</span>
             </div>
             <div class="work__body">
-              <div class="work__head">
-                <h3 data-i18n="w1.title">Ficción — pieza breve</h3>
+              <div class="work__top">
+                <span class="chip chip--cat" data-i18n="cat.narrativa">Narrativa</span>
                 <span class="work__index" aria-hidden="true">#01</span>
               </div>
-              <p class="work__desc" data-i18n="w1.desc">Ejercicio de puesta en escena y ritmo: espacio, tensión y silencio.</p>
-              <div class="work__chips">
-                <span class="chip" data-i18n="w1.meta">Narrativa · pieza breve</span>
-              </div>
+              <h3 data-i18n="w1.title">Ficción — pieza breve</h3>
+              <dl class="work__details">
+                <div class="work__detail work__detail--half">
+                  <dt data-i18n="field.role">Rol</dt>
+                  <dd data-i18n="role.director">Dirección y fotografía</dd>
+                </div>
+                <div class="work__detail work__detail--half">
+                  <dt data-i18n="field.specs">Ficha técnica</dt>
+                  <dd data-i18n="specs.digital">Digital · 16:9 · Color</dd>
+                </div>
+                <div class="work__detail">
+                  <dt data-i18n="field.brief">Reto / brief</dt>
+                  <dd data-i18n="w1.brief">Sostener la tensión dramática en un único espacio y con dos personajes.</dd>
+                </div>
+                <div class="work__detail">
+                  <dt data-i18n="field.visual">Decisión visual</dt>
+                  <dd data-i18n="w1.visual">Cámara en mano contenida, luz natural y encuadres cerrados que aíslan a los personajes.</dd>
+                </div>
+              </dl>
             </div>
           </article>
 
-          <article class="work">
+          <article class="work" data-category="narrativa">
             <div class="embed" role="img" aria-label="Marcador de posición para un video de Vimeo o YouTube" data-i18n-aria-label="embed.label">
               <span class="embed__tag" data-i18n="embed.tag">Vimeo / YouTube</span>
               <span class="embed__play" aria-hidden="true"></span>
               <span class="embed__hint" data-i18n="embed.hint">Incrustar video</span>
             </div>
             <div class="work__body">
-              <div class="work__head">
-                <h3 data-i18n="w2.title">Documental — retrato</h3>
+              <div class="work__top">
+                <span class="chip chip--cat" data-i18n="cat.narrativa">Narrativa</span>
                 <span class="work__index" aria-hidden="true">#02</span>
               </div>
-              <p class="work__desc" data-i18n="w2.desc">Aproximación íntima a un personaje y su entorno, con luz natural y montaje de observación.</p>
-              <div class="work__chips">
-                <span class="chip" data-i18n="w2.meta">Documental · retrato</span>
-              </div>
+              <h3 data-i18n="w2.title">Documental — retrato</h3>
+              <dl class="work__details">
+                <div class="work__detail work__detail--half">
+                  <dt data-i18n="field.role">Rol</dt>
+                  <dd data-i18n="role.director">Dirección y fotografía</dd>
+                </div>
+                <div class="work__detail work__detail--half">
+                  <dt data-i18n="field.specs">Ficha técnica</dt>
+                  <dd data-i18n="specs.digital">Digital · 16:9 · Color</dd>
+                </div>
+                <div class="work__detail">
+                  <dt data-i18n="field.brief">Reto / brief</dt>
+                  <dd data-i18n="w2.brief">Retratar a una persona sin guion, dejando que su entorno hable por ella.</dd>
+                </div>
+                <div class="work__detail">
+                  <dt data-i18n="field.visual">Decisión visual</dt>
+                  <dd data-i18n="w2.visual">Planos de observación, luz natural y un montaje que respira con el personaje.</dd>
+                </div>
+              </dl>
             </div>
           </article>
-        </div>
-      </div>
-    </section>
 
-    <section class="section" id="luz" aria-labelledby="luz-title">
-      <div class="container">
-        <header class="section__head">
-          <p class="pill">
-            <svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>
-            <span data-i18n="s2.badge">02 — Ejercicios de luz</span>
-          </p>
-          <h2 id="luz-title" data-i18n="s2.title">Estudios de luz</h2>
-          <p class="section__desc" data-i18n="s2.desc">Ejercicios de iluminación: natural, artificial, contraste y color. La luz como herramienta narrativa.</p>
-        </header>
-
-        <div class="works">
-          <article class="work">
+          <article class="work" data-category="comerciales">
             <div class="embed" role="img" aria-label="Marcador de posición para un video de Vimeo o YouTube" data-i18n-aria-label="embed.label">
               <span class="embed__tag" data-i18n="embed.tag">Vimeo / YouTube</span>
               <span class="embed__play" aria-hidden="true"></span>
               <span class="embed__hint" data-i18n="embed.hint">Incrustar video</span>
             </div>
             <div class="work__body">
-              <div class="work__head">
-                <h3 data-i18n="w3.title">Luz natural — interior</h3>
+              <div class="work__top">
+                <span class="chip chip--cat" data-i18n="cat.comerciales">Comerciales</span>
                 <span class="work__index" aria-hidden="true">#03</span>
               </div>
-              <p class="work__desc" data-i18n="w3.desc">Ventanas, rebotes y sombra: dirigir la luz existente sin modificarla.</p>
-              <div class="work__chips">
-                <span class="chip" data-i18n="w3.meta">Luz natural · interior</span>
-              </div>
+              <h3 data-i18n="w3.title">Pieza comercial</h3>
+              <dl class="work__details">
+                <div class="work__detail work__detail--half">
+                  <dt data-i18n="field.role">Rol</dt>
+                  <dd data-i18n="role.director">Dirección y fotografía</dd>
+                </div>
+                <div class="work__detail work__detail--half">
+                  <dt data-i18n="field.specs">Ficha técnica</dt>
+                  <dd data-i18n="specs.digital">Digital · 16:9 · Color</dd>
+                </div>
+                <div class="work__detail">
+                  <dt data-i18n="field.brief">Reto / brief</dt>
+                  <dd data-i18n="w3.brief">Presentar un producto en pocos segundos con claridad y atractivo.</dd>
+                </div>
+                <div class="work__detail">
+                  <dt data-i18n="field.visual">Decisión visual</dt>
+                  <dd data-i18n="w3.visual">Macro, movimiento lento y una luz que exalta la textura.</dd>
+                </div>
+              </dl>
             </div>
           </article>
 
-          <article class="work">
+          <article class="work" data-category="comerciales">
             <div class="embed" role="img" aria-label="Marcador de posición para un video de Vimeo o YouTube" data-i18n-aria-label="embed.label">
               <span class="embed__tag" data-i18n="embed.tag">Vimeo / YouTube</span>
               <span class="embed__play" aria-hidden="true"></span>
               <span class="embed__hint" data-i18n="embed.hint">Incrustar video</span>
             </div>
             <div class="work__body">
-              <div class="work__head">
-                <h3 data-i18n="w4.title">Esquema de luz — retrato</h3>
+              <div class="work__top">
+                <span class="chip chip--cat" data-i18n="cat.comerciales">Comerciales</span>
                 <span class="work__index" aria-hidden="true">#04</span>
               </div>
-              <p class="work__desc" data-i18n="w4.desc">Modelado del rostro en estudio: contraste, dirección y temperatura de color.</p>
-              <div class="work__chips">
-                <span class="chip" data-i18n="w4.meta">Luz artificial · retrato</span>
-              </div>
+              <h3 data-i18n="w4.title">Videoclip musical</h3>
+              <dl class="work__details">
+                <div class="work__detail work__detail--half">
+                  <dt data-i18n="field.role">Rol</dt>
+                  <dd data-i18n="role.director">Dirección y fotografía</dd>
+                </div>
+                <div class="work__detail work__detail--half">
+                  <dt data-i18n="field.specs">Ficha técnica</dt>
+                  <dd data-i18n="specs.digital">Digital · 16:9 · Color</dd>
+                </div>
+                <div class="work__detail">
+                  <dt data-i18n="field.brief">Reto / brief</dt>
+                  <dd data-i18n="w4.brief">Traducir el ritmo de una canción en imágenes con un presupuesto reducido.</dd>
+                </div>
+                <div class="work__detail">
+                  <dt data-i18n="field.visual">Decisión visual</dt>
+                  <dd data-i18n="w4.visual">Color saturado, cámara dinámica y cortes al compás.</dd>
+                </div>
+              </dl>
             </div>
           </article>
-        </div>
-      </div>
-    </section>
 
-    <section class="section" id="comercial" aria-labelledby="comercial-title">
-      <div class="container">
-        <header class="section__head">
-          <p class="pill">
-            <svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>
-            <span data-i18n="s3.badge">03 — Encargos</span>
-          </p>
-          <h2 id="comercial-title" data-i18n="s3.title">Comercial / Música</h2>
-          <p class="section__desc" data-i18n="s3.desc">Encargos y piezas de marca, moda y videoclip. Ideas claras y ejecución precisa.</p>
-        </header>
-
-        <div class="works">
-          <article class="work">
+          <article class="work" data-category="branded">
             <div class="embed" role="img" aria-label="Marcador de posición para un video de Vimeo o YouTube" data-i18n-aria-label="embed.label">
               <span class="embed__tag" data-i18n="embed.tag">Vimeo / YouTube</span>
               <span class="embed__play" aria-hidden="true"></span>
               <span class="embed__hint" data-i18n="embed.hint">Incrustar video</span>
             </div>
             <div class="work__body">
-              <div class="work__head">
-                <h3 data-i18n="w5.title">Pieza comercial</h3>
+              <div class="work__top">
+                <span class="chip chip--cat" data-i18n="cat.branded">Branded Content</span>
                 <span class="work__index" aria-hidden="true">#05</span>
               </div>
-              <p class="work__desc" data-i18n="w5.desc">Una pieza de producto con foco en textura, luz y detalle.</p>
-              <div class="work__chips">
-                <span class="chip" data-i18n="w5.meta">Comercial · producto</span>
-              </div>
+              <h3 data-i18n="w5.title">Branded content — marca</h3>
+              <dl class="work__details">
+                <div class="work__detail work__detail--half">
+                  <dt data-i18n="field.role">Rol</dt>
+                  <dd data-i18n="role.director">Dirección y fotografía</dd>
+                </div>
+                <div class="work__detail work__detail--half">
+                  <dt data-i18n="field.specs">Ficha técnica</dt>
+                  <dd data-i18n="specs.digital">Digital · 16:9 · Color</dd>
+                </div>
+                <div class="work__detail">
+                  <dt data-i18n="field.brief">Reto / brief</dt>
+                  <dd data-i18n="w5.brief">Contar la historia de una marca sin caer en el tono publicitario.</dd>
+                </div>
+                <div class="work__detail">
+                  <dt data-i18n="field.visual">Decisión visual</dt>
+                  <dd data-i18n="w5.visual">Lenguaje documental, luz natural y una puesta en escena sobria.</dd>
+                </div>
+              </dl>
             </div>
           </article>
 
-          <article class="work">
+          <article class="work" data-category="branded">
             <div class="embed" role="img" aria-label="Marcador de posición para un video de Vimeo o YouTube" data-i18n-aria-label="embed.label">
               <span class="embed__tag" data-i18n="embed.tag">Vimeo / YouTube</span>
               <span class="embed__play" aria-hidden="true"></span>
               <span class="embed__hint" data-i18n="embed.hint">Incrustar video</span>
             </div>
             <div class="work__body">
-              <div class="work__head">
-                <h3 data-i18n="w6.title">Videoclip musical</h3>
+              <div class="work__top">
+                <span class="chip chip--cat" data-i18n="cat.branded">Branded Content</span>
                 <span class="work__index" aria-hidden="true">#06</span>
               </div>
-              <p class="work__desc" data-i18n="w6.desc">Dirección y fotografía para un tema musical: color, movimiento y compás.</p>
-              <div class="work__chips">
-                <span class="chip" data-i18n="w6.meta">Música · videoclip</span>
-              </div>
+              <h3 data-i18n="w6.title">Campaña de marca — serie</h3>
+              <dl class="work__details">
+                <div class="work__detail work__detail--half">
+                  <dt data-i18n="field.role">Rol</dt>
+                  <dd data-i18n="role.director">Dirección y fotografía</dd>
+                </div>
+                <div class="work__detail work__detail--half">
+                  <dt data-i18n="field.specs">Ficha técnica</dt>
+                  <dd data-i18n="specs.digital">Digital · 16:9 · Color</dd>
+                </div>
+                <div class="work__detail">
+                  <dt data-i18n="field.brief">Reto / brief</dt>
+                  <dd data-i18n="w6.brief">Crear varias piezas cortas con una identidad visual cohesionada.</dd>
+                </div>
+                <div class="work__detail">
+                  <dt data-i18n="field.visual">Decisión visual</dt>
+                  <dd data-i18n="w6.visual">Paleta y composición repetidas, con variaciones de luz en cada pieza.</dd>
+                </div>
+              </dl>
             </div>
           </article>
         </div>
@@ -1008,10 +1408,10 @@
         <header class="section__head">
           <p class="pill">
             <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
-            <span data-i18n="s4.badge">04 — Solicitud INSAS</span>
+            <span data-i18n="s2.badge">02 — Solicitud INSAS</span>
           </p>
-          <h2 id="cv-title" data-i18n="s4.title">CV / Contacto</h2>
-          <p class="section__desc" data-i18n="s4.desc">Perfil, áreas de trabajo y una selección de piezas, más los datos de contacto.</p>
+          <h2 id="cv-title" data-i18n="s2.title">CV / Contacto</h2>
+          <p class="section__desc" data-i18n="s2.desc">Perfil, áreas de trabajo y una selección de piezas, más los datos de contacto.</p>
         </header>
 
         <div class="cards">
@@ -1024,7 +1424,7 @@
             <p class="card__text" data-i18n="cv.desc">Perfil, áreas de trabajo y selección de piezas en un solo documento PDF.</p>
             <ul class="facts">
               <li data-i18n="cv.fact1">Dirección y fotografía</li>
-              <li data-i18n="cv.fact2">Narrativa, documental, luz y música</li>
+              <li data-i18n="cv.fact2">Narrativa, comerciales y branded content</li>
               <li data-i18n="cv.fact3">Solicitud INSAS · Bruselas</li>
             </ul>
             <a class="btn btn--light btn--sm" href="Nicolas-Melo-CV.pdf" type="application/pdf" download>
@@ -1040,7 +1440,50 @@
             </p>
             <h3 data-i18n="contact.title">Hablemos</h3>
             <p class="card__text" data-i18n="contact.desc">Para ver las piezas completas, guiones o referencias, escríbeme.</p>
-            <a class="contact-mail" href="mailto:hola@nicomelo.com">hola@nicomelo.com</a>
+
+            <ul class="contact-list" aria-label="Datos de contacto" data-i18n-aria-label="contact.listLabel">
+              <li class="contact-item">
+                <span class="contact-item__icon" aria-hidden="true">
+                  <svg class="icon"><use href="#i-mail"/></svg>
+                </span>
+                <div class="contact-item__body">
+                  <span class="contact-item__label" data-i18n="contact.emailLabel">Correo electrónico</span>
+                  <a class="contact-item__value" href="mailto:nicolasignacio.melo@gmail.com">nicolasignacio.melo@gmail.com</a>
+                </div>
+                <button class="copy-btn" type="button" data-copy="nicolasignacio.melo@gmail.com" aria-label="Copiar correo electrónico" data-i18n-aria-label="contact.copyEmail">
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                  <span class="copy-btn__text" data-i18n="contact.copy">Copiar</span>
+                </button>
+              </li>
+              <li class="contact-item">
+                <span class="contact-item__icon" aria-hidden="true">
+                  <svg class="icon"><use href="#i-phone"/></svg>
+                </span>
+                <div class="contact-item__body">
+                  <span class="contact-item__label" data-i18n="contact.phoneLabel">Teléfono</span>
+                  <a class="contact-item__value" href="tel:+34686302370">686302370</a>
+                </div>
+              </li>
+              <li class="contact-item">
+                <span class="contact-item__icon" aria-hidden="true">
+                  <svg class="icon"><use href="#i-instagram"/></svg>
+                </span>
+                <div class="contact-item__body">
+                  <span class="contact-item__label">Instagram</span>
+                  <a class="contact-item__value" href="https://www.instagram.com/soyelmelo/" target="_blank" rel="noopener noreferrer">@soyelmelo</a>
+                </div>
+              </li>
+              <li class="contact-item">
+                <span class="contact-item__icon" aria-hidden="true">
+                  <svg class="icon"><use href="#i-linkedin"/></svg>
+                </span>
+                <div class="contact-item__body">
+                  <span class="contact-item__label">LinkedIn</span>
+                  <a class="contact-item__value" href="https://www.linkedin.com/in/nicol%C3%A1s-ignacio-melo-04525894/" target="_blank" rel="noopener noreferrer">Nicolás Ignacio Melo</a>
+                </div>
+              </li>
+            </ul>
+
             <p class="contact-note" data-i18n="contact.note">Para el INSAS, indica «Portafolio INSAS» en el asunto.</p>
           </article>
         </div>
@@ -1050,9 +1493,28 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>© <span id="year">2026</span> Nicolás Ignacio Melo <span class="sep" aria-hidden="true">·</span> <a href="./">nicomelo.com</a> <span class="sep" aria-hidden="true">·</span> <span data-i18n="footer.note">Portafolio de solicitud · INSAS Bruselas</span></p>
+      <div class="footer__links">
+        <span class="footer__item">
+          <a href="mailto:nicolasignacio.melo@gmail.com">nicolasignacio.melo@gmail.com</a>
+          <button class="copy-btn copy-btn--icon" type="button" data-copy="nicolasignacio.melo@gmail.com" aria-label="Copiar correo electrónico" data-i18n-aria-label="contact.copyEmail">
+            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+          </button>
+        </span>
+        <span class="footer__item">
+          <a href="tel:+34686302370">686302370</a>
+        </span>
+        <span class="footer__item">
+          <a href="https://www.instagram.com/soyelmelo/" target="_blank" rel="noopener noreferrer">@soyelmelo</a>
+        </span>
+        <span class="footer__item">
+          <a href="https://www.linkedin.com/in/nicol%C3%A1s-ignacio-melo-04525894/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </span>
+      </div>
+      <p class="footer__base">© <span id="year">2026</span> Nicolás Ignacio Melo <span class="sep" aria-hidden="true">·</span> <a href="./">nicomelo.com</a> <span class="sep" aria-hidden="true">·</span> <span data-i18n="footer.note">Portafolio de solicitud · INSAS Bruselas</span></p>
     </div>
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script>
     (function () {
@@ -1061,125 +1523,159 @@
       var I18N = {
         es: {
           "meta.title": "Nicolás Ignacio Melo — Director y director de fotografía",
-          "meta.desc": "Portafolio de Nicolás Ignacio Melo para su solicitud al INSAS: narrativa y documental, estudios de luz, piezas comerciales y musicales, CV y contacto.",
+          "meta.desc": "Reel y portafolio de Nicolás Ignacio Melo para su solicitud al INSAS: narrativa, comerciales y branded content, CV y contacto.",
           "skip": "Saltar al contenido",
           "nav.label": "Secciones",
-          "nav.work": "Narrativa",
-          "nav.light": "Luz",
-          "nav.commercial": "Comercial",
+          "nav.reel": "Reel",
+          "nav.works": "Trabajos",
           "nav.cv": "CV / Contacto",
           "lang.label": "Idioma",
           "hero.eyebrow": "Portafolio · Solicitud INSAS",
           "hero.role": "Director y director de fotografía",
-          "hero.lead": "Una selección de trabajos de narrativa, documental, estudios de luz y piezas comerciales y musicales, reunida para mi candidatura al INSAS (Bruselas).",
+          "hero.lead": "Dirección y fotografía. Reel y selección de trabajos entre narrativa, comerciales y branded content para mi candidatura al INSAS (Bruselas).",
           "hero.cta1": "Ver trabajos",
           "hero.cta2": "CV y contacto",
           "hero.scroll": "Desliza",
-          "s1.badge": "01 — Trabajo narrativo",
-          "s1.title": "Narrativa / Documental",
-          "s1.desc": "Ficción breve y documental. Piezas donde la mirada, el encuadre y el montaje construyen la historia.",
-          "s2.badge": "02 — Ejercicios de luz",
-          "s2.title": "Estudios de luz",
-          "s2.desc": "Ejercicios de iluminación: natural, artificial, contraste y color. La luz como herramienta narrativa.",
-          "s3.badge": "03 — Encargos",
-          "s3.title": "Comercial / Música",
-          "s3.desc": "Encargos y piezas de marca, moda y videoclip. Ideas claras y ejecución precisa.",
-          "s4.badge": "04 — Solicitud INSAS",
-          "s4.title": "CV / Contacto",
-          "s4.desc": "Perfil, áreas de trabajo y una selección de piezas, más los datos de contacto.",
+          "reel.play": "Reproducir reel",
+          "reel.badge": "Reel 2026",
+          "reel.title": "Reel 2026 — Nicolás Ignacio Melo",
+          "s1.badge": "01 — Portafolio",
+          "s1.title": "Trabajos seleccionados",
+          "s1.desc": "Narrativa, comerciales y branded content. Filtra por categoría y explora el rol, la ficha técnica, el reto y la decisión visual de cada pieza.",
+          "works.filterLabel": "Filtrar trabajos",
+          "filter.all": "Todo",
+          "filter.narrativa": "Narrativa",
+          "filter.comerciales": "Comerciales",
+          "filter.branded": "Branded Content",
+          "cat.narrativa": "Narrativa",
+          "cat.comerciales": "Comerciales",
+          "cat.branded": "Branded Content",
+          "field.role": "Rol",
+          "field.specs": "Ficha técnica",
+          "field.brief": "Reto / brief",
+          "field.visual": "Decisión visual",
+          "role.director": "Dirección y fotografía",
+          "specs.digital": "Digital · 16:9 · Color",
+          "w1.title": "Ficción — pieza breve",
+          "w1.brief": "Sostener la tensión dramática en un único espacio y con dos personajes.",
+          "w1.visual": "Cámara en mano contenida, luz natural y encuadres cerrados que aíslan a los personajes.",
+          "w2.title": "Documental — retrato",
+          "w2.brief": "Retratar a una persona sin guion, dejando que su entorno hable por ella.",
+          "w2.visual": "Planos de observación, luz natural y un montaje que respira con el personaje.",
+          "w3.title": "Pieza comercial",
+          "w3.brief": "Presentar un producto en pocos segundos con claridad y atractivo.",
+          "w3.visual": "Macro, movimiento lento y una luz que exalta la textura.",
+          "w4.title": "Videoclip musical",
+          "w4.brief": "Traducir el ritmo de una canción en imágenes con un presupuesto reducido.",
+          "w4.visual": "Color saturado, cámara dinámica y cortes al compás.",
+          "w5.title": "Branded content — marca",
+          "w5.brief": "Contar la historia de una marca sin caer en el tono publicitario.",
+          "w5.visual": "Lenguaje documental, luz natural y una puesta en escena sobria.",
+          "w6.title": "Campaña de marca — serie",
+          "w6.brief": "Crear varias piezas cortas con una identidad visual cohesionada.",
+          "w6.visual": "Paleta y composición repetidas, con variaciones de luz en cada pieza.",
           "embed.tag": "Vimeo / YouTube",
           "embed.hint": "Incrustar video",
           "embed.label": "Marcador de posición para un video de Vimeo o YouTube",
-          "w1.meta": "Narrativa · pieza breve",
-          "w1.title": "Ficción — pieza breve",
-          "w1.desc": "Ejercicio de puesta en escena y ritmo: espacio, tensión y silencio.",
-          "w2.meta": "Documental · retrato",
-          "w2.title": "Documental — retrato",
-          "w2.desc": "Aproximación íntima a un personaje y su entorno, con luz natural y montaje de observación.",
-          "w3.meta": "Luz natural · interior",
-          "w3.title": "Luz natural — interior",
-          "w3.desc": "Ventanas, rebotes y sombra: dirigir la luz existente sin modificarla.",
-          "w4.meta": "Luz artificial · retrato",
-          "w4.title": "Esquema de luz — retrato",
-          "w4.desc": "Modelado del rostro en estudio: contraste, dirección y temperatura de color.",
-          "w5.meta": "Comercial · producto",
-          "w5.title": "Pieza comercial",
-          "w5.desc": "Una pieza de producto con foco en textura, luz y detalle.",
-          "w6.meta": "Música · videoclip",
-          "w6.title": "Videoclip musical",
-          "w6.desc": "Dirección y fotografía para un tema musical: color, movimiento y compás.",
+          "s2.badge": "02 — Solicitud INSAS",
+          "s2.title": "CV / Contacto",
+          "s2.desc": "Perfil, áreas de trabajo y una selección de piezas, más los datos de contacto.",
           "cv.kicker": "CV",
           "cv.title": "Currículum y portafolio",
           "cv.desc": "Perfil, áreas de trabajo y selección de piezas en un solo documento PDF.",
           "cv.fact1": "Dirección y fotografía",
-          "cv.fact2": "Narrativa, documental, luz y música",
+          "cv.fact2": "Narrativa, comerciales y branded content",
           "cv.fact3": "Solicitud INSAS · Bruselas",
           "cv.btn": "Descargar CV (PDF)",
           "contact.kicker": "Contacto",
           "contact.title": "Hablemos",
           "contact.desc": "Para ver las piezas completas, guiones o referencias, escríbeme.",
+          "contact.listLabel": "Datos de contacto",
+          "contact.emailLabel": "Correo electrónico",
+          "contact.phoneLabel": "Teléfono",
+          "contact.copy": "Copiar",
+          "contact.copyEmail": "Copiar correo electrónico",
+          "contact.copied": "Correo copiado",
+          "contact.copyError": "No se pudo copiar el correo",
           "contact.note": "Para el INSAS, indica «Portafolio INSAS» en el asunto.",
           "footer.note": "Portafolio de solicitud · INSAS Bruselas"
         },
         fr: {
           "meta.title": "Nicolás Ignacio Melo — Réalisateur et directeur de la photographie",
-          "meta.desc": "Portfolio de Nicolás Ignacio Melo pour sa candidature à l’INSAS : narration et documentaire, études de lumière, pièces publicitaires et musicales, CV et contact.",
+          "meta.desc": "Reel et portfolio de Nicolás Ignacio Melo pour sa candidature à l’INSAS : narration, publicités et contenu de marque, CV et contact.",
           "skip": "Aller au contenu",
           "nav.label": "Sections",
-          "nav.work": "Narratif",
-          "nav.light": "Lumière",
-          "nav.commercial": "Publicité",
+          "nav.reel": "Reel",
+          "nav.works": "Travaux",
           "nav.cv": "CV / Contact",
           "lang.label": "Langue",
           "hero.eyebrow": "Portfolio · Candidature INSAS",
           "hero.role": "Réalisateur et directeur de la photographie",
-          "hero.lead": "Une sélection de travaux de fiction, de documentaire, d’études de lumière et de pièces publicitaires et musicales, réunie pour ma candidature à l’INSAS (Bruxelles).",
+          "hero.lead": "Réalisation et photographie. Reel et sélection de travaux entre narration, publicités et contenu de marque pour ma candidature à l’INSAS (Bruxelles).",
           "hero.cta1": "Voir les travaux",
           "hero.cta2": "CV et contact",
           "hero.scroll": "Défiler",
-          "s1.badge": "01 — Travail narratif",
-          "s1.title": "Narratif / Documentaire",
-          "s1.desc": "Fiction courte et documentaire. Des pièces où le regard, le cadre et le montage construisent le récit.",
-          "s2.badge": "02 — Exercices de lumière",
-          "s2.title": "Études de lumière",
-          "s2.desc": "Exercices d’éclairage : naturel, artificiel, contraste et couleur. La lumière comme outil narratif.",
-          "s3.badge": "03 — Commandes",
-          "s3.title": "Publicité / Musique",
-          "s3.desc": "Commandes et pièces de marque, mode et clip. Des idées claires, une exécution précise.",
-          "s4.badge": "04 — Candidature INSAS",
-          "s4.title": "CV / Contact",
-          "s4.desc": "Profil, domaines de travail et sélection de pièces, ainsi que les coordonnées.",
+          "reel.play": "Lire le reel",
+          "reel.badge": "Reel 2026",
+          "reel.title": "Reel 2026 — Nicolás Ignacio Melo",
+          "s1.badge": "01 — Portfolio",
+          "s1.title": "Travaux sélectionnés",
+          "s1.desc": "Narration, publicités et contenu de marque. Filtrez par catégorie et découvrez le rôle, la fiche technique, le défi et la décision visuelle de chaque pièce.",
+          "works.filterLabel": "Filtrer les travaux",
+          "filter.all": "Tout",
+          "filter.narrativa": "Narratif",
+          "filter.comerciales": "Publicités",
+          "filter.branded": "Contenu de marque",
+          "cat.narrativa": "Narratif",
+          "cat.comerciales": "Publicités",
+          "cat.branded": "Contenu de marque",
+          "field.role": "Rôle",
+          "field.specs": "Fiche technique",
+          "field.brief": "Défi / brief",
+          "field.visual": "Décision visuelle",
+          "role.director": "Réalisation et photographie",
+          "specs.digital": "Numérique · 16:9 · Couleur",
+          "w1.title": "Fiction — pièce courte",
+          "w1.brief": "Maintenir la tension dramatique dans un seul espace et avec deux personnages.",
+          "w1.visual": "Caméra portée contenue, lumière naturelle et cadres serrés qui isolent les personnages.",
+          "w2.title": "Documentaire — portrait",
+          "w2.brief": "Portraitiser une personne sans scénario, en laissant son environnement parler pour elle.",
+          "w2.visual": "Plans d’observation, lumière naturelle et un montage qui respire avec le personnage.",
+          "w3.title": "Pièce publicitaire",
+          "w3.brief": "Présenter un produit en quelques secondes avec clarté et attractivité.",
+          "w3.visual": "Macro, mouvement lent et une lumière qui exalte la texture.",
+          "w4.title": "Clip musical",
+          "w4.brief": "Traduire le rythme d’une chanson en images avec un budget réduit.",
+          "w4.visual": "Couleur saturée, caméra dynamique et coupes en rythme.",
+          "w5.title": "Contenu de marque — marque",
+          "w5.brief": "Raconter l’histoire d’une marque sans tomber dans le ton publicitaire.",
+          "w5.visual": "Langage documentaire, lumière naturelle et mise en scène sobre.",
+          "w6.title": "Campagne de marque — série",
+          "w6.brief": "Créer plusieurs pièces courtes avec une identité visuelle cohérente.",
+          "w6.visual": "Palette et composition répétées, avec des variations de lumière selon les pièces.",
           "embed.tag": "Vimeo / YouTube",
           "embed.hint": "Intégrer la vidéo",
           "embed.label": "Emplacement pour une vidéo Vimeo ou YouTube",
-          "w1.meta": "Narratif · pièce courte",
-          "w1.title": "Fiction — pièce courte",
-          "w1.desc": "Exercice de mise en scène et de rythme : espace, tension et silence.",
-          "w2.meta": "Documentaire · portrait",
-          "w2.title": "Documentaire — portrait",
-          "w2.desc": "Approche intime d’un personnage et de son entourage, en lumière naturelle et montage d’observation.",
-          "w3.meta": "Lumière naturelle · intérieur",
-          "w3.title": "Lumière naturelle — intérieur",
-          "w3.desc": "Fenêtres, rebonds et ombre : diriger la lumière existante sans la modifier.",
-          "w4.meta": "Lumière artificielle · portrait",
-          "w4.title": "Schéma de lumière — portrait",
-          "w4.desc": "Modelé du visage en studio : contraste, direction et température de couleur.",
-          "w5.meta": "Publicité · produit",
-          "w5.title": "Pièce publicitaire",
-          "w5.desc": "Une pièce produit axée sur la texture, la lumière et le détail.",
-          "w6.meta": "Musique · clip",
-          "w6.title": "Clip musical",
-          "w6.desc": "Réalisation et photographie pour un morceau : couleur, mouvement et tempo.",
+          "s2.badge": "02 — Candidature INSAS",
+          "s2.title": "CV / Contact",
+          "s2.desc": "Profil, domaines de travail et sélection de pièces, ainsi que les coordonnées.",
           "cv.kicker": "CV",
           "cv.title": "Curriculum et portfolio",
           "cv.desc": "Profil, domaines de travail et sélection de pièces dans un seul document PDF.",
           "cv.fact1": "Réalisation et photographie",
-          "cv.fact2": "Narratif, documentaire, lumière et musique",
+          "cv.fact2": "Narratif, publicités et contenu de marque",
           "cv.fact3": "Candidature INSAS · Bruxelles",
           "cv.btn": "Télécharger le CV (PDF)",
           "contact.kicker": "Contact",
           "contact.title": "Écrivez-moi",
           "contact.desc": "Pour voir les pièces complètes, les scénarios ou des références, écrivez-moi.",
+          "contact.listLabel": "Coordonnées",
+          "contact.emailLabel": "Adresse e-mail",
+          "contact.phoneLabel": "Téléphone",
+          "contact.copy": "Copier",
+          "contact.copyEmail": "Copier l’adresse e-mail",
+          "contact.copied": "Adresse e-mail copiée",
+          "contact.copyError": "Impossible de copier l’adresse e-mail",
           "contact.note": "Pour l’INSAS, indiquez « Portfolio INSAS » dans l’objet.",
           "footer.note": "Portfolio de candidature · INSAS Bruxelles"
         }
@@ -1194,6 +1690,11 @@
 
       function recall() {
         try { return window.localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+      }
+
+      function translate(key) {
+        var lang = root.lang;
+        return (I18N[lang] && I18N[lang][key]) || I18N.es[key] || key;
       }
 
       function apply(lang) {
@@ -1221,6 +1722,9 @@
         var ogDesc = document.querySelector('meta[property="og:description"]');
         if (ogDesc) ogDesc.setAttribute("content", d["meta.desc"]);
 
+        var reelFrame = document.querySelector("#reel iframe");
+        if (reelFrame) reelFrame.setAttribute("title", d["reel.title"]);
+
         var buttons = document.querySelectorAll("[data-lang-btn]");
         for (var k = 0; k < buttons.length; k++) {
           var isActive = buttons[k].getAttribute("data-lang-btn") === lang;
@@ -1247,6 +1751,105 @@
       var year = document.getElementById("year");
       if (year) year.textContent = String(new Date().getFullYear());
 
+      /* Reel: portada limpia y carga del iframe al pulsar reproducir */
+      var reel = document.getElementById("reel");
+      if (reel) {
+        var facade = reel.querySelector(".reel__facade");
+        if (facade) {
+          facade.addEventListener("click", function () {
+            var embed = reel.getAttribute("data-embed");
+            if (!embed) return;
+            var frame = document.createElement("iframe");
+            frame.src = embed + (embed.indexOf("?") === -1 ? "?" : "&") + "autoplay=1";
+            frame.title = translate("reel.title");
+            frame.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+            frame.setAttribute("allowfullscreen", "");
+            frame.setAttribute("loading", "eager");
+            facade.remove();
+            reel.appendChild(frame);
+          });
+        }
+      }
+
+      /* Filtros de trabajos */
+      var filters = document.querySelectorAll("[data-filter]");
+      var workCards = document.querySelectorAll("[data-category]");
+
+      function setFilter(filter) {
+        for (var i = 0; i < workCards.length; i++) {
+          var category = workCards[i].getAttribute("data-category");
+          if (filter === "all" || category === filter) {
+            workCards[i].removeAttribute("hidden");
+          } else {
+            workCards[i].setAttribute("hidden", "");
+          }
+        }
+        for (var j = 0; j < filters.length; j++) {
+          var isActive = filters[j].getAttribute("data-filter") === filter;
+          filters[j].setAttribute("aria-pressed", String(isActive));
+        }
+      }
+
+      for (var f = 0; f < filters.length; f++) {
+        filters[f].addEventListener("click", function () {
+          setFilter(this.getAttribute("data-filter"));
+        });
+      }
+      if (filters.length) setFilter("all");
+
+      /* Copiar correo al portapapeles */
+      var toast = document.getElementById("toast");
+      var toastTimer = null;
+
+      function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.removeAttribute("hidden");
+        if (toastTimer) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toast.setAttribute("hidden", "");
+        }, 2400);
+      }
+
+      function legacyCopy(text) {
+        return new Promise(function (resolve, reject) {
+          var area = document.createElement("textarea");
+          area.value = text;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.top = "-1000px";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(area);
+          if (ok) resolve(); else reject(new Error("copy failed"));
+        });
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          return navigator.clipboard.writeText(text).catch(function () {
+            return legacyCopy(text);
+          });
+        }
+        return legacyCopy(text);
+      }
+
+      var copyButtons = document.querySelectorAll("[data-copy]");
+      for (var c = 0; c < copyButtons.length; c++) {
+        copyButtons[c].addEventListener("click", function () {
+          var text = this.getAttribute("data-copy");
+          copyText(text).then(function () {
+            showToast(translate("contact.copied"));
+          }).catch(function () {
+            showToast(translate("contact.copyError"));
+          });
+        });
+      }
+
+      /* Navegación activa */
       function setupScrollSpy() {
         if (!("IntersectionObserver" in window)) return;
 
@@ -1258,9 +1861,6 @@
           var section = document.getElementById(links[i].getAttribute("href").slice(1));
           if (section) watched.push(section);
         }
-
-        var hero = document.getElementById("inicio");
-        if (hero) watched.push(hero);
         if (!watched.length) return;
 
         var spy = new IntersectionObserver(function (entries) {

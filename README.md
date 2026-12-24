@@ -1,10 +1,13 @@
 # nicomelo.com — portafolio de Nicolás Ignacio Melo
 
-Sitio estático para la candidatura al INSAS (Bruselas) y para presentar el trabajo de Nicolás Ignacio Melo: narrativa y documental, estudios de luz, piezas comerciales y musicales, CV y contacto.
+Sitio estático para la candidatura al INSAS (Bruselas) y para presentar el trabajo de Nicolás Ignacio Melo: narrativa, comerciales y branded content, con hero reel-first, CV y contacto.
 
-- Sin dependencias, sin build y sin peticiones externas: el CSS y el JS viven en `index.html`.
+- Sin dependencias ni build: todo el CSS y el JS viven en `index.html`.
+- Hero con el reel de YouTube en 16:9: portada y botón de reproducción propios; el iframe se carga al pulsar y no lleva capas superpuestas que tapen los controles.
 - Cambio de idioma ES / FR en la cabecera; se recuerda en `localStorage` y se actualiza `<html lang>`.
-- Vídeos mediante iframes de Vimeo o YouTube; no hay archivos MP4 locales.
+- Trabajos con filtros Todo / Narrativa / Comerciales / Branded Content y tarjetas con rol, ficha técnica, reto/brief y decisión visual.
+- Email con copiar al portapapeles, teléfono e Instagram / LinkedIn en «CV / Contacto» y en el pie.
+- Vídeos mediante YouTube / Vimeo; no hay archivos MP4 locales.
 - Listo para GitHub Pages con dominio propio (`CNAME` = `nicomelo.com`).
 
 ## Contenido del repositorio
@@ -23,6 +26,22 @@ Los textos visibles llevan `data-i18n="clave"` y las traducciones están en el o
 
 El idioma inicial es `fr` si el navegador lo pide o si es la última elección guardada; en cualquier otro caso es `es`. Las etiquetas `ES` / `FR` de la cabecera permiten cambiarlo.
 
+## El reel del hero
+
+El iframe apunta a `https://www.youtube-nocookie.com/embed/Z9Kmcygf31g?rel=0&modestbranding=1`. La portada es la miniatura de YouTube (`https://i.ytimg.com/vi/Z9Kmcygf31g/maxresdefault.jpg`) y el botón `.reel__facade` sustituye la portada por el iframe al pulsar.
+
+Para cambiar de vídeo, actualiza:
+
+- el `data-embed` de `#reel`,
+- el `src` del iframe dentro de su `<noscript>`,
+- la URL de `img.reel__poster`.
+
+No pongas overlays ni `pointer-events` sobre el iframe: el CSS solo le da la proporción 16:9 y el borde redondeado para no romper los controles de YouTube.
+
+## Filtros de trabajos
+
+Cada tarjeta es un `<article class="work" data-category="narrativa|comerciales|branded">`. Los botones `.filter[data-filter]` muestran la categoría elegida; `data-filter="all"` muestra todo. Para añadir una tarjeta, duplica una existente, ajusta `data-category`, el chip de categoría (`cat.*`) y añade las claves `w7.*` en los dos idiomas del objeto `I18N`. La categoría de cada tarjeta también se indica con el chip visible.
+
 ## Añadir vídeos (Vimeo / YouTube)
 
 Cada `<div class="embed">…</div>` es un marcador de posición con la proporción 16:9. Para publicar una pieza, sustituye el bloque completo por un iframe:
@@ -39,13 +58,14 @@ Cada `<div class="embed">…</div>` es un marcador de posición con la proporci�
 
 Para YouTube usa `https://www.youtube-nocookie.com/embed/ID_DEL_VIDEO` como `src`. El contenido del iframe se estira al 16:9 del contenedor, así que no hace falta tocar el CSS.
 
-Hay seis marcadores: dos en Narrativa/Documental, dos en Estudios de luz y dos en Comercial/Música. Los títulos, metadatos y descripciones de las piezas son borradores editables: cámbialos por los títulos reales.
+Hay seis marcadores: dos en Narrativa, dos en Comerciales y dos en Branded Content. Los títulos y los campos de rol, ficha técnica, reto/brief y decisión visual son borradores editables: cámbialos por los textos reales (claves `w1.*`…`w6.*`, `role.director` y `specs.digital` en `I18N`).
 
 ## Antes de publicar: contenido provisional
 
-- **Correo**: `hola@nicomelo.com` aparece en el `mailto:`, en el texto del enlace, en el PDF y en el README. Sustitúyelo por tu correo real (o confirma que ese es el correcto).
-- **CV**: `Nicolas-Melo-CV.pdf` es un resumen provisional generado a partir del contenido del sitio (perfil, áreas, trabajos seleccionados y contacto), sin formación ni experiencia inventadas. Sustitúyelo por tu CV completo manteniendo el nombre del archivo, o actualiza el enlace `href` si cambias el nombre.
-- **Vídeos**: los seis iframes siguen sin URL; hasta entonces se muestran marcadores.
+- **Contacto**: el email `nicolasignacio.melo@gmail.com`, el teléfono `686302370` (`tel:+34686302370`), Instagram `@soyelmelo` y LinkedIn están integrados en la sección «CV / Contacto» y en el pie. El botón de copiar correo usa la Clipboard API con fallback a `execCommand`.
+- **CV**: `Nicolas-Melo-CV.pdf` es un resumen provisional generado a partir del contenido inicial del sitio (perfil, áreas, trabajos seleccionados y contacto), sin formación ni experiencia inventadas. Todavía menciona el correo antiguo `hola@nicomelo.com`; sustitúyelo por tu CV completo manteniendo el nombre del archivo, o actualiza el enlace `href` si cambias el nombre.
+- **Vídeos de las tarjetas**: los seis `.embed` siguen sin URL; hasta entonces se muestran marcadores. El reel del hero sí está embebido.
+- **Textos de las tarjetas**: títulos, roles, fichas técnicas, briefs y decisiones visuales son borradores editables. La ficha técnica usa `Digital · 16:9 · Color` como valor provisional.
 - **CNAME y .nojekyll**: deben permanecer en la raíz con ese nombre.
 
 ## Probar en local
