@@ -1,10 +1,12 @@
 # nicomelo.com — Nico Melo · Director de Fotografía
 
-Portafolio estático de Nico Melo, director de fotografía. Home cinematográfica minimalista en blanco y negro con reel a pantalla completa, últimos trabajos, sobre mí y contacto. Incluye una página aparte con las fichas detalladas de los proyectos.
+Portafolio estático de Nico Melo, director de fotografía. Home cinematográfica minimalista en blanco y negro con reel a pantalla completa, últimos trabajos, música, sobre mí y contacto. Incluye una página aparte con las fichas detalladas de los proyectos.
 
-- Sin build y sin librerías externas: el CSS, el JS, la fuente y el vídeo viven en `assets/`.
+- Sin build ni dependencias de npm: el CSS, el JS, la fuente, los posters y el loop viven en `assets/`. La API de IFrame de YouTube solo se carga al pulsar play.
 - Selector ES / FR persistente en `localStorage` (`nm-lang`); actualiza textos, navegación, `<html lang>`, título y metadatos.
-- Hero `100vh` con loop local del showreel, botón de pausa/reanudar, modal para el reel completo con audio e indicador de scroll.
+- Hero `100vh` con loop local del showreel, botón de pausa/reanudar e indicador de scroll.
+- Reproductor cinematográfico compartido para el reel completo y los videoclips: modal oscuro, controles propios, sin chrome ni recomendaciones de YouTube.
+- Sección `#musica` con el primer videoclip y sus créditos; preparada para añadir más proyectos.
 - Grid de últimos trabajos con placeholders B/N y hover con título/categoría.
 - Contacto con email y copiar al portapapeles, teléfono, Instagram y LinkedIn.
 - Listo para GitHub Pages con dominio propio (`CNAME` = `nicomelo.com`).
@@ -13,14 +15,15 @@ Portafolio estático de Nico Melo, director de fotografía. Home cinematográfic
 
 | Archivo | Para qué sirve |
 | --- | --- |
-| `index.html` | Home: hero, últimos trabajos, sobre mí, CTA de contacto, footer, modal del reel y menú móvil. |
+| `index.html` | Home: hero, últimos trabajos, música, sobre mí, CTA de contacto, footer, modal reproductor y menú móvil. |
 | `proyectos.html` | Fichas detalladas de los proyectos (filtros, rol, ficha técnica, brief y decisión visual). Se conserva para irla rellenando. |
 | `assets/styles.css` | Estilos compartidos por las dos páginas. |
-| `assets/app.js` | Traducciones ES/FR, idioma persistente, menú móvil, vídeo, modal, filtros y copiar email. |
+| `assets/app.js` | Traducciones ES/FR, idioma persistente, menú móvil, vídeo, reproductor de YouTube, filtros y copiar email. |
 | `assets/fonts/jost-latin-wght-normal.woff2` | Jost variable 300–700 servida en local. |
 | `assets/fonts/OFL.txt` | Licencia SIL Open Font License de Jost. |
 | `assets/showreel.mp4` | Loop del hero: 12 s, 1080p, H.264, sin audio, `faststart` (~752 KB). |
 | `assets/showreel-poster.jpg` | Poster local del vídeo (fotograma del reel). |
+| `assets/music/miniver-noche-abismal-poster.jpg` | Poster 16:9 del videoclip «Míniver — Noche Abismal». |
 | `assets/projects/w1.svg`…`w6.svg` | Seis placeholders gráficos B/N para las tarjetas del home. |
 | `Nicolas-Melo-CV.pdf` | CV descargable desde «Sobre mí». |
 | `CNAME` | Dominio personalizado de GitHub Pages. **No lo borres.** |
@@ -30,6 +33,7 @@ Portafolio estático de Nico Melo, director de fotografía. Home cinematográfic
 
 - `#showreel`: hero a pantalla completa con el vídeo de fondo.
 - `#proyectos` (y alias `#trabajos`): «Últimos trabajos».
+- `#musica`: videoclip «Míniver — Noche Abismal» y créditos.
 - `#sobre-mi`: texto de perfil y bloque de CV.
 - `#contacto`: CTA gigante `HABLEMOS` / `PARLONS-EN` + datos de contacto. El CTA enlaza a `#contacto-datos`, dentro de la misma sección.
 - La cabecera es fija y transparente sobre el hero; al hacer scroll gana fondo oscuro. En móvil se abre un menú a pantalla completa con las mismas anclas y el selector de idioma.
@@ -47,7 +51,16 @@ El loop del hero está hecho a partir del reel de YouTube `Z9Kmcygf31g` (74 s): 
     -profile:v high -level 4.1 -pix_fmt yuv420p -movflags +faststart \
     -vf "scale=1920:1080:flags=lanczos" assets/showreel.mp4
   ```
-- Si cambias de reel, actualiza el `href`/`target` de `[data-reel-open]`, la URL del iframe del modal en `assets/app.js` y el enlace «Abrir en YouTube» del modal, además de `assets/showreel.mp4` y `assets/showreel-poster.jpg`.
+- Si cambias de reel, actualiza en el enlace `[data-video-open]` su `href`, `data-video-id`, `data-video-title`, `data-video-watch` y `data-video-poster`, además de `assets/showreel.mp4` y `assets/showreel-poster.jpg`.
+- El reproductor usa la YouTube IFrame API con `controls=0`, `modestbranding=1`, `rel=0`, `iv_load_policy=3` y controles propios (play/pausa, progreso, tiempo, silencio y pantalla completa). El iframe no se carga hasta el primer play. Al pausar se muestra un poster propio que tapa la interfaz de YouTube; al terminar se tapa la pantalla final con una capa de repetición. Al cerrar el modal se destruye el player.
+
+## Música
+
+- La sección `#musica` es independiente de `#proyectos` y de los filtros de `proyectos.html`.
+- Primer proyecto: **Míniver — Noche Abismal**, categoría **Música / Videoclip**, vídeo de YouTube `L_secAidxks`.
+- En `index.html`, el enlace `.music-poster` lleva `data-video-open`, `data-video-id`, `data-video-title`, `data-video-watch` y `data-video-poster`; el modal compartido usa esos datos.
+- Para añadir otro proyecto de música: duplica el `<article class="music-project">`, cambia esos `data-video-*`, el `href` del enlace, la imagen del poster y los créditos. El reproductor no necesita cambios.
+- Los créditos están en el HTML dentro de `.music-credits__grid` (dos columnas en escritorio, una en móvil) y `.music-credits__notes`. Se mantienen en español también en la versión FR; solo las etiquetas de interfaz (`MÚSICA`/`MUSIQUE`, categoría, `CRÉDITOS`/`CRÉDITS`, controles) se traducen.
 
 ## Proyectos y placeholders
 
@@ -84,7 +97,8 @@ El idioma inicial es `fr` si el navegador lo pide o si es la última elección g
 ## Accesibilidad y movimiento reducido
 
 - `prefers-reduced-motion`: no se inicia el vídeo (queda el poster), se desactivan animaciones y scroll suave.
-- El modal del reel y el menú móvil atrapan el foco, se cierran con Escape y devuelven el foco al elemento que los abrió.
+- El modal reproductor y el menú móvil atrapan el foco, se cierran con Escape y devuelven el foco al elemento que los abrió.
+- Los controles del reproductor son botones nativos con `aria-label` traducidos; la barra de progreso es un `input[type=range]`; el iframe de YouTube queda fuera del recorrido de teclado. El enlace de play de cada proyecto es un enlace real a YouTube si no hay JavaScript.
 - Enlace «Saltar al contenido», `aria-label` en navegación, selector de idioma, botón de menú, modal y botón de copiar; foco visible; imágenes decorativas con `alt=""`; las tarjetas de proyecto muestran su título/categoría al recibir foco o en dispositivos sin hover.
 
 ## Probar en local
