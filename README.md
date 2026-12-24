@@ -1,15 +1,15 @@
-# nicomelo.com — Nico Melo · Director de Fotografía
+# nicomelo.com — Nicolás Melo · Director de Fotografía
 
-Portafolio estático multipágina de Nico Melo, director de fotografía. Home cinematográfica minimalista en blanco y negro con reel en bucle, una selección de tres piezas destacadas, CTA y footer; Showreel, Narrativa, Música, Branded Content y Contacto tienen páginas propias. Contacto integra además el perfil y el CV. Incluye fichas específicas para «Míniver — Noche Abismal» e «INFAMA_SHORT FILM».
+Portafolio estático multipágina de Nicolás Melo, director de fotografía. Home cinematográfica minimalista en blanco y negro con reel en bucle, una selección de tres piezas destacadas, CTA y footer; Showreel, Narrativa, Música, Branded Content y Contacto tienen páginas propias. Contacto integra además el perfil y el CV. Incluye fichas de Míniver — Noche Abismal, Infama, Expiación, A Rececho, Haerentia y Scarlette Bonnie.
 
 - Sin build ni dependencias de npm: el CSS, el JS, la fuente, los posters y el loop viven en `assets/`. La API de IFrame de YouTube solo se carga al pulsar play.
 - Selector ES / FR persistente en `localStorage` (`nm-lang`); actualiza textos, navegación, `<html lang>`, título y metadatos.
-- Navegación multipágina real: `index.html`, `showreel.html`, `narrativa.html`, `musica.html`, `branded-content.html`, `contacto.html` y las fichas `miniver-noche-abismal.html` e `infama-short-film.html`. Las antiguas URLs `proyectos.html` y `sobre-mi.html` redirigen para no romper enlaces.
+- Navegación multipágina real: `index.html`, `showreel.html`, `narrativa.html`, `musica.html`, `branded-content.html`, `contacto.html` y las fichas de cada proyecto. Las antiguas URLs `proyectos.html` y `sobre-mi.html` redirigen para no romper enlaces.
 - Hero `100vh` en el home con loop local seguro del showreel, botón de pausa/reanudar y botón `SCROLL` (sin monograma).
 - El reel completo se ve en `showreel.html` con el reproductor cinematográfico compartido.
-- Las fichas de Míniver e INFAMA_SHORT FILM concentran el vídeo y los créditos; las tarjetas y el home solo enlazan a ellas.
+- Las fichas de Míniver, Infama, Expiación, A Rececho, Haerentia y Scarlette Bonnie concentran el vídeo y los créditos; las tarjetas y el home solo enlazan a ellas.
 - Reproductor cinematográfico compartido para el reel completo y los videoclips: modal oscuro, controles propios, sin chrome ni recomendaciones de YouTube.
-- Home con una selección fija de tres piezas (Showreel, Infama y Míniver), con imágenes seguras y sin créditos.
+- Home con una selección fija de tres piezas (Showreel 2026, Infama y Míniver), con imágenes seguras y sin créditos.
 - Contacto con email y copiar al portapapeles, teléfono, Instagram y LinkedIn, e incluye el perfil de «Sobre mí» y la descarga del CV.
 - Listo para GitHub Pages con dominio propio (`CNAME` = `nicomelo.com`).
 
@@ -19,22 +19,30 @@ Portafolio estático multipágina de Nico Melo, director de fotografía. Home ci
 | --- | --- |
 | `index.html` | Home: hero con loop seguro, selección de tres piezas, CTA y footer. |
 | `showreel.html` | Página del showreel: póster y apertura del reel completo con el reproductor compartido. |
-| `narrativa.html` | Categoría Narrativa: tarjeta de INFAMA_SHORT FILM enlazada a su ficha. |
+| `narrativa.html` | Categoría Narrativa: tarjetas de Infama, Expiación, A Rececho y Haerentia enlazadas a sus fichas. |
 | `musica.html` | Categoría Música: tarjeta de Míniver — Noche Abismal enlazada a su ficha. |
-| `branded-content.html` | Categoría Branded Content preparada para proyectos, con estado vacío elegante. |
+| `branded-content.html` | Categoría Branded Content: tarjeta de Scarlette Bonnie enlazada a su ficha. |
 | `contacto.html` | Datos de contacto, perfil de «Sobre mí», descarga del CV y copiado del email. |
 | `miniver-noche-abismal.html` | Ficha del proyecto: reproductor y créditos completos de Míniver — Noche Abismal. |
-| `infama-short-film.html` | Ficha del cortometraje INFAMA_SHORT FILM: reproductor y créditos completos. Título tomado de YouTube oEmbed. |
+| `infama-short-film.html` | Ficha del cortometraje Infama: reproductor y créditos completos. |
+| `expiacion.html` | Ficha del cortometraje Expiación: reproductor y créditos base. |
+| `a-rececho.html` | Ficha del cortometraje A Rececho: reproductor y créditos base. |
+| `haerentia.html` | Ficha del cortometraje Haerentia: reproductor y créditos base. |
+| `scarlette-bonnie.html` | Ficha del fashion film Scarlette Bonnie: reproductor y créditos base. |
 | `proyectos.html` | Redirección legacy a `index.html` (no tiene enlace en el menú). |
 | `sobre-mi.html` | Redirección legacy a `contacto.html#sobre-mi` (no tiene enlace en el menú). |
-| `assets/styles.css` | Estilos compartidos por todas las páginas, incluida la selección del home y el estado vacío. |
+| `assets/styles.css` | Estilos compartidos por todas las páginas, incluidos subtítulos de proyecto, parrilla de tarjetas y selección del home. |
 | `assets/app.js` | Traducciones ES/FR, idioma persistente, menú móvil, vídeo del hero, reproductor de YouTube, copiar email y SCROLL. |
 | `assets/fonts/jost-latin-wght-normal.woff2` | Jost variable 300–700 servida en local. |
 | `assets/fonts/OFL.txt` | Licencia SIL Open Font License de Jost. |
 | `assets/showreel-loop.mp4` | Loop seguro del hero: 12 s, 1080p, H.264, sin audio, `faststart` (~2,4 MB). |
 | `assets/showreel-poster.jpg` | Poster del loop: fotograma seguro en 00:06.3 (detalle de vaso). |
 | `assets/music/miniver-noche-abismal-poster.jpg` | Poster 16:9 del videoclip «Míniver — Noche Abismal». |
-| `assets/narrative/infama-short-film-poster.jpg` | Poster 16:9 del cortometraje INFAMA_SHORT FILM. |
+| `assets/narrative/infama-short-film-poster.jpg` | Poster 16:9 del cortometraje Infama. |
+| `assets/narrative/expiacion-poster.jpg` | Poster 16:9 del cortometraje Expiación. |
+| `assets/narrative/a-rececho-poster.jpg` | Poster 16:9 del cortometraje A Rececho. |
+| `assets/narrative/haerentia-poster.jpg` | Poster 16:9 del cortometraje Haerentia. |
+| `assets/branded/scarlette-bonnie-poster.jpg` | Poster 16:9 del fashion film Scarlette Bonnie. |
 | `assets/projects/w1.svg`…`w6.svg` | Placeholders gráficos legacy, retirados de las páginas y no referenciados actualmente. |
 | `Nicolas-Melo-CV.pdf` | CV descargable desde Contacto. |
 | `CNAME` | Dominio personalizado de GitHub Pages. **No lo borres.** |
@@ -56,7 +64,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - El vídeo tiene `muted`, `loop`, `playsinline`, `preload="metadata"` y `poster`. El autoplay se inicia por JavaScript para poder respetar `prefers-reduced-motion`: con movimiento reducido queda el poster y el botón permite reproducirlo manualmente.
 - El botón `PAUSAR VÍDEO` / `REANUDAR VÍDEO` controla el loop.
 - El enlace `VER REEL COMPLETO` del home carga `showreel.html`. En esa página, el póster `.music-poster` abre el modal con el reel completo de 74 s en YouTube **con audio**; sin JavaScript, el enlace abre YouTube en otra pestaña.
-- El modal reproductor está en `showreel.html`, `miniver-noche-abismal.html` e `infama-short-film.html`. Al abrirse pausa el loop del home si existe; al cerrarse destruye el player y devuelve el foco.
+- El modal reproductor está en `showreel.html` y en todas las fichas de proyecto (Míniver, Infama, Expiación, A Rececho, Haerentia y Scarlette Bonnie). Al abrirse pausa el loop del home si existe; al cerrarse destruye el player y devuelve el foco.
 - Para regenerar el loop y el poster:
   ```bash
   ffmpeg -ss 0 -t 12 -i reel-source.mp4 -an -c:v libx264 -preset slow -crf 28 \
@@ -70,20 +78,25 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 
 ## Categorías y proyectos
 
-- **Narrativa**: `narrativa.html` muestra la tarjeta de **INFAMA_SHORT FILM** (vídeo `ZFGVkRBtcsc`, título tomado de YouTube oEmbed) y enlaza a `infama-short-film.html`. Para añadir otra pieza, crea su ficha con el bloque `.music-project`, añade una tarjeta en `narrativa.html` y, si corresponde, en la selección del home.
+- **Narrativa**: `narrativa.html` muestra cuatro tarjetas (Infama, Expiación, A Rececho y Haerentia) y enlaza a sus fichas. Para añadir otra pieza, crea su ficha con el bloque `.music-project`, añade una tarjeta en `narrativa.html` y, si corresponde, en la selección del home.
 - **Música**: `musica.html` muestra la tarjeta de **Míniver — Noche Abismal** (vídeo `L_secAidxks`) y enlaza a `miniver-noche-abismal.html`.
-- **Branded Content**: `branded-content.html` está preparada para proyectos. Mientras no haya ninguno cargado muestra un estado vacío; el HTML incluye una estructura base comentada para añadir una tarjeta `.project-card--featured` y su ficha. No se han inventado piezas de marca.
-- **Selección del home**: tres tarjetas fijas (Showreel, INFAMA_SHORT FILM y Míniver — Noche Abismal) con imágenes seguras/profesionales y sin créditos. Si se cambia la selección, mantén tres piezas y evita placeholders genéricos.
+- **Branded Content**: `branded-content.html` muestra la tarjeta de **Scarlette Bonnie** (fashion film, vídeo `pc4xBBokaLc`) y enlaza a `scarlette-bonnie.html`. El HTML incluye un comentario de estructura para añadir más piezas.
+- **Selección del home**: tres tarjetas fijas (Showreel 2026, Infama y Míniver — Noche Abismal) con imágenes seguras/profesionales y sin créditos. Si se cambia la selección, mantén tres piezas y evita placeholders genéricos.
 - Las antiguas tarjetas placeholder y el bloque de «Últimos trabajos» se retiraron. Los SVG `assets/projects/w1.svg`…`w6.svg` quedan como assets legacy sin referencia.
 - Las claves de texto para las fichas son `field.*`, `role.director`, `specs.digital`, `w1.*`…`w6.*`, `filter.*` y `cat.*` dentro de `I18N` en `assets/app.js`, aunque las fichas actuales usan sobre todo `music.*`, `cat.*`, `music.category`, `project.*` y `music.credits`.
 
 ## Fichas y créditos
 
-- Las fichas son `miniver-noche-abismal.html` e `infama-short-film.html`. El vídeo y los créditos están **solo** en ellas; el home y las páginas de categoría solo muestran tarjetas que enlazan a las fichas.
+- Las fichas son `miniver-noche-abismal.html`, `infama-short-film.html`, `expiacion.html`, `a-rececho.html`, `haerentia.html` y `scarlette-bonnie.html`. El vídeo y los créditos están **solo** en ellas; el home y las páginas de categoría solo muestran tarjetas que enlazan a las fichas.
 - **Míniver — Noche Abismal**: categoría **Música / Videoclip**, vídeo de YouTube `L_secAidxks`; créditos completos con «Director de fotografía: Nicolás Melo».
-- **INFAMA_SHORT FILM**: categoría **Narrativa**, vídeo de YouTube `ZFGVkRBtcsc`; créditos completos con «Director de fotografía: Nicolás Melo» y «Guion y Dirección: Chema Ramírez».
+- **Infama**: categoría **Narrativa**, vídeo de YouTube `ZFGVkRBtcsc`; créditos completos con «Director de fotografía: Nicolás Melo» y «Guion y Dirección: Chema Ramírez».
+- **Expiación**: categoría **Narrativa**, vídeo de YouTube `ZnvhPW0JkVw`; crédito base «Director de fotografía: Nicolás Melo» y espacio comentado para más créditos.
+- **A Rececho**: categoría **Narrativa**, vídeo de YouTube `tfU2mWXtFQg`; crédito base «Director de fotografía: Nicolás Melo» y espacio comentado para más créditos. El título original de YouTube contiene un typo; en la web se muestra «A Rececho».
+- **Haerentia**: categoría **Narrativa**, vídeo de YouTube `AEgH_xD6cpw`; crédito base «Director de fotografía: Nicolás Melo» y espacio comentado para más créditos.
+- **Scarlette Bonnie**: categoría **Branded Content**, vídeo de YouTube `pc4xBBokaLc`; crédito base «Director de fotografía: Nicolás Melo» y espacio comentado para más créditos.
 - Los créditos están en `.music-credits__grid` (dos columnas en escritorio, una en móvil) y `.music-credits__notes`. Se mantienen en español también en la versión FR; solo las etiquetas de interfaz (`CRÉDITOS`/`CRÉDITS`, categoría, controles) se traducen.
-- El enlace de vuelta de INFAMA_SHORT FILM apunta a `narrativa.html`; el de Míniver, a `musica.html`.
+- Los enlaces de vuelta de Infama, Expiación, A Rececho y Haerentia apuntan a `narrativa.html`; los de Míniver, a `musica.html`, y el de Scarlette Bonnie, a `branded-content.html`.
+- Los títulos visibles de proyecto y de modal no usan guiones bajos. El único `_` que queda es el identificador original de YouTube de Haerentia, `AEgH_xD6cpw`, necesario para reproducir el vídeo.
 
 ## Contacto y contenido provisional
 
@@ -96,7 +109,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 
 ## Editar textos y traducciones
 
-Los textos visibles llevan `data-i18n="clave"` (o `data-i18n-aria-label`) y las traducciones están en el objeto `I18N` de `assets/app.js`, con las claves `es` y `fr`. Para cambiar un texto, edita las dos versiones; para añadir uno nuevo, añade el atributo en el HTML y la clave en ambos idiomas. El título y la meta description se eligen según `data-page` (`home`, `showreel`, `narrativa`, `music`, `branded`, `contact`, `miniver` o `infama`) en el `<html>`.
+Los textos visibles llevan `data-i18n="clave"` (o `data-i18n-aria-label`) y las traducciones están en el objeto `I18N` de `assets/app.js`, con las claves `es` y `fr`. Para cambiar un texto, edita las dos versiones; para añadir uno nuevo, añade el atributo en el HTML y la clave en ambos idiomas. El título y la meta description se eligen según `data-page` (`home`, `showreel`, `narrativa`, `music`, `branded`, `contact`, `miniver`, `infama`, `expiacion`, `rececho`, `haerentia` o `scarlette`) en el `<html>`.
 
 El idioma inicial es `fr` si el navegador lo pide o si es la última elección guardada; en cualquier otro caso es `es`. Las etiquetas `ES` / `FR` de la cabecera (y del menú móvil) permiten cambiarlo.
 

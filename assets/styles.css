@@ -539,6 +539,7 @@ button { color: inherit; font: inherit; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(.8rem, 2vw, 1.75rem);
 }
+.project-grid--cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .project-card {
   position: relative;
   display: block;
@@ -608,6 +609,13 @@ button { color: inherit; font: inherit; }
   color: rgba(255, 255, 255, .7);
   font-size: .56rem;
   letter-spacing: .22em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.project-card__subtitle {
+  color: rgba(255, 255, 255, .62);
+  font-size: .56rem;
+  letter-spacing: .2em;
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -764,6 +772,13 @@ button { color: inherit; font: inherit; }
   font-weight: 400;
   letter-spacing: -.01em;
   line-height: 1.1;
+}
+.music-poster__subtitle {
+  color: rgba(255, 255, 255, .72);
+  font-size: .6rem;
+  letter-spacing: .18em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 .music-credits { margin-top: clamp(2rem, 4vw, 3.5rem); }
 .music-credits__title {
@@ -1334,6 +1349,15 @@ button { color: inherit; font: inherit; }
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: -.01em;
+}
+.project-subtitle {
+  margin: .75rem 0 0;
+  color: var(--muted);
+  font-size: clamp(.66rem, .9vw, .78rem);
+  font-weight: 300;
+  letter-spacing: .2em;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 .page .contact__details { margin-top: 0; }
 .back-link {
