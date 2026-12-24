@@ -66,6 +66,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
   ```
 - Si cambias de reel, actualiza en `showreel.html` el enlace `[data-video-open]` (`href`, `data-video-id`, `data-video-title`, `data-video-watch` y `data-video-poster`), además de `assets/showreel-loop.mp4` y `assets/showreel-poster.jpg`.
 - El reproductor usa la YouTube IFrame API con `controls=0`, `modestbranding=1`, `rel=0`, `iv_load_policy=3` y controles propios (play/pausa, progreso, tiempo, silencio y pantalla completa). El iframe no se carga hasta el primer play. Al pausar se muestra un poster propio que tapa la interfaz de YouTube; al terminar se tapa la pantalla final con una capa de repetición. Al cerrar el modal se destruye el player.
+- Cada reproductor envuelve el iframe en `.yt-clip` y lo sobredimensiona con escala uniforme 16:9 para recortar la barra superior de título/canal de YouTube; en pantallas de hasta 1000 px el recorte superior se amplía. El overlay inferior oculta el logo de YouTube. El iframe y el overlay llevan `pointer-events: none`; los controles propios quedan por encima con `z-index` superior.
 
 ## Categorías y proyectos
 

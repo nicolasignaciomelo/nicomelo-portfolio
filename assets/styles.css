@@ -1066,12 +1066,44 @@ button { color: inherit; font: inherit; }
   aspect-ratio: auto;
 }
 .video-player__mount { position: absolute; inset: 0; }
-.video-player__mount iframe {
+.yt-clip {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.yt-clip iframe {
+  position: absolute;
+  top: -10%;
+  left: -5%;
+  width: 110%;
+  height: 110%;
+  border: 0;
+  pointer-events: none;
+}
+.yt-clip__overlay {
   position: absolute;
   inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0 78%, #050505 88% 100%);
+}
+@media (max-width: 1000px) {
+  .yt-clip iframe {
+    top: -28%;
+    left: -15%;
+    width: 130%;
+    height: 130%;
+  }
+  .yt-clip__overlay {
+    background: linear-gradient(180deg, transparent 0 60%, #050505 70% 100%);
+  }
+}
+.video-player__stage:fullscreen .yt-clip,
+.video-player__stage:-webkit-full-screen .yt-clip {
   width: 100%;
   height: 100%;
-  border: 0;
+  aspect-ratio: auto;
 }
 .video-player__click {
   position: absolute;
