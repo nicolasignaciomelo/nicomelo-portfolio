@@ -816,6 +816,40 @@ button { color: inherit; font: inherit; }
   color: var(--fg);
   font-weight: 400;
 }
+.credit-name--highlight {
+  color: #fff;
+  font-weight: 600;
+}
+.credits-details {
+  margin-top: clamp(1.8rem, 3.5vw, 2.8rem);
+  padding-top: clamp(1rem, 2vw, 1.4rem);
+  border-top: 1px solid var(--line);
+}
+.credits-details__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--muted);
+  font-size: .64rem;
+  font-weight: 400;
+  letter-spacing: .14em;
+  line-height: 1.4;
+  transition: color .2s ease;
+}
+.credits-details__summary::-webkit-details-marker { display: none; }
+.credits-details__summary::after {
+  content: "+";
+  color: var(--fg);
+  font-size: .85rem;
+  line-height: 1;
+  transform: translateY(-.04em);
+}
+.credits-details[open] .credits-details__summary::after { content: "−"; }
+.credits-details__summary:hover,
+.credits-details__summary:focus-visible { color: var(--fg); }
+.credits-details .music-credits__grid { margin-top: clamp(1.4rem, 3vw, 2rem); }
 .music-credits__notes {
   display: flex;
   flex-direction: column;

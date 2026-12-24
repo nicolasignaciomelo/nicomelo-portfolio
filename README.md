@@ -25,9 +25,9 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `contacto.html` | Datos de contacto, perfil de «Sobre mí», descarga del CV y copiado del email. |
 | `miniver-noche-abismal.html` | Ficha del proyecto: reproductor y créditos completos de Míniver — Noche Abismal. |
 | `infama-short-film.html` | Ficha del cortometraje Infama: reproductor y créditos completos. |
-| `expiacion.html` | Ficha del cortometraje Expiación: reproductor y créditos base. |
-| `a-rececho.html` | Ficha del cortometraje A Rececho: reproductor y créditos base. |
-| `haerentia.html` | Ficha del cortometraje Haerentia: reproductor y créditos base. |
+| `expiacion.html` | Ficha del cortometraje Expiación: reproductor y créditos completos. |
+| `a-rececho.html` | Ficha del cortometraje A Rececho: reproductor y créditos completos, con departamentos secundarios en un `<details>`. |
+| `haerentia.html` | Ficha del cortometraje Haerentia: reproductor y créditos completos. |
 | `scarlette-bonnie.html` | Ficha del fashion film Scarlette Bonnie: reproductor y créditos base. |
 | `proyectos.html` | Redirección legacy a `index.html` (no tiene enlace en el menú). |
 | `sobre-mi.html` | Redirección legacy a `contacto.html#sobre-mi` (no tiene enlace en el menú). |
@@ -90,9 +90,9 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - Las fichas son `miniver-noche-abismal.html`, `infama-short-film.html`, `expiacion.html`, `a-rececho.html`, `haerentia.html` y `scarlette-bonnie.html`. El vídeo y los créditos están **solo** en ellas; el home y las páginas de categoría solo muestran tarjetas que enlazan a las fichas.
 - **Míniver — Noche Abismal**: categoría **Música / Videoclip**, vídeo de YouTube `L_secAidxks`; créditos completos con «Director de fotografía: Nicolás Melo».
 - **Infama**: categoría **Narrativa**, vídeo de YouTube `ZFGVkRBtcsc`; créditos completos con «Director de fotografía: Nicolás Melo» y «Guion y Dirección: Chema Ramírez».
-- **Expiación**: categoría **Narrativa**, vídeo de YouTube `ZnvhPW0JkVw`; crédito base «Director de fotografía: Nicolás Melo» y espacio comentado para más créditos.
-- **A Rececho**: categoría **Narrativa**, vídeo de YouTube `tfU2mWXtFQg`; crédito base «Director de fotografía: Nicolás Melo» y espacio comentado para más créditos. El título original de YouTube contiene un typo; en la web se muestra «A Rececho».
-- **Haerentia**: categoría **Narrativa**, vídeo de YouTube `AEgH_xD6cpw`; crédito base «Director de fotografía: Nicolás Melo» y espacio comentado para más créditos.
+- **Expiación**: categoría **Narrativa**, vídeo de YouTube `ZnvhPW0JkVw`; créditos completos con «Dirección de fotografía: Nicolás Aguilera» destacada.
+- **A Rececho**: categoría **Narrativa**, vídeo de YouTube `tfU2mWXtFQg`; créditos principales y de cámara/dirección visibles, con el resto de departamentos en un `<details>` nativo. «Dirección de fotografía: Nicolás Aguilera» queda destacada. El título original de YouTube contiene un typo; en la web se muestra «A Rececho».
+- **Haerentia**: categoría **Narrativa**, vídeo de YouTube `AEgH_xD6cpw`; créditos completos con «Dirección de fotografía, montaje y color grading: Nicolás Aguilera» destacada.
 - **Scarlette Bonnie**: categoría **Branded Content**, vídeo de YouTube `pc4xBBokaLc`; crédito base «Director de fotografía: Nicolás Melo» y espacio comentado para más créditos.
 - Los créditos están en `.music-credits__grid` (dos columnas en escritorio, una en móvil) y `.music-credits__notes`. Se mantienen en español también en la versión FR; solo las etiquetas de interfaz (`CRÉDITOS`/`CRÉDITS`, categoría, controles) se traducen.
 - Los enlaces de vuelta de Infama, Expiación, A Rececho y Haerentia apuntan a `narrativa.html`; los de Míniver, a `musica.html`, y el de Scarlette Bonnie, a `branded-content.html`.
