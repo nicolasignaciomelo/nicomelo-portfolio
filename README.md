@@ -82,6 +82,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - **Música**: `musica.html` muestra la tarjeta de **Míniver — Noche Abismal** (vídeo `L_secAidxks`) y enlaza a `miniver-noche-abismal.html`.
 - **Branded Content**: `branded-content.html` muestra la tarjeta de **Scarlette Bonnie** (fashion film, vídeo `pc4xBBokaLc`) y enlaza a `scarlette-bonnie.html`. El HTML incluye un comentario de estructura para añadir más piezas.
 - **Selección del home**: tres tarjetas fijas (Showreel 2026, Infama y Míniver — Noche Abismal) con imágenes seguras/profesionales y sin créditos. Si se cambia la selección, mantén tres piezas y evita placeholders genéricos.
+- **Tarjetas de proyecto**: todas usan la misma proporción 16:9, `height: 100%` dentro de una cuadrícula con `align-items: stretch` y captions ancladas abajo a la izquierda. Las imágenes y vídeos usan `object-fit: cover`; los pósters de proyecto están normalizados a 16:9 sin bandas negras integradas.
 - Las antiguas tarjetas placeholder y el bloque de «Últimos trabajos» se retiraron. Los SVG `assets/projects/w1.svg`…`w6.svg` quedan como assets legacy sin referencia.
 - Las claves de texto para las fichas son `field.*`, `role.director`, `specs.digital`, `w1.*`…`w6.*`, `filter.*` y `cat.*` dentro de `I18N` en `assets/app.js`, aunque las fichas actuales usan sobre todo `music.*`, `cat.*`, `music.category`, `project.*` y `music.credits`.
 

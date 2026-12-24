@@ -537,13 +537,16 @@ button { color: inherit; font: inherit; }
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
   gap: clamp(.8rem, 2vw, 1.75rem);
 }
 .project-grid--cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .project-card {
   position: relative;
   display: block;
-  aspect-ratio: 4 / 5;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--bg-soft);
   color: #fff;
@@ -555,8 +558,17 @@ button { color: inherit; font: inherit; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  display: block;
   opacity: .88;
   transition: transform .9s var(--ease), opacity .5s ease;
+}
+.project-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 .project-card:hover .project-card__img,
 .project-card:focus-visible .project-card__img {
