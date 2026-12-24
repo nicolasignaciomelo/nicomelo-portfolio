@@ -1,12 +1,14 @@
 # nicomelo.com — Nico Melo · Director de Fotografía
 
-Portafolio estático de Nico Melo, director de fotografía. Home cinematográfica minimalista en blanco y negro con reel a pantalla completa, últimos trabajos, música, sobre mí y contacto. Incluye una página aparte con las fichas detalladas de los proyectos.
+Portafolio estático multipágina de Nico Melo, director de fotografía. Home cinematográfica minimalista en blanco y negro con reel en bucle, últimos proyectos, CTA y footer; Showreel, Proyectos, Música, Sobre mí/CV y Contacto tienen páginas propias. Incluye una ficha específica para «Míniver — Noche Abismal».
 
 - Sin build ni dependencias de npm: el CSS, el JS, la fuente, los posters y el loop viven en `assets/`. La API de IFrame de YouTube solo se carga al pulsar play.
 - Selector ES / FR persistente en `localStorage` (`nm-lang`); actualiza textos, navegación, `<html lang>`, título y metadatos.
-- Hero `100vh` con loop local del showreel, botón de pausa/reanudar e indicador de scroll.
+- Navegación multipágina real: `index.html`, `showreel.html`, `proyectos.html`, `musica.html`, `sobre-mi.html`, `contacto.html` y la ficha `miniver-noche-abismal.html`.
+- Hero `100vh` en el home con loop local del showreel, botón de pausa/reanudar y botón `SCROLL` (sin monograma).
+- El reel completo se ve en `showreel.html` con el reproductor cinematográfico compartido.
+- La ficha de Míniver concentra el vídeo y los créditos; en el home solo hay una tarjeta que enlaza a ella.
 - Reproductor cinematográfico compartido para el reel completo y los videoclips: modal oscuro, controles propios, sin chrome ni recomendaciones de YouTube.
-- Sección `#musica` con el primer videoclip y sus créditos; preparada para añadir más proyectos.
 - Grid de últimos trabajos con placeholders B/N y hover con título/categoría.
 - Contacto con email y copiar al portapapeles, teléfono, Instagram y LinkedIn.
 - Listo para GitHub Pages con dominio propio (`CNAME` = `nicomelo.com`).
@@ -15,10 +17,15 @@ Portafolio estático de Nico Melo, director de fotografía. Home cinematográfic
 
 | Archivo | Para qué sirve |
 | --- | --- |
-| `index.html` | Home: hero, últimos trabajos, música, sobre mí, CTA de contacto, footer, modal reproductor y menú móvil. |
-| `proyectos.html` | Fichas detalladas de los proyectos (filtros, rol, ficha técnica, brief y decisión visual). Se conserva para irla rellenando. |
-| `assets/styles.css` | Estilos compartidos por las dos páginas. |
-| `assets/app.js` | Traducciones ES/FR, idioma persistente, menú móvil, vídeo, reproductor de YouTube, filtros y copiar email. |
+| `index.html` | Home: hero con loop, últimos proyectos (con tarjeta destacada de Míniver), CTA y footer. |
+| `showreel.html` | Página del showreel: póster y apertura del reel completo con el reproductor compartido. |
+| `proyectos.html` | Fichas detalladas y filtrables (Narrativa, Comerciales, Branded Content, Música). Incluye la tarjeta destacada de Míniver enlazada a su ficha. |
+| `musica.html` | Página de música: listado de proyectos musicales; la tarjeta de Míniver enlaza a su ficha. |
+| `sobre-mi.html` | Perfil y bloque de CV. |
+| `contacto.html` | Datos de contacto y copiado del email. |
+| `miniver-noche-abismal.html` | Ficha del proyecto: reproductor y créditos completos de Míniver — Noche Abismal. |
+| `assets/styles.css` | Estilos compartidos por todas las páginas. |
+| `assets/app.js` | Traducciones ES/FR, idioma persistente, menú móvil, vídeo, reproductor de YouTube, filtros, copiar email y SCROLL. |
 | `assets/fonts/jost-latin-wght-normal.woff2` | Jost variable 300–700 servida en local. |
 | `assets/fonts/OFL.txt` | Licencia SIL Open Font License de Jost. |
 | `assets/showreel.mp4` | Loop del hero: 12 s, 1080p, H.264, sin audio, `faststart` (~752 KB). |
@@ -29,14 +36,13 @@ Portafolio estático de Nico Melo, director de fotografía. Home cinematográfic
 | `CNAME` | Dominio personalizado de GitHub Pages. **No lo borres.** |
 | `.nojekyll` | Evita el procesado de Jekyll en GitHub Pages. **No lo borres.** |
 
-## Home y anclas
+## Páginas y navegación
 
-- `#showreel`: hero a pantalla completa con el vídeo de fondo.
-- `#proyectos` (y alias `#trabajos`): «Últimos trabajos».
-- `#musica`: videoclip «Míniver — Noche Abismal» y créditos.
-- `#sobre-mi`: texto de perfil y bloque de CV.
-- `#contacto`: CTA gigante `HABLEMOS` / `PARLONS-EN` + datos de contacto. El CTA enlaza a `#contacto-datos`, dentro de la misma sección.
-- La cabecera es fija y transparente sobre el hero; al hacer scroll gana fondo oscuro. En móvil se abre un menú a pantalla completa con las mismas anclas y el selector de idioma.
+- La marca `NICO MELO` de la cabecera (y del menú móvil) enlaza siempre a `index.html`.
+- El menú superior enlaza a `showreel.html`, `proyectos.html`, `musica.html`, `sobre-mi.html` y `contacto.html`; la página actual se marca con `aria-current="page"`.
+- Ya no hay navegación por anclas. El botón `SCROLL` del hero baja a la sección de proyectos del home mediante JavaScript.
+- El home solo contiene: hero con showreel, últimos proyectos (tarjetas), CTA `HABLEMOS / RODEMOS` (FR `PARLONS / TOURNONS`) y footer.
+- Las tarjetas de Míniver en Home, Proyectos y Música enlazan a `miniver-noche-abismal.html`.
 
 ## Reel y vídeo
 
@@ -44,30 +50,31 @@ El loop del hero está hecho a partir del reel de YouTube `Z9Kmcygf31g` (74 s): 
 
 - El vídeo tiene `muted`, `loop`, `playsinline`, `preload="metadata"` y `poster`. El autoplay se inicia por JavaScript para poder respetar `prefers-reduced-motion`: con movimiento reducido queda el poster y el botón permite reproducirlo manualmente.
 - El botón `PAUSAR VÍDEO` / `REANUDAR VÍDEO` controla el loop.
-- `VER REEL COMPLETO` abre un modal con el reel completo de 74 s en YouTube **con audio**; sin JavaScript, el enlace abre YouTube en otra pestaña. El modal pausa el loop de fondo y lo reanuda al cerrarse si estaba reproduciéndose.
+- El enlace `VER REEL COMPLETO` del home carga `showreel.html`. En esa página, el póster `.music-poster` abre el modal con el reel completo de 74 s en YouTube **con audio**; sin JavaScript, el enlace abre YouTube en otra pestaña.
+- El modal reproductor está en `showreel.html` y `miniver-noche-abismal.html`. Al abrirse pausa el loop del home si existe; al cerrarse destruye el player y devuelve el foco.
 - Para regenerar el loop:
   ```bash
   ffmpeg -ss 54 -t 12 -i reel-source.mp4 -an -c:v libx264 -preset slow -crf 24 \
     -profile:v high -level 4.1 -pix_fmt yuv420p -movflags +faststart \
     -vf "scale=1920:1080:flags=lanczos" assets/showreel.mp4
   ```
-- Si cambias de reel, actualiza en el enlace `[data-video-open]` su `href`, `data-video-id`, `data-video-title`, `data-video-watch` y `data-video-poster`, además de `assets/showreel.mp4` y `assets/showreel-poster.jpg`.
+- Si cambias de reel, actualiza en `showreel.html` el enlace `[data-video-open]` (`href`, `data-video-id`, `data-video-title`, `data-video-watch` y `data-video-poster`), además de `assets/showreel.mp4` y `assets/showreel-poster.jpg`.
 - El reproductor usa la YouTube IFrame API con `controls=0`, `modestbranding=1`, `rel=0`, `iv_load_policy=3` y controles propios (play/pausa, progreso, tiempo, silencio y pantalla completa). El iframe no se carga hasta el primer play. Al pausar se muestra un poster propio que tapa la interfaz de YouTube; al terminar se tapa la pantalla final con una capa de repetición. Al cerrar el modal se destruye el player.
 
 ## Música
 
-- La sección `#musica` es independiente de `#proyectos` y de los filtros de `proyectos.html`.
+- `musica.html` es una página independiente con el listado de música. La tarjeta de Míniver enlaza a la ficha; el Home y Proyectos enlazan también a la misma ficha.
 - Primer proyecto: **Míniver — Noche Abismal**, categoría **Música / Videoclip**, vídeo de YouTube `L_secAidxks`.
-- En `index.html`, el enlace `.music-poster` lleva `data-video-open`, `data-video-id`, `data-video-title`, `data-video-watch` y `data-video-poster`; el modal compartido usa esos datos.
-- Para añadir otro proyecto de música: duplica el `<article class="music-project">`, cambia esos `data-video-*`, el `href` del enlace, la imagen del poster y los créditos. El reproductor no necesita cambios.
+- El vídeo y los créditos completos están solo en `miniver-noche-abismal.html`. Allí el enlace `.music-poster` lleva `data-video-open`, `data-video-id`, `data-video-title`, `data-video-watch` y `data-video-poster`; el modal compartido usa esos datos.
+- Para añadir otro proyecto de música: crea su ficha con el bloque `.music-project` (póster, vídeo y créditos), añade la tarjeta correspondiente en `musica.html` y, si debe aparecer en los listados, en `proyectos.html` y `index.html`; enlaza todos a la nueva ficha. Las fichas usan también el modal mediante `[data-video-open]`.
 - Los créditos están en el HTML dentro de `.music-credits__grid` (dos columnas en escritorio, una en móvil) y `.music-credits__notes`. Se mantienen en español también en la versión FR; solo las etiquetas de interfaz (`MÚSICA`/`MUSIQUE`, categoría, `CRÉDITOS`/`CRÉDITS`, controles) se traducen.
 
 ## Proyectos y placeholders
 
-- Las seis tarjetas de `index.html` usan los títulos y categorías actuales (Narrativa, Comerciales, Branded Content), sin enlaces reales todavía.
+- El home conserva las seis tarjetas de placeholder (Narrativa, Comerciales, Branded Content) y añade la tarjeta destacada de Míniver. Las tarjetas de placeholder no tienen enlaces reales todavía.
 - Para activar una tarjeta: sustituye `assets/projects/wN.svg` por la imagen definitiva (ideal 4:5), cambia `href="#"` por la URL del proyecto o vídeo, elimina `aria-disabled="true"` y añade un texto alternativo en el `alt` de la imagen (ahora está vacío porque es decorativa).
 - El clic de las tarjetas con `href="#"` se cancela desde `assets/app.js` para que los placeholders no salten al inicio.
-- `proyectos.html` conserva la parrilla detallada con filtros Todo / Narrativa / Comerciales / Branded Content y los campos rol, ficha técnica, reto/brief y decisión visual. Los vídeos de esa página siguen siendo marcadores `.embed` 16:9; para publicar uno, sustituye el bloque `.embed` por un iframe de Vimeo o YouTube:
+- `proyectos.html` conserva la parrilla detallada con filtros Todo / Narrativa / Comerciales / Branded Content / Música y los campos rol, ficha técnica, reto/brief y decisión visual. La tarjeta destacada de Míniver enlaza a su ficha. Los vídeos de los placeholders siguen siendo marcadores `.embed` 16:9; para publicar uno, sustituye el bloque `.embed` por un iframe de Vimeo o YouTube:
   ```html
   <div class="embed">
     <iframe src="https://player.vimeo.com/video/ID_DEL_VIDEO"
@@ -82,7 +89,7 @@ El loop del hero está hecho a partir del reel de YouTube `Z9Kmcygf31g` (74 s): 
 
 ## Contacto y contenido provisional
 
-- **Contacto**: email `nicolasignacio.melo@gmail.com` con botón de copiar (Clipboard API con fallback a `execCommand`), teléfono `686302370` (`tel:+34686302370`), Instagram `@soyelmelo` y LinkedIn. Están en la sección `#contacto` y en el pie.
+- **Contacto**: email `nicolasignacio.melo@gmail.com` con botón de copiar (Clipboard API con fallback a `execCommand`), teléfono `686302370` (`tel:+34686302370`), Instagram `@soyelmelo` y LinkedIn. Los datos están en `contacto.html` y en el pie; el CTA del home enlaza a `contacto.html`.
 - **Vimeo**: no había ningún enlace a Vimeo en el código, así que no se ha inventado; se añadirá cuando exista la URL.
 - **CV**: `Nicolas-Melo-CV.pdf` es un resumen provisional generado a partir del contenido del sitio. Sustitúyelo por el CV completo manteniendo el nombre del archivo, o actualiza el enlace `href` si cambias el nombre.
 - **Textos de las fichas**: títulos, roles, fichas técnicas, briefs y decisiones visuales son borradores editables. La ficha técnica usa `Digital · 16:9 · Color` como valor provisional.
@@ -90,7 +97,7 @@ El loop del hero está hecho a partir del reel de YouTube `Z9Kmcygf31g` (74 s): 
 
 ## Editar textos y traducciones
 
-Los textos visibles llevan `data-i18n="clave"` (o `data-i18n-aria-label`) y las traducciones están en el objeto `I18N` de `assets/app.js`, con las claves `es` y `fr`. Para cambiar un texto, edita las dos versiones; para añadir uno nuevo, añade el atributo en el HTML y la clave en ambos idiomas. El título y la meta description se eligen según `data-page` (`home` o `projects`) en el `<html>`.
+Los textos visibles llevan `data-i18n="clave"` (o `data-i18n-aria-label`) y las traducciones están en el objeto `I18N` de `assets/app.js`, con las claves `es` y `fr`. Para cambiar un texto, edita las dos versiones; para añadir uno nuevo, añade el atributo en el HTML y la clave en ambos idiomas. El título y la meta description se eligen según `data-page` (`home`, `showreel`, `projects`, `music`, `about`, `contact` o `miniver`) en el `<html>`.
 
 El idioma inicial es `fr` si el navegador lo pide o si es la última elección guardada; en cualquier otro caso es `es`. Las etiquetas `ES` / `FR` de la cabecera (y del menú móvil) permiten cambiarlo.
 
@@ -98,6 +105,7 @@ El idioma inicial es `fr` si el navegador lo pide o si es la última elección g
 
 - `prefers-reduced-motion`: no se inicia el vídeo (queda el poster), se desactivan animaciones y scroll suave.
 - El modal reproductor y el menú móvil atrapan el foco, se cierran con Escape y devuelven el foco al elemento que los abrió.
+- Cada página tiene un único `h1`; la navegación marca la página activa con `aria-current="page"`.
 - Los controles del reproductor son botones nativos con `aria-label` traducidos; la barra de progreso es un `input[type=range]`; el iframe de YouTube queda fuera del recorrido de teclado. El enlace de play de cada proyecto es un enlace real a YouTube si no hay JavaScript.
 - Enlace «Saltar al contenido», `aria-label` en navegación, selector de idioma, botón de menú, modal y botón de copiar; foco visible; imágenes decorativas con `alt=""`; las tarjetas de proyecto muestran su título/categoría al recibir foco o en dispositivos sin hover.
 

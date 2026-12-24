@@ -4,9 +4,19 @@
   var I18N = {
     es: {
       "meta.home.title": "NICO MELO — Director de Fotografía",
-      "meta.home.desc": "Reel, últimos trabajos, música y contacto de Nico Melo, director de fotografía.",
+      "meta.home.desc": "Reel, últimos proyectos y contacto de Nico Melo, director de fotografía.",
+      "meta.showreel.title": "Showreel — Nico Melo",
+      "meta.showreel.desc": "Showreel de Nico Melo, director de fotografía: reel completo con audio, narrativa, publicidad y música.",
       "meta.projects.title": "Proyectos — Nico Melo",
-      "meta.projects.desc": "Fichas detalladas de los proyectos de Nico Melo, director de fotografía: rol, ficha técnica, brief y decisión visual.",
+      "meta.projects.desc": "Proyectos de Nico Melo, director de fotografía: narrativa, comerciales, branded content y música.",
+      "meta.music.title": "Música — Nico Melo",
+      "meta.music.desc": "Videoclips y proyectos musicales de Nico Melo, director de fotografía.",
+      "meta.about.title": "Sobre mí — Nico Melo",
+      "meta.about.desc": "Perfil y CV de Nico Melo, director de fotografía.",
+      "meta.contact.title": "Contacto — Nico Melo",
+      "meta.contact.desc": "Contacto de Nico Melo, director de fotografía: email, teléfono, Instagram y LinkedIn.",
+      "meta.miniver.title": "Míniver — Noche Abismal — Nico Melo",
+      "meta.miniver.desc": "Míniver — Noche Abismal, videoclip con dirección de fotografía de Nico Melo.",
       "skip": "Saltar al contenido",
       "lang.label": "Idioma",
       "nav.label": "Principal",
@@ -27,6 +37,11 @@
       "modal.title": "REEL 2026 — NICO MELO",
       "modal.close": "CERRAR",
       "modal.youtube": "ABRIR EN YOUTUBE",
+      "project.viewFicha": "VER FICHA COMPLETA",
+      "project.backMusic": "VOLVER A MÚSICA",
+      "showreel.eyebrow": "REEL",
+      "showreel.title": "SHOWREEL",
+      "showreel.description": "El reel completo de Nico Melo, director de fotografía.",
       "music.eyebrow": "PROYECTOS MUSICALES",
       "music.title": "MÚSICA",
       "music.description": "Videoclips y piezas musicales.",
@@ -45,7 +60,7 @@
       "player.error": "No se pudo cargar el vídeo.",
       "projects.eyebrow": "SELECCIÓN",
       "projects.title": "ÚLTIMOS TRABAJOS",
-      "projects.description": "Narrativa, comerciales y branded content. Una selección de piezas recientes.",
+      "projects.description": "Narrativa, comerciales, branded content y música. Una selección de piezas recientes.",
       "projects.fullFichas": "VER FICHAS COMPLETAS",
       "about.eyebrow": "SOBRE MÍ",
       "about.title": "DIRECTOR DE FOTOGRAFÍA",
@@ -56,7 +71,7 @@
       "cv.fact1": "Dirección y fotografía",
       "cv.fact2": "Narrativa, comerciales y branded content",
       "cv.btn": "DESCARGAR CV (PDF)",
-      "contact.cta": "HABLEMOS",
+      "contact.cta": "HABLEMOS / RODEMOS",
       "contact.desc": "Para ver las piezas completas, guiones o referencias, escríbeme.",
       "contact.emailLabel": "CORREO ELECTRÓNICO",
       "contact.phoneLabel": "TELÉFONO",
@@ -67,12 +82,13 @@
       "projectsPage.back": "VOLVER AL HOME",
       "projectsPage.eyebrow": "PROYECTOS",
       "projectsPage.title": "FICHAS DE PROYECTOS",
-      "projectsPage.desc": "Narrativa, comerciales y branded content. Filtra por categoría y explora el rol, la ficha técnica, el reto y la decisión visual de cada pieza.",
+      "projectsPage.desc": "Narrativa, comerciales, branded content y música. Filtra por categoría y explora el rol, la ficha técnica, el reto y la decisión visual de cada pieza.",
       "works.filterLabel": "Filtrar proyectos",
       "filter.all": "TODO",
       "filter.narrativa": "NARRATIVA",
       "filter.comerciales": "COMERCIALES",
       "filter.branded": "BRANDED CONTENT",
+      "filter.musica": "MÚSICA",
       "cat.narrativa": "Narrativa",
       "cat.comerciales": "Comerciales",
       "cat.branded": "Branded Content",
@@ -106,9 +122,19 @@
     },
     fr: {
       "meta.home.title": "NICO MELO — Directeur de la photographie",
-      "meta.home.desc": "Reel, derniers travaux, musique et contact de Nico Melo, directeur de la photographie.",
+      "meta.home.desc": "Reel, derniers projets et contact de Nico Melo, directeur de la photographie.",
+      "meta.showreel.title": "Showreel — Nico Melo",
+      "meta.showreel.desc": "Showreel de Nico Melo, directeur de la photographie : reel complet avec son, narration, publicité et musique.",
       "meta.projects.title": "Projets — Nico Melo",
-      "meta.projects.desc": "Fiches détaillées des projets de Nico Melo, directeur de la photographie : rôle, fiche technique, brief et décision visuelle.",
+      "meta.projects.desc": "Projets de Nico Melo, directeur de la photographie : narration, publicités, contenu de marque et musique.",
+      "meta.music.title": "Musique — Nico Melo",
+      "meta.music.desc": "Clips et projets musicaux de Nico Melo, directeur de la photographie.",
+      "meta.about.title": "À propos — Nico Melo",
+      "meta.about.desc": "Profil et CV de Nico Melo, directeur de la photographie.",
+      "meta.contact.title": "Contact — Nico Melo",
+      "meta.contact.desc": "Contact de Nico Melo, directeur de la photographie : e-mail, téléphone, Instagram et LinkedIn.",
+      "meta.miniver.title": "Míniver — Noche Abismal — Nico Melo",
+      "meta.miniver.desc": "Míniver — Noche Abismal, clip avec la direction de la photographie de Nico Melo.",
       "skip": "Aller au contenu",
       "lang.label": "Langue",
       "nav.label": "Navigation",
@@ -129,6 +155,11 @@
       "modal.title": "REEL 2026 — NICO MELO",
       "modal.close": "FERMER",
       "modal.youtube": "OUVRIR SUR YOUTUBE",
+      "project.viewFicha": "VOIR LA FICHE COMPLÈTE",
+      "project.backMusic": "RETOUR À LA MUSIQUE",
+      "showreel.eyebrow": "REEL",
+      "showreel.title": "SHOWREEL",
+      "showreel.description": "Le reel complet de Nico Melo, directeur de la photographie.",
       "music.eyebrow": "PROJETS MUSICAUX",
       "music.title": "MUSIQUE",
       "music.description": "Clips et pièces musicales.",
@@ -147,7 +178,7 @@
       "player.error": "Impossible de charger la vidéo.",
       "projects.eyebrow": "SÉLECTION",
       "projects.title": "DERNIERS TRAVAUX",
-      "projects.description": "Narration, publicités et contenu de marque. Une sélection de pièces récentes.",
+      "projects.description": "Narration, publicités, contenu de marque et musique. Une sélection de pièces récentes.",
       "projects.fullFichas": "VOIR LES FICHES DÉTAILLÉES",
       "about.eyebrow": "À PROPOS",
       "about.title": "DIRECTEUR DE LA PHOTOGRAPHIE",
@@ -158,7 +189,7 @@
       "cv.fact1": "Réalisation et photographie",
       "cv.fact2": "Narratif, publicités et contenu de marque",
       "cv.btn": "TÉLÉCHARGER LE CV (PDF)",
-      "contact.cta": "PARLONS-EN",
+      "contact.cta": "PARLONS / TOURNONS",
       "contact.desc": "Pour voir les pièces complètes, les scénarios ou des références, écrivez-moi.",
       "contact.emailLabel": "ADRESSE E-MAIL",
       "contact.phoneLabel": "TÉLÉPHONE",
@@ -169,12 +200,13 @@
       "projectsPage.back": "RETOUR À L’ACCUEIL",
       "projectsPage.eyebrow": "PROJETS",
       "projectsPage.title": "FICHES DE PROJETS",
-      "projectsPage.desc": "Narration, publicités et contenu de marque. Filtrez par catégorie et découvrez le rôle, la fiche technique, le défi et la décision visuelle de chaque pièce.",
+      "projectsPage.desc": "Narration, publicités, contenu de marque et musique. Filtrez par catégorie et découvrez le rôle, la fiche technique, le défi et la décision visuelle de chaque pièce.",
       "works.filterLabel": "Filtrer les projets",
       "filter.all": "TOUT",
       "filter.narrativa": "NARRATIF",
       "filter.comerciales": "PUBLICITÉS",
       "filter.branded": "CONTENU DE MARQUE",
+      "filter.musica": "MUSIQUE",
       "cat.narrativa": "Narratif",
       "cat.comerciales": "Publicités",
       "cat.branded": "Contenu de marque",
@@ -429,6 +461,17 @@
     }
 
     syncVideoButton();
+  })();
+
+  /* Botón «SCROLL» del hero: baja a la sección de proyectos de la home */
+  (function setupScrollCue() {
+    var cues = document.querySelectorAll("[data-scroll-target]");
+    for (var i = 0; i < cues.length; i++) {
+      cues[i].addEventListener("click", function () {
+        var target = document.getElementById(this.getAttribute("data-scroll-target"));
+        if (target && typeof target.scrollIntoView === "function") target.scrollIntoView();
+      });
+    }
   })();
 
   /* Reproductor de vídeo compartido: reel y proyectos de música */
