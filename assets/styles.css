@@ -166,7 +166,7 @@ button { color: inherit; font: inherit; }
   transition: background-color .4s ease, border-color .4s ease, -webkit-backdrop-filter .4s ease, backdrop-filter .4s ease;
 }
 .site-header.is-scrolled {
-  background-color: rgba(5, 5, 5, .84);
+  background-color: rgba(5, 5, 5, .96);
   border-bottom-color: var(--line);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
@@ -740,14 +740,6 @@ button { color: inherit; font: inherit; }
   transition: border-color .25s ease, color .25s ease;
 }
 .copy-btn:hover { border-color: var(--fg); color: var(--fg); }
-.contact__note {
-  margin: clamp(1.5rem, 3vw, 2rem) 0 0;
-  color: var(--dim);
-  font-size: .72rem;
-  font-weight: 300;
-  line-height: 1.6;
-  text-align: center;
-}
 
 /* Pie */
 .site-footer {

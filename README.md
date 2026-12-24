@@ -71,7 +71,7 @@ El loop del hero está hecho a partir del reel de YouTube `Z9Kmcygf31g` (74 s): 
 
 - **Contacto**: email `nicolasignacio.melo@gmail.com` con botón de copiar (Clipboard API con fallback a `execCommand`), teléfono `686302370` (`tel:+34686302370`), Instagram `@soyelmelo` y LinkedIn. Están en la sección `#contacto` y en el pie.
 - **Vimeo**: no había ningún enlace a Vimeo en el código, así que no se ha inventado; se añadirá cuando exista la URL.
-- **CV**: `Nicolas-Melo-CV.pdf` es un resumen provisional y sigue mencionando el correo antiguo `hola@nicomelo.com`. Sustitúyelo por el CV completo manteniendo el nombre del archivo, o actualiza el enlace `href` si cambias el nombre.
+- **CV**: `Nicolas-Melo-CV.pdf` es un resumen provisional generado a partir del contenido del sitio. Sustitúyelo por el CV completo manteniendo el nombre del archivo, o actualiza el enlace `href` si cambias el nombre.
 - **Textos de las fichas**: títulos, roles, fichas técnicas, briefs y decisiones visuales son borradores editables. La ficha técnica usa `Digital · 16:9 · Color` como valor provisional.
 - **CNAME y .nojekyll**: deben permanecer en la raíz con ese nombre.
 
