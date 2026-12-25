@@ -2,14 +2,14 @@
 
 Portafolio estático multipágina de Nicolás Melo, director de fotografía. Home cinematográfica minimalista en blanco y negro con reel en bucle, una selección de tres piezas destacadas, CTA y footer; Showreel, Narrativa, Música, Branded Content y Contacto tienen páginas propias. Contacto integra además el perfil y el CV. Incluye fichas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Scarlette Bonnie y Dani Novoa — Fashion Film.
 
-- Sin build ni dependencias locales de npm: el CSS propio, el JS propio, la fuente, los posters y el loop viven en `assets/`. El reproductor usa **TubePlayer** (`tubeplayer@0.5.1`), cargado por CDN desde jsDelivr.
+- Sin build ni dependencias de npm: el CSS, el JS, la fuente, los posters y el loop viven en `assets/`. La API de IFrame de YouTube solo se carga al pulsar play.
 - Todos los pósters de proyecto y del showreel están centralizados en `assets/posters/` y se referencian con rutas relativas.
 - Selector ES / FR persistente en `localStorage` (`nm-lang`); actualiza textos, navegación, `<html lang>`, título y metadatos.
 - Navegación multipágina real: `index.html`, `showreel.html`, `narrativa.html`, `musica.html`, `branded-content.html`, `contacto.html` y las fichas de cada proyecto. Las antiguas URLs `proyectos.html` y `sobre-mi.html` redirigen para no romper enlaces.
 - Hero `100vh` en el home con loop local seguro del showreel, botón de pausa/reanudar y botón `SCROLL` (sin monograma).
-- El reel completo se ve en `showreel.html` con el reproductor inline compartido de TubePlayer.
+- El reel completo se ve en `showreel.html` con el reproductor cinematográfico compartido.
 - Las fichas de Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Scarlette Bonnie y Dani Novoa — Fashion Film concentran el vídeo y los créditos; las tarjetas y el home solo enlazan a ellas.
-- Reproductor compartido para el reel completo y los videoclips: TubePlayer inline en tema oscuro, controles propios, sin chrome ni recomendaciones de YouTube.
+- Reproductor cinematográfico compartido para el reel completo y los videoclips: modal oscuro, controles propios, sin chrome ni recomendaciones de YouTube.
 - Home con una selección fija de tres piezas (Showreel 2026, Infama y Míniver), con imágenes seguras y sin créditos.
 - Contacto con email y copiar al portapapeles, teléfono, Instagram y LinkedIn, e incluye el perfil de «Sobre mí» y la descarga del CV.
 - Listo para GitHub Pages con dominio propio (`CNAME` = `nicomelo.com`).
@@ -19,7 +19,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | Archivo | Para qué sirve |
 | --- | --- |
 | `index.html` | Home: hero con loop seguro, selección de tres piezas, CTA y footer. |
-| `showreel.html` | Página del showreel: reproductor inline de TubePlayer para el reel completo. |
+| `showreel.html` | Página del showreel: póster y apertura del reel completo con el reproductor compartido. |
 | `narrativa.html` | Categoría Narrativa: tarjetas de Infama, Expiación, A Rececho, Haerentia, La Cita y La Silla Vacía enlazadas a sus fichas. |
 | `musica.html` | Categoría Música: tarjetas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride enlazadas a sus fichas. |
 | `branded-content.html` | Categoría Branded Content: tarjetas de Scarlette Bonnie y Dani Novoa — Fashion Film enlazadas a sus fichas. |
@@ -39,7 +39,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `proyectos.html` | Redirección legacy a `index.html` (no tiene enlace en el menú). |
 | `sobre-mi.html` | Redirección legacy a `contacto.html#sobre-mi` (no tiene enlace en el menú). |
 | `assets/styles.css` | Estilos compartidos por todas las páginas, incluidos subtítulos de proyecto, parrilla de tarjetas y selección del home. |
-| `assets/app.js` | Traducciones ES/FR, idioma persistente, menú móvil, vídeo del hero, inicialización de TubePlayer, copiar email y SCROLL. |
+| `assets/app.js` | Traducciones ES/FR, idioma persistente, menú móvil, vídeo del hero, reproductor de YouTube, copiar email y SCROLL. |
 | `assets/fonts/jost-latin-wght-normal.woff2` | Jost variable 300–700 servida en local. |
 | `assets/fonts/OFL.txt` | Licencia SIL Open Font License de Jost. |
 | `assets/showreel-loop.mp4` | Loop seguro del hero: 12 s, 1080p, H.264, sin audio, `faststart` (~2,4 MB). |
@@ -76,8 +76,8 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 
 - El vídeo tiene `muted`, `loop`, `playsinline`, `preload="metadata"` y `poster`. El autoplay se inicia por JavaScript para poder respetar `prefers-reduced-motion`: con movimiento reducido queda el poster y el botón permite reproducirlo manualmente.
 - El botón `PAUSAR VÍDEO` / `REANUDAR VÍDEO` controla el loop.
-- El enlace `VER REEL COMPLETO` del home carga `showreel.html`. En esa página, el reel completo de 74 s **con audio** se reproduce en un reproductor inline de TubePlayer.
-- El reproductor inline está en `showreel.html` y en todas las fichas de proyecto (Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Scarlette Bonnie y Dani Novoa — Fashion Film). Usa el ID de YouTube indicado en `data-tube-inline`, el póster de `assets/posters/` y el tema oscuro.
+- El enlace `VER REEL COMPLETO` del home carga `showreel.html`. En esa página, el póster `.music-poster` abre el modal con el reel completo de 74 s en YouTube **con audio**; sin JavaScript, el enlace abre YouTube en otra pestaña.
+- El modal reproductor está en `showreel.html` y en todas las fichas de proyecto (Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Scarlette Bonnie y Dani Novoa — Fashion Film). Al abrirse pausa el loop del home si existe; al cerrarse destruye el player y devuelve el foco.
 - Para regenerar el loop y el poster:
   ```bash
   ffmpeg -ss 0 -t 12 -i reel-source.mp4 -an -c:v libx264 -preset slow -crf 28 \
@@ -85,9 +85,9 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
     -vf "scale=1920:1080:flags=lanczos" assets/showreel-loop.mp4
   ffmpeg -ss 6.3 -i reel-source.mp4 -frames:v 1 -q:v 2 assets/posters/showreel.jpg
   ```
-- Si cambias de reel, actualiza en `showreel.html` `data-tube-inline` y `data-tube-poster`, además de `assets/showreel-loop.mp4` y `assets/posters/showreel.jpg`.
-- TubePlayer usa la YouTube IFrame API con `controls=0`, `modestbranding=1`, `rel=0`, `iv_load_policy=3` y `playsinline=1`; sus controles propios son play/pausa, progreso, tiempo, silencio y pantalla completa. El iframe y la API se cargan al inicializar los jugadores, no en el primer play. El reproductor usa `youtube.com` (no `youtube-nocookie`).
-- TubePlayer se inicializa en `assets/app.js` con `TubePlayer.init()` y etiquetas `aria-label` en ES/FR. Al cambiar de idioma se destruyen y reinician los jugadores para actualizar esas etiquetas. No se usa el modal anterior ni los overlays de recorte de YouTube.
+- Si cambias de reel, actualiza en `showreel.html` el enlace `[data-video-open]` (`href`, `data-video-id`, `data-video-title`, `data-video-watch` y `data-video-poster`), además de `assets/showreel-loop.mp4` y `assets/posters/showreel.jpg`.
+- El reproductor usa la YouTube IFrame API con `controls=0`, `modestbranding=1`, `rel=0`, `iv_load_policy=3` y controles propios (play/pausa, progreso, tiempo, silencio y pantalla completa). El iframe no se carga hasta el primer play. Al pausar se muestra un poster propio que tapa la interfaz de YouTube; al terminar se tapa la pantalla final con una capa de repetición. Al cerrar el modal se destruye el player.
+- Cada reproductor envuelve el iframe en `.yt-clip` y lo sobredimensiona con escala uniforme 16:9 para recortar la barra superior de título/canal de YouTube; en pantallas de hasta 1000 px el recorte superior se amplía. El overlay inferior oculta el logo de YouTube. El iframe y el overlay llevan `pointer-events: none`; los controles propios quedan por encima con `z-index` superior.
 
 ## Categorías y proyectos
 
@@ -116,7 +116,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - **Dani Novoa — Fashion Film**: categoría **Fashion Film / Branded Content**, vídeo de YouTube `IHLDgQeN248`; descripción propia de la ficha y créditos de modelo, producción y dirección de fotografía, con el bloque preparado para más nombres.
 - Los créditos están en `.music-credits__grid` (dos columnas en escritorio, una en móvil) y `.music-credits__notes`. Se mantienen en español también en la versión FR; solo las etiquetas de interfaz (`CRÉDITOS`/`CRÉDITS`, categoría, controles) se traducen.
 - Los enlaces de vuelta de Infama, Expiación, A Rececho, Haerentia, La Cita y La Silla Vacía apuntan a `narrativa.html`; los de Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride, a `musica.html`, y los de Scarlette Bonnie y Dani Novoa — Fashion Film, a `branded-content.html`.
-- Los títulos visibles de proyecto no usan guiones bajos. Los identificadores originales de YouTube y el handle de Script de La Silla se conservan tal cual.
+- Los títulos visibles de proyecto y de modal no usan guiones bajos. Los identificadores originales de YouTube y el handle de Script de La Silla se conservan tal cual.
 
 ## Contacto y contenido provisional
 
@@ -136,10 +136,10 @@ El idioma inicial es `fr` si el navegador lo pide o si es la última elección g
 ## Accesibilidad y movimiento reducido
 
 - `prefers-reduced-motion`: no se inicia el vídeo (queda el poster), se desactivan animaciones y scroll suave.
-- El menú móvil atrapa el foco, se cierra con Escape y devuelve el foco al elemento que lo abrió.
+- El modal reproductor y el menú móvil atrapan el foco, se cierran con Escape y devuelven el foco al elemento que los abrió.
 - Cada página tiene un único `h1`; la navegación marca la página activa con `aria-current="page"`.
-- Los controles de TubePlayer son botones nativos con `aria-label` localizados en ES/FR; la progresión es un slider accesible. El reproductor no se inicializa sin JavaScript.
-- Enlace «Saltar al contenido», `aria-label` en navegación, selector de idioma, botón de menú y botón de copiar; foco visible; imágenes decorativas con `alt=""`; las tarjetas de proyecto muestran su título/categoría al recibir foco o en dispositivos sin hover.
+- Los controles del reproductor son botones nativos con `aria-label` traducidos; la barra de progreso es un `input[type=range]`; el iframe de YouTube queda fuera del recorrido de teclado. El enlace de play de cada proyecto es un enlace real a YouTube si no hay JavaScript.
+- Enlace «Saltar al contenido», `aria-label` en navegación, selector de idioma, botón de menú, modal y botón de copiar; foco visible; imágenes decorativas con `alt=""`; las tarjetas de proyecto muestran su título/categoría al recibir foco o en dispositivos sin hover.
 
 ## Probar en local
 
