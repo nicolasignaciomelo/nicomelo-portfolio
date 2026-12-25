@@ -100,16 +100,10 @@
           <p class="page-desc" data-i18n="project.daniDescription">Fashion film rodado en los alrededores del Parc de la Ciutadella, Barcelona. Como director de fotografía, trabajé con luz natural y la arquitectura del parque para construir una atmósfera elegante y orgánica que envuelve la presencia de la modelo, Dani Novoa. La producción corrió a cargo de Karina López.</p>
         </header>
         <article class="music-project" id="dani-novoa-fashion-film">
-          <a class="music-poster" href="https://youtu.be/IHLDgQeN248" target="_blank" rel="noopener noreferrer" data-video-open data-video-id="IHLDgQeN248" data-video-title="Dani Novoa — Fashion Film" data-video-watch="https://youtu.be/IHLDgQeN248" data-video-poster="assets/posters/dani-novoa-fashion-film.jpg">
-            <img class="music-poster__img" src="assets/posters/dani-novoa-fashion-film.jpg" alt="" width="1280" height="720" decoding="async">
-            <span class="music-poster__shade" aria-hidden="true"></span>
-            <span class="music-poster__play" aria-hidden="true"></span>
-            <span class="music-poster__caption">
-              <span class="music-poster__category" data-i18n="cat.fashionBranded">Fashion Film / Branded Content</span>
-              <span class="music-poster__title">Dani Novoa — Fashion Film</span>
-              <span class="sr-only" data-i18n="project.playVideo">Ver el vídeo</span>
-            </span>
-          </a>
+          <video class="project-video" controls preload="metadata" playsinline poster="assets/posters/dani-novoa-fashion-film.jpg" width="1280" height="720" aria-label="Dani Novoa — Fashion Film">
+            <source src="https://pub-51c9199f03a24ca8a08aa63f84f72d41.r2.dev/Videos/DANI%20NOVOA_WEB.mp4" type="video/mp4">
+            <a href="https://pub-51c9199f03a24ca8a08aa63f84f72d41.r2.dev/Videos/DANI%20NOVOA_WEB.mp4">Ver el vídeo</a>
+          </video>
 
           <div class="music-credits">
             <h2 class="music-credits__title" data-i18n="music.credits">CRÉDITOS</h2>
@@ -140,51 +134,6 @@
     </div>
   </footer>
 
-  <div class="modal" id="videoModal" hidden>
-    <div class="modal__backdrop" data-modal-close></div>
-    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
-      <div class="modal__bar">
-        <h2 class="modal__title" id="videoModalTitle">Showreel 2026</h2>
-        <button class="modal__close" type="button" data-modal-close data-i18n="modal.close">CERRAR</button>
-      </div>
-      <div class="video-player" id="videoPlayer">
-        <div class="video-player__stage">
-          <div class="yt-clip">
-            <div class="video-player__mount" id="videoPlayerMount"></div>
-            <span class="yt-clip__overlay" aria-hidden="true"></span>
-          </div>
-          <div class="video-player__click" id="videoPlayerSurface" aria-hidden="true"></div>
-          <div class="video-player__paused" id="videoPlayerPaused" hidden>
-            <button class="video-player__center-play" type="button" aria-label="Reproducir" data-i18n-aria-label="player.play">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            </button>
-          </div>
-          <div class="video-player__loading" id="videoPlayerLoading" role="status" data-i18n="player.loading">CARGANDO...</div>
-          <div class="video-player__end" id="videoPlayerEnd" hidden>
-            <button class="video-player__replay" type="button" id="videoPlayerReplay" data-i18n="player.replay">REPRODUCIR DE NUEVO</button>
-          </div>
-          <div class="video-player__controls">
-            <button class="video-player__btn" type="button" id="videoPlayerPlay" aria-label="Pausar">
-              <svg class="video-player__icon video-player__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-              <svg class="video-player__icon video-player__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
-            </button>
-            <input class="video-player__progress" id="videoPlayerProgress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progreso del vídeo" data-i18n-aria-label="player.progress">
-            <span class="video-player__time" id="videoPlayerTime" aria-hidden="true">0:00 / 0:00</span>
-            <button class="video-player__btn" type="button" id="videoPlayerMute" aria-label="Silenciar">
-              <svg class="video-player__icon video-player__icon--volume" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-              <svg class="video-player__icon video-player__icon--muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </button>
-            <button class="video-player__btn" type="button" id="videoPlayerFullscreen" aria-label="Pantalla completa">
-              <svg class="video-player__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-          <div class="video-player__error" id="videoPlayerError" role="alert" hidden>
-            <span data-i18n="player.error">No se pudo cargar el vídeo.</span>
-            <a id="videoPlayerFallback" href="https://www.youtube.com/watch?v=Z9Kmcygf31g" target="_blank" rel="noopener noreferrer" data-i18n="modal.youtube">ABRIR EN YOUTUBE</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+
 </body>
 </html>

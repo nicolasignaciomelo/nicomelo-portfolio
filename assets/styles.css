@@ -795,6 +795,14 @@ button { color: inherit; font: inherit; }
   line-height: 1.4;
   text-transform: uppercase;
 }
+.project-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  object-fit: contain;
+}
 .music-credits { margin-top: clamp(2rem, 4vw, 3.5rem); }
 .music-credits__title {
   margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);

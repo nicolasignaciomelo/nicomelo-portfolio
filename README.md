@@ -77,7 +77,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - El vídeo tiene `muted`, `loop`, `playsinline`, `preload="metadata"` y `poster`. El autoplay se inicia por JavaScript para poder respetar `prefers-reduced-motion`: con movimiento reducido queda el poster y el botón permite reproducirlo manualmente.
 - El botón `PAUSAR VÍDEO` / `REANUDAR VÍDEO` controla el loop.
 - El enlace `VER REEL COMPLETO` del home carga `showreel.html`. En esa página, el póster `.music-poster` abre el modal con el reel completo de 74 s en YouTube **con audio**; sin JavaScript, el enlace abre YouTube en otra pestaña.
-- El modal reproductor está en `showreel.html` y en todas las fichas de proyecto (Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Scarlette Bonnie y Dani Novoa — Fashion Film). Al abrirse pausa el loop del home si existe; al cerrarse destruye el player y devuelve el foco.
+- El modal reproductor está en `showreel.html` y en las fichas con vídeo de YouTube (Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita y La Silla Vacía). Al abrirse pausa el loop del home si existe; al cerrarse destruye el player y devuelve el foco.
 - Para regenerar el loop y el poster:
   ```bash
   ffmpeg -ss 0 -t 12 -i reel-source.mp4 -an -c:v libx264 -preset slow -crf 28 \
@@ -86,14 +86,15 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
   ffmpeg -ss 6.3 -i reel-source.mp4 -frames:v 1 -q:v 2 assets/posters/showreel.jpg
   ```
 - Si cambias de reel, actualiza en `showreel.html` el enlace `[data-video-open]` (`href`, `data-video-id`, `data-video-title`, `data-video-watch` y `data-video-poster`), además de `assets/showreel-loop.mp4` y `assets/posters/showreel.jpg`.
-- El reproductor usa la YouTube IFrame API con `controls=0`, `modestbranding=1`, `rel=0`, `iv_load_policy=3` y controles propios (play/pausa, progreso, tiempo, silencio y pantalla completa). El iframe no se carga hasta el primer play. Al pausar se muestra un poster propio que tapa la interfaz de YouTube; al terminar se tapa la pantalla final con una capa de repetición. Al cerrar el modal se destruye el player.
-- Cada reproductor envuelve el iframe en `.yt-clip` y lo sobredimensiona con escala uniforme 16:9 para recortar la barra superior de título/canal de YouTube; en pantallas de hasta 1000 px el recorte superior se amplía. El overlay inferior oculta el logo de YouTube. El iframe y el overlay llevan `pointer-events: none`; los controles propios quedan por encima con `z-index` superior.
+- En las fichas con YouTube, el reproductor usa la YouTube IFrame API con `controls=0`, `modestbranding=1`, `rel=0`, `iv_load_policy=3` y controles propios (play/pausa, progreso, tiempo, silencio y pantalla completa). El iframe no se carga hasta el primer play. Al pausar se muestra un poster propio que tapa la interfaz de YouTube; al terminar se tapa la pantalla final con una capa de repetición. Al cerrar el modal se destruye el player.
+- En los reproductores de YouTube, el iframe va dentro de `.yt-clip`, sobredimensionado con escala uniforme 16:9 para recortar la barra superior de título/canal; en pantallas de hasta 1000 px el recorte superior se amplía. El overlay inferior oculta el logo de YouTube. El iframe y el overlay llevan `pointer-events: none`; los controles propios quedan por encima con `z-index` superior.
+- **Scarlette Bonnie** y **Dani Novoa — Fashion Film** no usan YouTube ni modal: reproducen directamente MP4 desde Cloudflare R2 con `<video controls preload="metadata" playsinline poster="...">`, manteniendo el póster actual en 16:9 y sin overlays de recorte.
 
 ## Categorías y proyectos
 
 - **Narrativa**: `narrativa.html` muestra seis tarjetas (Infama, Expiación, A Rececho, Haerentia, La Cita y La Silla Vacía) y enlaza a sus fichas. Para añadir otra pieza, crea su ficha con el bloque `.music-project`, añade una tarjeta en `narrativa.html` y, si corresponde, en la selección del home.
 - **Música**: `musica.html` muestra las tarjetas de **Míniver — Noche Abismal** (vídeo `L_secAidxks`), **No es la vida que esperabas — Rodricc** (vídeo `Ary0HLS8rUU`), **Esta noche — Carolina Donati** (vídeo `jYKociObBmE`) y **Brooks Neria — Telluride** (vídeo `MPV-2tJxoJ4`), y enlaza a sus fichas.
-- **Branded Content**: `branded-content.html` muestra las tarjetas de **Scarlette Bonnie** (fashion film, vídeo `pc4xBBokaLc`) y **Dani Novoa — Fashion Film** (vídeo `IHLDgQeN248`), y enlaza a sus fichas. El HTML incluye un comentario de estructura para añadir más piezas.
+- **Branded Content**: `branded-content.html` muestra las tarjetas de **Scarlette Bonnie** y **Dani Novoa — Fashion Film**, ambas con reproducción directa desde Cloudflare R2, y enlaza a sus fichas. El HTML incluye un comentario de estructura para añadir más piezas.
 - **Selección del home**: tres tarjetas fijas (Showreel 2026, Infama y Míniver — Noche Abismal) con imágenes seguras/profesionales y sin créditos. Si se cambia la selección, mantén tres piezas y evita placeholders genéricos.
 - **Tarjetas de proyecto**: todas usan la misma proporción 16:9, `height: 100%` dentro de una cuadrícula con `align-items: stretch` y captions ancladas abajo a la izquierda. Las imágenes y vídeos usan `object-fit: cover`; los pósters de proyecto están normalizados a 16:9 sin bandas negras integradas.
 - Las antiguas tarjetas placeholder y el bloque de «Últimos trabajos» se retiraron. Los SVG `assets/projects/w1.svg`…`w6.svg` quedan como assets legacy sin referencia.
@@ -112,8 +113,8 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - **Haerentia**: categoría **Narrativa**, vídeo de YouTube `AEgH_xD6cpw`; créditos completos con «Dirección de fotografía, montaje y color grading: Nicolás Melo» destacada.
 - **La Cita**: categoría **Narrativa / Cortometraje**, vídeo de YouTube `UleTjq5FAzI`; descripción propia de la ficha y créditos completos con «Dop y colorista: Nicolás Melo».
 - **La Silla Vacía**: categoría **Narrativa / Cortometraje**, vídeo de YouTube `uFRXJgSslq8`; descripción propia de la ficha y créditos completos con «DOP: Nicolás Melo».
-- **Scarlette Bonnie**: categoría **Branded Content**, vídeo de YouTube `pc4xBBokaLc`; crédito base «Director de fotografía: Nicolás Melo» y espacio comentado para más créditos.
-- **Dani Novoa — Fashion Film**: categoría **Fashion Film / Branded Content**, vídeo de YouTube `IHLDgQeN248`; descripción propia de la ficha y créditos de modelo, producción y dirección de fotografía, con el bloque preparado para más nombres.
+- **Scarlette Bonnie**: categoría **Branded Content**, vídeo MP4 directo desde Cloudflare R2; crédito base «Director de fotografía: Nicolás Melo» y espacio comentado para más créditos.
+- **Dani Novoa — Fashion Film**: categoría **Fashion Film / Branded Content**, vídeo MP4 directo desde Cloudflare R2; descripción propia de la ficha y créditos de modelo, producción y dirección de fotografía, con el bloque preparado para más nombres.
 - Los créditos están en `.music-credits__grid` (dos columnas en escritorio, una en móvil) y `.music-credits__notes`. Se mantienen en español también en la versión FR; solo las etiquetas de interfaz (`CRÉDITOS`/`CRÉDITS`, categoría, controles) se traducen.
 - Los enlaces de vuelta de Infama, Expiación, A Rececho, Haerentia, La Cita y La Silla Vacía apuntan a `narrativa.html`; los de Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride, a `musica.html`, y los de Scarlette Bonnie y Dani Novoa — Fashion Film, a `branded-content.html`.
 - Los títulos visibles de proyecto y de modal no usan guiones bajos. Los identificadores originales de YouTube y el handle de Script de La Silla se conservan tal cual.
@@ -136,9 +137,9 @@ El idioma inicial es `fr` si el navegador lo pide o si es la última elección g
 ## Accesibilidad y movimiento reducido
 
 - `prefers-reduced-motion`: no se inicia el vídeo (queda el poster), se desactivan animaciones y scroll suave.
-- El modal reproductor y el menú móvil atrapan el foco, se cierran con Escape y devuelven el foco al elemento que los abrió.
+- El modal reproductor (donde existe) y el menú móvil atrapan el foco, se cierran con Escape y devuelven el foco al elemento que los abrió.
 - Cada página tiene un único `h1`; la navegación marca la página activa con `aria-current="page"`.
-- Los controles del reproductor son botones nativos con `aria-label` traducidos; la barra de progreso es un `input[type=range]`; el iframe de YouTube queda fuera del recorrido de teclado. El enlace de play de cada proyecto es un enlace real a YouTube si no hay JavaScript.
+- En las fichas con YouTube, los controles son botones nativos con `aria-label` traducidos, la barra de progreso es un `input[type=range]` y el iframe queda fuera del recorrido de teclado; el enlace de play abre YouTube si no hay JavaScript. Las dos fichas de Branded Content usan los controles nativos de `<video>`.
 - Enlace «Saltar al contenido», `aria-label` en navegación, selector de idioma, botón de menú, modal y botón de copiar; foco visible; imágenes decorativas con `alt=""`; las tarjetas de proyecto muestran su título/categoría al recibir foco o en dispositivos sin hover.
 
 ## Probar en local
