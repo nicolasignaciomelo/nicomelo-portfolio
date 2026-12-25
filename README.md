@@ -1,6 +1,6 @@
 # nicomelo.com — Nicolás Melo · Director de Fotografía
 
-Portafolio estático multipágina de Nicolás Melo, director de fotografía. Home cinematográfica minimalista en blanco y negro con reel en bucle, una selección de tres piezas destacadas, CTA y footer; Showreel, Narrativa, Música, Branded Content y Contacto tienen páginas propias. Contacto integra además el perfil y el CV. Incluye fichas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Scarlette Bonnie y Dani Novoa — Fashion Film.
+Portafolio estático multipágina de Nicolás Melo, director de fotografía. Home cinematográfica minimalista en blanco y negro con reel en bucle, una selección de tres piezas destacadas, CTA y footer; Showreel, Narrativa, Música, Branded Content y Contacto tienen páginas propias. Contacto integra además el perfil y el CV. Incluye fichas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Scarlette Bonnie y Dani Novoa — Fashion Film.
 
 - Sin build ni dependencias de npm: el CSS, el JS, la fuente, los posters y el loop viven en `assets/`. La API de IFrame de YouTube solo se carga al pulsar play.
 - Todos los pósters de proyecto y del showreel están centralizados en `assets/posters/` y se referencian con rutas relativas.
@@ -8,7 +8,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 - Navegación multipágina real: `index.html`, `showreel.html`, `narrativa.html`, `musica.html`, `branded-content.html`, `contacto.html` y las fichas de cada proyecto. Las antiguas URLs `proyectos.html` y `sobre-mi.html` redirigen para no romper enlaces.
 - Hero `100vh` en el home con loop local seguro del showreel, botón de pausa/reanudar y botón `SCROLL` (sin monograma).
 - El reel completo se ve en `showreel.html` con el reproductor cinematográfico compartido.
-- Las fichas de Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Scarlette Bonnie y Dani Novoa — Fashion Film concentran el vídeo y los créditos; las tarjetas y el home solo enlazan a ellas.
+- Las fichas de Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Scarlette Bonnie y Dani Novoa — Fashion Film concentran el vídeo y los créditos; las tarjetas y el home solo enlazan a ellas.
 - Reproductor cinematográfico compartido para el reel completo y los videoclips: modal oscuro, controles propios, sin chrome ni recomendaciones de YouTube.
 - Home con una selección fija de tres piezas (Showreel 2026, Infama y Míniver), con imágenes seguras y sin créditos.
 - Contacto con email y copiar al portapapeles, teléfono, Instagram y LinkedIn, e incluye el perfil de «Sobre mí» y la descarga del CV.
@@ -20,7 +20,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | --- | --- |
 | `index.html` | Home: hero con loop seguro, selección de tres piezas, CTA y footer. |
 | `showreel.html` | Página del showreel: póster y apertura del reel completo con el reproductor compartido. |
-| `narrativa.html` | Categoría Narrativa: tarjetas de Infama, Expiación, A Rececho, Haerentia, La Cita y La Silla Vacía enlazadas a sus fichas. |
+| `narrativa.html` | Categoría Narrativa: tarjetas de Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía y Noche no te vayas enlazadas a sus fichas. |
 | `musica.html` | Categoría Música: tarjetas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride enlazadas a sus fichas. |
 | `branded-content.html` | Categoría Branded Content: tarjetas de Scarlette Bonnie y Dani Novoa — Fashion Film enlazadas a sus fichas. |
 | `contacto.html` | Datos de contacto, perfil de «Sobre mí», descarga del CV y copiado del email. |
@@ -34,6 +34,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `haerentia.html` | Ficha del cortometraje Haerentia: reproductor y créditos completos. |
 | `la-cita.html` | Ficha del cortometraje La Cita: reproductor, descripción y créditos completos. |
 | `la-silla-vacia.html` | Ficha del cortometraje La Silla Vacía: reproductor, descripción y créditos completos. |
+| `noche-no-te-vayas.html` | Ficha del cortometraje Noche no te vayas: vídeo nativo, galería de 19 stills y créditos pendientes. |
 | `scarlette-bonnie.html` | Ficha del fashion film Scarlette Bonnie: reproductor y créditos base. |
 | `dani-novoa-fashion-film.html` | Ficha del fashion film de Dani Novoa: reproductor, descripción y créditos. |
 | `proyectos.html` | Redirección legacy a `index.html` (no tiene enlace en el menú). |
@@ -88,11 +89,11 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - Si cambias de reel, actualiza en `showreel.html` el enlace `[data-video-open]` (`href`, `data-video-id`, `data-video-title`, `data-video-watch` y `data-video-poster`), además de `assets/showreel-loop.mp4` y `assets/posters/showreel.jpg`.
 - En las fichas con YouTube, el reproductor usa la YouTube IFrame API con `controls=0`, `modestbranding=1`, `rel=0`, `iv_load_policy=3` y controles propios (play/pausa, progreso, tiempo, silencio y pantalla completa). El iframe no se carga hasta el primer play. Al pausar se muestra un poster propio que tapa la interfaz de YouTube; al terminar se tapa la pantalla final con una capa de repetición. Al cerrar el modal se destruye el player.
 - En los reproductores de YouTube, el iframe va dentro de `.yt-clip`, sobredimensionado con escala uniforme 16:9 para recortar la barra superior de título/canal; en pantallas de hasta 1000 px el recorte superior se amplía. El overlay inferior oculta el logo de YouTube. El iframe y el overlay llevan `pointer-events: none`; los controles propios quedan por encima con `z-index` superior.
-- **Scarlette Bonnie** y **Dani Novoa — Fashion Film** no usan YouTube ni modal: reproducen directamente MP4 desde Cloudflare R2 con `<video controls preload="metadata" playsinline poster="...">`, manteniendo el póster actual en 16:9; el vídeo se muestra a su proporción nativa y sin overlays de recorte.
+- **Scarlette Bonnie**, **Dani Novoa — Fashion Film** y **Noche no te vayas** no usan YouTube ni modal: reproducen directamente MP4 desde Cloudflare R2 con `<video controls preload="metadata" playsinline poster="...">`, manteniendo el póster actual; el vídeo se muestra a su proporción nativa y sin overlays de recorte. Noche no te vayas tiene además una galería de 19 stills de R2 con `loading="lazy"`.
 
 ## Categorías y proyectos
 
-- **Narrativa**: `narrativa.html` muestra seis tarjetas (Infama, Expiación, A Rececho, Haerentia, La Cita y La Silla Vacía) y enlaza a sus fichas. Para añadir otra pieza, crea su ficha con el bloque `.music-project`, añade una tarjeta en `narrativa.html` y, si corresponde, en la selección del home.
+- **Narrativa**: `narrativa.html` muestra siete tarjetas (Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía y Noche no te vayas) y enlaza a sus fichas. Para añadir otra pieza, crea su ficha con el bloque `.music-project`, añade una tarjeta en `narrativa.html` y, si corresponde, en la selección del home.
 - **Música**: `musica.html` muestra las tarjetas de **Míniver — Noche Abismal** (vídeo `L_secAidxks`), **No es la vida que esperabas — Rodricc** (vídeo `Ary0HLS8rUU`), **Esta noche — Carolina Donati** (vídeo `jYKociObBmE`) y **Brooks Neria — Telluride** (vídeo `MPV-2tJxoJ4`), y enlaza a sus fichas.
 - **Branded Content**: `branded-content.html` muestra las tarjetas de **Scarlette Bonnie** y **Dani Novoa — Fashion Film**, ambas con reproducción directa desde Cloudflare R2, y enlaza a sus fichas. El HTML incluye un comentario de estructura para añadir más piezas.
 - **Selección del home**: tres tarjetas fijas (Showreel 2026, Infama y Míniver — Noche Abismal) con imágenes seguras/profesionales y sin créditos. Si se cambia la selección, mantén tres piezas y evita placeholders genéricos.
@@ -102,7 +103,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 
 ## Fichas y créditos
 
-- Las fichas son `miniver-noche-abismal.html`, `no-es-la-vida-que-esperabas.html`, `esta-noche.html`, `brooks-neria-telluride.html`, `infama-short-film.html`, `expiacion.html`, `a-rececho.html`, `haerentia.html`, `la-cita.html`, `la-silla-vacia.html`, `scarlette-bonnie.html` y `dani-novoa-fashion-film.html`. El vídeo y los créditos están **solo** en ellas; el home y las páginas de categoría solo muestran tarjetas que enlazan a las fichas.
+- Las fichas son `miniver-noche-abismal.html`, `no-es-la-vida-que-esperabas.html`, `esta-noche.html`, `brooks-neria-telluride.html`, `infama-short-film.html`, `expiacion.html`, `a-rececho.html`, `haerentia.html`, `la-cita.html`, `la-silla-vacia.html`, `noche-no-te-vayas.html`, `scarlette-bonnie.html` y `dani-novoa-fashion-film.html`. El vídeo y los créditos están **solo** en ellas; el home y las páginas de categoría solo muestran tarjetas que enlazan a las fichas.
 - **Míniver — Noche Abismal**: categoría **Música / Videoclip**, vídeo de YouTube `L_secAidxks`; créditos completos con «Director de fotografía: Nicolás Melo».
 - **No es la vida que esperabas — Rodricc**: categoría **Música / Videoclip**, vídeo de YouTube `Ary0HLS8rUU`; créditos completos con «Director de fotografía: Nicolás Melo», departamento de arte, maquillaje/peluquería/FX, protagonistas y figuración.
 - **Esta noche — Carolina Donati**: categoría **Música / Videoclip**, vídeo de YouTube `jYKociObBmE`; créditos completos con «Director de Fotografía (DoP): Nicolás Melo» y «Edición y Etalonaje: Andrei Arrunategui, Nicolás Melo», más nota «© 2025».
@@ -113,10 +114,11 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - **Haerentia**: categoría **Narrativa**, vídeo de YouTube `AEgH_xD6cpw`; créditos completos con «Dirección de fotografía, montaje y color grading: Nicolás Melo» destacada.
 - **La Cita**: categoría **Narrativa / Cortometraje**, vídeo de YouTube `UleTjq5FAzI`; descripción propia de la ficha y créditos completos con «Dop y colorista: Nicolás Melo».
 - **La Silla Vacía**: categoría **Narrativa / Cortometraje**, vídeo de YouTube `uFRXJgSslq8`; descripción propia de la ficha y créditos completos con «DOP: Nicolás Melo».
+- **Noche no te vayas**: categoría **Narrativa / Cortometraje**, vídeo MP4 directo desde Cloudflare R2 y galería de 19 stills; sin créditos inventados.
 - **Scarlette Bonnie**: categoría **Branded Content**, vídeo MP4 directo desde Cloudflare R2; crédito base «Director de fotografía: Nicolás Melo» y espacio comentado para más créditos.
 - **Dani Novoa — Fashion Film**: categoría **Fashion Film / Branded Content**, vídeo MP4 directo desde Cloudflare R2; descripción propia de la ficha y créditos de modelo, producción y dirección de fotografía, con el bloque preparado para más nombres.
 - Los créditos están en `.music-credits__grid` (dos columnas en escritorio, una en móvil) y `.music-credits__notes`. Se mantienen en español también en la versión FR; solo las etiquetas de interfaz (`CRÉDITOS`/`CRÉDITS`, categoría, controles) se traducen.
-- Los enlaces de vuelta de Infama, Expiación, A Rececho, Haerentia, La Cita y La Silla Vacía apuntan a `narrativa.html`; los de Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride, a `musica.html`, y los de Scarlette Bonnie y Dani Novoa — Fashion Film, a `branded-content.html`.
+- Los enlaces de vuelta de Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía y Noche no te vayas apuntan a `narrativa.html`; los de Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride, a `musica.html`, y los de Scarlette Bonnie y Dani Novoa — Fashion Film, a `branded-content.html`.
 - Los títulos visibles de proyecto y de modal no usan guiones bajos. Los identificadores originales de YouTube y el handle de Script de La Silla se conservan tal cual.
 
 ## Contacto y contenido provisional
@@ -130,7 +132,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 
 ## Editar textos y traducciones
 
-Los textos visibles llevan `data-i18n="clave"` (o `data-i18n-aria-label`) y las traducciones están en el objeto `I18N` de `assets/app.js`, con las claves `es` y `fr`. Para cambiar un texto, edita las dos versiones; para añadir uno nuevo, añade el atributo en el HTML y la clave en ambos idiomas. El título y la meta description se eligen según `data-page` (`home`, `showreel`, `narrativa`, `music`, `branded`, `contact`, `miniver`, `rodricc`, `estanoche`, `brooksneria`, `infama`, `expiacion`, `rececho`, `haerentia`, `lacita`, `lasillavacia`, `scarlette` o `daninovoa`) en el `<html>`.
+Los textos visibles llevan `data-i18n="clave"` (o `data-i18n-aria-label` / `data-i18n-alt`) y las traducciones están en el objeto `I18N` de `assets/app.js`, con las claves `es` y `fr`. Para cambiar un texto, edita las dos versiones; para añadir uno nuevo, añade el atributo en el HTML y la clave en ambos idiomas. El título y la meta description se eligen según `data-page` (`home`, `showreel`, `narrativa`, `music`, `branded`, `contact`, `miniver`, `rodricc`, `estanoche`, `brooksneria`, `infama`, `expiacion`, `rececho`, `haerentia`, `lacita`, `lasillavacia`, `nochentevayas`, `scarlette` o `daninovoa`) en el `<html>`.
 
 El idioma inicial es `fr` si el navegador lo pide o si es la última elección guardada; en cualquier otro caso es `es`. Las etiquetas `ES` / `FR` de la cabecera (y del menú móvil) permiten cambiarlo.
 

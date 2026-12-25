@@ -804,6 +804,19 @@ button { color: inherit; font: inherit; }
 }
 .project-video--scarlette { aspect-ratio: 2560 / 1708; }
 .project-video--dani { aspect-ratio: 2048 / 858; }
+.project-video--noche { aspect-ratio: 3996 / 2160; }
+.still-gallery { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.still-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+.still-gallery__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bg-soft);
+}
 .music-credits { margin-top: clamp(2rem, 4vw, 3.5rem); }
 .music-credits__title {
   margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
@@ -1644,6 +1657,7 @@ button { color: inherit; font: inherit; }
   .project-grid { grid-template-columns: 1fr; }
   .projects__footer { justify-content: flex-start; }
   .music-credits__grid { grid-template-columns: 1fr; row-gap: 1.4rem; }
+  .still-gallery__grid { grid-template-columns: 1fr; }
   .contact__details { grid-template-columns: 1fr; }
   .modal__dialog { padding: .65rem; }
 }

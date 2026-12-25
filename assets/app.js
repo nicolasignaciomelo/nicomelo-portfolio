@@ -31,6 +31,8 @@
       "meta.lacita.desc": "La Cita, cortometraje de ficción con dirección de fotografía de Nicolás Melo.",
       "meta.lasillavacia.title": "La Silla Vacía — Nicolás Melo",
       "meta.lasillavacia.desc": "La Silla Vacía, cortometraje de ficción con dirección de fotografía de Nicolás Melo.",
+      "meta.nochentevayas.title": "Noche no te vayas — Nicolás Melo",
+      "meta.nochentevayas.desc": "Noche no te vayas, cortometraje de Nicolás Melo.",
       "meta.brooksneria.title": "Brooks Neria — Telluride — Nicolás Melo",
       "meta.brooksneria.desc": "Brooks Neria — Telluride, directo en Los Pequeños Seres con dirección de fotografía de Nicolás Melo.",
       "meta.expiacion.title": "Expiación — Nicolás Melo",
@@ -66,6 +68,8 @@
       "project.daniDescription": "Fashion film rodado en los alrededores del Parc de la Ciutadella, Barcelona. Como director de fotografía, trabajé con luz natural y la arquitectura del parque para construir una atmósfera elegante y orgánica que envuelve la presencia de la modelo, Dani Novoa. La producción corrió a cargo de Karina López.",
       "project.laCitaDescription": "Cortometraje de ficción realizado en colaboración con el Instituto del Cine de Madrid. Como director de fotografía, trabajé junto al equipo para construir la atmósfera visual de esta historia, cuidando la iluminación y el tratamiento del color para acompañar la narrativa.",
       "project.laSillaDescription": "Cortometraje de ficción en el que participé como director de fotografía, trabajando la iluminación y el tratamiento visual para acompañar la narrativa de la historia.",
+      "project.gallery": "Galería",
+      "project.stillAlt": "Fotograma de Noche no te vayas",
       "project.liveSubtitle": "Directo en Los Pequeños Seres",
       "project.tellurideDescription": "Interpretación en directo de la canción 'Telluride'. Gracias a los músicos, al equipo, a la librería y al personal que hicieron posible este momento. La versión completa está disponible en el canal de YouTube. La librería Los Pequeños Seres es un espacio curioso y encantador en el corazón del Rastro de Madrid, que combina una excelente selección de libros nuevos, de segunda mano y descatalogados con objetos y actividad cultural.",
       "project.backMusic": "VOLVER A MÚSICA",
@@ -191,6 +195,8 @@
       "meta.lacita.desc": "La Cita, court-métrage de fiction avec la direction de la photographie de Nicolás Melo.",
       "meta.lasillavacia.title": "La Silla Vacía — Nicolás Melo",
       "meta.lasillavacia.desc": "La Silla Vacía, court-métrage de fiction avec la direction de la photographie de Nicolás Melo.",
+      "meta.nochentevayas.title": "Noche no te vayas — Nicolás Melo",
+      "meta.nochentevayas.desc": "Noche no te vayas, court-métrage de Nicolás Melo.",
       "meta.brooksneria.title": "Brooks Neria — Telluride — Nicolás Melo",
       "meta.brooksneria.desc": "Brooks Neria — Telluride, live à Los Pequeños Seres avec la direction de la photographie de Nicolás Melo.",
       "meta.expiacion.title": "Expiación — Nicolás Melo",
@@ -226,6 +232,8 @@
       "project.daniDescription": "Film de mode tourné aux alentours du Parc de la Ciutadella, à Barcelone. En tant que directeur de la photographie, j'ai travaillé avec la lumière naturelle et l'architecture du parc pour construire une atmosphère élégante et organique qui enveloppe la présence de Dani Novoa. La production a été assurée par Karina López.",
       "project.laCitaDescription": "Court-métrage de fiction réalisé en collaboration avec l'Instituto del Cine de Madrid. En tant que directeur de la photographie, j'ai travaillé avec l'équipe pour construire l'atmosphère visuelle de cette histoire, en soignant la lumière et le traitement de la couleur pour accompagner le récit.",
       "project.laSillaDescription": "Court-métrage de fiction dans lequel j'ai participé en tant que directeur de la photographie, en travaillant la lumière et le traitement visuel pour accompagner la narration de l'histoire.",
+      "project.gallery": "Galerie",
+      "project.stillAlt": "Image de Noche no te vayas",
       "project.liveSubtitle": "Live à Los Pequeños Seres",
       "project.tellurideDescription": "Interprétation en direct de la chanson « Telluride ». Merci aux musiciens, à l'équipe, à la librairie et au personnel qui ont rendu ce moment possible. La version complète est disponible sur la chaîne YouTube. La librairie Los Pequeños Seres est un espace curieux et charmant au cœur du Rastro de Madrid, qui combine une excellente sélection de livres neufs, d'occasion et épuisés avec des objets et une activité culturelle.",
       "project.backMusic": "RETOUR À LA MUSIQUE",
@@ -373,6 +381,12 @@
     for (var j = 0; j < labelled.length; j++) {
       var ariaKey = labelled[j].getAttribute("data-i18n-aria-label");
       if (d[ariaKey] != null) labelled[j].setAttribute("aria-label", d[ariaKey]);
+    }
+
+    var altNodes = document.querySelectorAll("[data-i18n-alt]");
+    for (var a = 0; a < altNodes.length; a++) {
+      var altKey = altNodes[a].getAttribute("data-i18n-alt");
+      if (d[altKey] != null) altNodes[a].setAttribute("alt", d[altKey]);
     }
 
     var metaTitle = d["meta." + page + ".title"] || d["meta.home.title"];
