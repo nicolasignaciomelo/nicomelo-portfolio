@@ -810,6 +810,7 @@ button { color: inherit; font: inherit; }
 .project-video--miniver { aspect-ratio: 16 / 9; }
 .project-video--rececho { aspect-ratio: 2048 / 858; }
 .project-video--haerentia { aspect-ratio: 1828 / 1332; }
+.project-video--silla { aspect-ratio: 2880 / 2160; }
 .extract-list {
   display: flex;
   flex-direction: column;
