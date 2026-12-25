@@ -799,10 +799,11 @@ button { color: inherit; font: inherit; }
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
   background: #000;
-  object-fit: contain;
+  object-fit: cover;
 }
+.project-video--scarlette { aspect-ratio: 2560 / 1708; }
+.project-video--dani { aspect-ratio: 2048 / 858; }
 .music-credits { margin-top: clamp(2rem, 4vw, 3.5rem); }
 .music-credits__title {
   margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
