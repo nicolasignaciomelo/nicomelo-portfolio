@@ -54,6 +54,9 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `assets/posters/infama.jpg` | Poster 16:9 del cortometraje Infama. |
 | `assets/posters/expiracion.jpg` | Poster 16:9 del cortometraje Expiación. |
 | `assets/posters/a-rececho.jpg` | Poster 16:9 del cortometraje A Rececho. |
+| `assets/posters/a-rececho-01.jpg` | Póster nativo 2048×858 del extracto 01 de A Rececho. |
+| `assets/posters/a-rececho-02.jpg` | Póster nativo 2048×858 del extracto 02 de A Rececho. |
+| `assets/posters/a-rececho-03.jpg` | Póster nativo 2048×858 del extracto 03 de A Rececho. |
 | `assets/posters/haerentia.jpg` | Poster 16:9 del cortometraje Haerentia. |
 | `assets/posters/la-cita.jpg` | Póster 16:9 de «La Cita», desde el `maxresdefault` de YouTube. |
 | `assets/posters/la-silla-vacia.jpg` | Póster 16:9 de «La Silla Vacía», desde el `maxresdefault` de YouTube. |
