@@ -51,8 +51,8 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `assets/narrative/expiacion-poster.jpg` | Poster 16:9 del cortometraje Expiación. |
 | `assets/narrative/a-rececho-poster.jpg` | Poster 16:9 del cortometraje A Rececho. |
 | `assets/narrative/haerentia-poster.jpg` | Poster 16:9 del cortometraje Haerentia. |
-| `assets/narrative/la-cita-poster.jpg` | Póster 16:9 de «La Cita»; provisional mientras YouTube termina de procesar el thumbnail. |
-| `assets/narrative/la-silla-vacia-poster.jpg` | Póster 16:9 de «La Silla Vacía»; provisional mientras YouTube termina de procesar el thumbnail. |
+| `assets/narrative/la-cita-poster.jpg` | Póster 16:9 de «La Cita», desde el `hqdefault` de YouTube. |
+| `assets/narrative/la-silla-vacia-poster.jpg` | Póster 16:9 de «La Silla Vacía», desde el `hqdefault` de YouTube. |
 | `assets/branded/scarlette-bonnie-poster.jpg` | Poster 16:9 del fashion film Scarlette Bonnie. |
 | `assets/branded/dani-novoa-fashion-film-poster.jpg` | Poster 16:9 del fashion film de Dani Novoa. |
 | `assets/projects/w1.svg`…`w6.svg` | Placeholders gráficos legacy, retirados de las páginas y no referenciados actualmente. |
