@@ -807,6 +807,7 @@ button { color: inherit; font: inherit; }
 .project-video--noche { aspect-ratio: 3996 / 2160; }
 .project-video--showreel { aspect-ratio: 16 / 9; }
 .project-video--patanel { aspect-ratio: 16 / 9; }
+.project-video--miniver { aspect-ratio: 16 / 9; }
 .still-gallery { margin-top: clamp(2rem, 4vw, 3.5rem); }
 .still-gallery__grid {
   display: grid;
