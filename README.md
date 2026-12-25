@@ -3,6 +3,7 @@
 Portafolio estático multipágina de Nicolás Melo, director de fotografía. Home cinematográfica minimalista en blanco y negro con reel en bucle, una selección de tres piezas destacadas, CTA y footer; Showreel, Narrativa, Música, Branded Content y Contacto tienen páginas propias. Contacto integra además el perfil y el CV. Incluye fichas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Scarlette Bonnie y Dani Novoa — Fashion Film.
 
 - Sin build ni dependencias de npm: el CSS, el JS, la fuente, los posters y el loop viven en `assets/`. La API de IFrame de YouTube solo se carga al pulsar play.
+- Todos los pósters de proyecto y del showreel están centralizados en `assets/posters/` y se referencian con rutas relativas.
 - Selector ES / FR persistente en `localStorage` (`nm-lang`); actualiza textos, navegación, `<html lang>`, título y metadatos.
 - Navegación multipágina real: `index.html`, `showreel.html`, `narrativa.html`, `musica.html`, `branded-content.html`, `contacto.html` y las fichas de cada proyecto. Las antiguas URLs `proyectos.html` y `sobre-mi.html` redirigen para no romper enlaces.
 - Hero `100vh` en el home con loop local seguro del showreel, botón de pausa/reanudar y botón `SCROLL` (sin monograma).
@@ -42,19 +43,19 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `assets/fonts/jost-latin-wght-normal.woff2` | Jost variable 300–700 servida en local. |
 | `assets/fonts/OFL.txt` | Licencia SIL Open Font License de Jost. |
 | `assets/showreel-loop.mp4` | Loop seguro del hero: 12 s, 1080p, H.264, sin audio, `faststart` (~2,4 MB). |
-| `assets/showreel-poster.jpg` | Poster del loop: fotograma seguro en 00:06.3 (detalle de vaso). |
-| `assets/music/miniver-noche-abismal-poster.jpg` | Poster 16:9 del videoclip «Míniver — Noche Abismal». |
-| `assets/music/no-es-la-vida-que-esperabas-poster.jpg` | Poster 16:9 del videoclip «No es la vida que esperabas — Rodricc». |
-| `assets/music/esta-noche-poster.jpg` | Póster 16:9 de «Esta noche»; provisional mientras YouTube termina de procesar el thumbnail. |
-| `assets/music/brooks-neria-telluride-poster.jpg` | Póster 16:9 de «Brooks Neria — Telluride». |
-| `assets/narrative/infama-short-film-poster.jpg` | Poster 16:9 del cortometraje Infama. |
-| `assets/narrative/expiacion-poster.jpg` | Poster 16:9 del cortometraje Expiación. |
-| `assets/narrative/a-rececho-poster.jpg` | Poster 16:9 del cortometraje A Rececho. |
-| `assets/narrative/haerentia-poster.jpg` | Poster 16:9 del cortometraje Haerentia. |
-| `assets/narrative/la-cita-poster.jpg` | Póster 16:9 de «La Cita», desde el `hqdefault` de YouTube. |
-| `assets/narrative/la-silla-vacia-poster.jpg` | Póster 16:9 de «La Silla Vacía», desde el `hqdefault` de YouTube. |
-| `assets/branded/scarlette-bonnie-poster.jpg` | Poster 16:9 del fashion film Scarlette Bonnie. |
-| `assets/branded/dani-novoa-fashion-film-poster.jpg` | Poster 16:9 del fashion film de Dani Novoa. |
+| `assets/posters/showreel.jpg` | Poster del loop: fotograma seguro en 00:06.3 (detalle de vaso). |
+| `assets/posters/miniver-noche-abismal.jpg` | Poster 16:9 del videoclip «Míniver — Noche Abismal». |
+| `assets/posters/no-es-la-vida-que-esperabas.jpg` | Poster 16:9 del videoclip «No es la vida que esperabas — Rodricc». |
+| `assets/posters/esta-noche.jpg` | Póster 16:9 de «Esta noche», desde el `maxresdefault` de YouTube. |
+| `assets/posters/brooks-neria-telluride.jpg` | Póster 16:9 de «Brooks Neria — Telluride». |
+| `assets/posters/infama.jpg` | Poster 16:9 del cortometraje Infama. |
+| `assets/posters/expiracion.jpg` | Poster 16:9 del cortometraje Expiación. |
+| `assets/posters/a-rececho.jpg` | Poster 16:9 del cortometraje A Rececho. |
+| `assets/posters/haerentia.jpg` | Poster 16:9 del cortometraje Haerentia. |
+| `assets/posters/la-cita.jpg` | Póster 16:9 de «La Cita», desde el `maxresdefault` de YouTube. |
+| `assets/posters/la-silla-vacia.jpg` | Póster 16:9 de «La Silla Vacía», desde el `maxresdefault` de YouTube. |
+| `assets/posters/scarlette-bonnie.jpg` | Poster 16:9 del fashion film Scarlette Bonnie. |
+| `assets/posters/dani-novoa-fashion-film.jpg` | Poster 16:9 del fashion film de Dani Novoa. |
 | `assets/projects/w1.svg`…`w6.svg` | Placeholders gráficos legacy, retirados de las páginas y no referenciados actualmente. |
 | `Nicolas-Melo-CV.pdf` | CV descargable desde Contacto. |
 | `CNAME` | Dominio personalizado de GitHub Pages. **No lo borres.** |
@@ -71,7 +72,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 
 ## Reel y vídeo
 
-El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin audio, `faststart`, ~2,4 MB), extraído del tramo **00:00–00:12** del reel `Z9Kmcygf31g`: barra, brindis, detalle de vaso, foosball y calle. No incluye la escena íntima que había en el loop anterior. El poster es un fotograma seguro del mismo tramo (00:06.3) y sustituye al antiguo `assets/showreel-poster.jpg`; el antiguo `assets/showreel.mp4` se eliminó.
+El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin audio, `faststart`, ~2,4 MB), extraído del tramo **00:00–00:12** del reel `Z9Kmcygf31g`: barra, brindis, detalle de vaso, foosball y calle. No incluye la escena íntima que había en el loop anterior. El poster es un fotograma seguro del mismo tramo (00:06.3); el antiguo `assets/showreel.mp4` se eliminó.
 
 - El vídeo tiene `muted`, `loop`, `playsinline`, `preload="metadata"` y `poster`. El autoplay se inicia por JavaScript para poder respetar `prefers-reduced-motion`: con movimiento reducido queda el poster y el botón permite reproducirlo manualmente.
 - El botón `PAUSAR VÍDEO` / `REANUDAR VÍDEO` controla el loop.
@@ -82,9 +83,9 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
   ffmpeg -ss 0 -t 12 -i reel-source.mp4 -an -c:v libx264 -preset slow -crf 28 \
     -profile:v high -level 4.0 -pix_fmt yuv420p -movflags +faststart \
     -vf "scale=1920:1080:flags=lanczos" assets/showreel-loop.mp4
-  ffmpeg -ss 6.3 -i reel-source.mp4 -frames:v 1 -q:v 2 assets/showreel-poster.jpg
+  ffmpeg -ss 6.3 -i reel-source.mp4 -frames:v 1 -q:v 2 assets/posters/showreel.jpg
   ```
-- Si cambias de reel, actualiza en `showreel.html` el enlace `[data-video-open]` (`href`, `data-video-id`, `data-video-title`, `data-video-watch` y `data-video-poster`), además de `assets/showreel-loop.mp4` y `assets/showreel-poster.jpg`.
+- Si cambias de reel, actualiza en `showreel.html` el enlace `[data-video-open]` (`href`, `data-video-id`, `data-video-title`, `data-video-watch` y `data-video-poster`), además de `assets/showreel-loop.mp4` y `assets/posters/showreel.jpg`.
 - El reproductor usa la YouTube IFrame API con `controls=0`, `modestbranding=1`, `rel=0`, `iv_load_policy=3` y controles propios (play/pausa, progreso, tiempo, silencio y pantalla completa). El iframe no se carga hasta el primer play. Al pausar se muestra un poster propio que tapa la interfaz de YouTube; al terminar se tapa la pantalla final con una capa de repetición. Al cerrar el modal se destruye el player.
 - Cada reproductor envuelve el iframe en `.yt-clip` y lo sobredimensiona con escala uniforme 16:9 para recortar la barra superior de título/canal de YouTube; en pantallas de hasta 1000 px el recorte superior se amplía. El overlay inferior oculta el logo de YouTube. El iframe y el overlay llevan `pointer-events: none`; los controles propios quedan por encima con `z-index` superior.
 
