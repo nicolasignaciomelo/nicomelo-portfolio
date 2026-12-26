@@ -27,7 +27,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `contacto.html` | Datos de contacto, perfil de «Sobre mí», descarga del CV y copiado del email. |
 | `aviso-legal.html` | Aviso legal: titular, contacto, carácter de portfolio, propiedad intelectual y enlaces. |
 | `politica-privacidad.html` | Política de privacidad: responsable, finalidades, base jurídica, destinatarios, transferencias, conservación, derechos y AEPD. |
-| `politica-cookies.html` | Política de cookies: sin cookies de análisis ni de terceros; localStorage de idioma y analítica futura. |
+| `politica-cookies.html` | Política de cookies: Cloudflare Web Analytics sin cookies ni banner; localStorage de idioma. |
 | `miniver-noche-abismal.html` | Ficha del videoclip: iframe estándar de YouTube y créditos completos de Míniver — Noche Abismal. |
 | `no-es-la-vida-que-esperabas.html` | Ficha del videoclip de Rodricc: iframe estándar de YouTube y créditos completos. |
 | `esta-noche.html` | Ficha del videoclip de Carolina Donati: modal con vídeo nativo desde Cloudflare R2 y créditos completos. |
@@ -167,16 +167,20 @@ El selector ES/FR/EN es en cliente: hay una sola URL por página. El inglés usa
 - Home y Contacto incluyen `Person` JSON-LD con `sameAs` a Instagram, LinkedIn y YouTube. Showreel y las 17 fichas con vídeo incluyen `VideoObject` con el póster, la URL de R2 o el `embedUrl` de YouTube; A Rececho declara sus tres extractos.
 - Las imágenes usan pósters JPEG optimizados, `loading="lazy"`, `decoding="async"` y `alt` descriptivo traducido ES/FR/EN. El póster del hero del home se precarga con `fetchpriority="high"`.
 - Los vídeos usan `preload="metadata"` y el JS de la página se carga con `defer`. La fuente local Jost ya usa `font-display: swap`.
-- Analítica Plausible sin cookies y sin píxeles publicitarios.
+- Analítica Cloudflare Web Analytics sin cookies y sin píxeles publicitarios.
 
 ## Legal, cookies y analítica
 - Las páginas legales son `aviso-legal.html`, `politica-privacidad.html` y `politica-cookies.html`; están enlazadas en el footer de las 26 páginas reales y redactadas en español como versión de referencia.
-- La web no usa cookies de análisis ni de terceros. La analítica activa es Plausible Analytics (`nicomelo.com`), con script diferido, sin cookies y sin identificadores persistentes; no requiere banner. La preferencia de idioma se guarda en `localStorage` (`nm-lang`), no en una cookie.
+- Las páginas legales no incluyen NIF, DNI ni domicilio. No añadir datos fiscales personales sin indicación expresa.
+- La web no usa cookies de análisis ni de terceros. La analítica activa es Cloudflare Web Analytics (Cloudflare, Inc.), con `type='module'`, sin cookies y sin identificadores persistentes; no requiere banner. La preferencia de idioma se guarda en `localStorage` (`nm-lang`), no en una cookie.
 - El contacto es por email, teléfono y redes sociales; **no existe formulario de contacto** ni casilla de privacidad. Si se añade un formulario, debe incluir una casilla no premarcada «He leído y acepto la política de privacidad» con enlace a `politica-privacidad.html`. Si el envío se hace por email o mediante un servicio externo, hay que documentar ese tratamiento (finalidad, base jurídica y proveedor) en la política de privacidad.
-- **Plausible (activo, sin cookies, sin banner)**: ya está cargado en las 26 páginas reales antes de `</head>` con `data-domain="nicomelo.com"` y `defer`:
+- **Cloudflare Web Analytics (activo, sin cookies, sin banner)**: instalado con el token `d313039e20374446ac3fe36c6a2b6806` en las 26 páginas reales, justo antes de `</body>`:
   ```html
-  <script defer data-domain="nicomelo.com" src="https://plausible.io/js/script.js"></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d313039e20374446ac3fe36c6a2b6806"}'></script>
+  <!-- End Cloudflare Web Analytics -->
   ```
+- Plausible ya no está activo: su script se ha retirado de las 26 páginas y no se carga en las redirecciones legacy.
 - **Umami (alternativa futura, sin cookies, sin banner)**: añadir una línea equivalente con el ID del sitio; también puede autoalojarse:
   ```html
   <script defer src="https://cloud.umami.is/script.js" data-website-id="UUID_DEL_SITIO" data-domains="nicomelo.com"></script>
@@ -191,7 +195,7 @@ El selector ES/FR/EN es en cliente: hay una sola URL por página. El inglés usa
     gtag('config', 'G-XXXXXXXXXX');
   </script>
   ```
-- La analítica activa es Plausible. Si se cambia o se añade otra, hay que actualizar la base jurídica y el plazo de conservación en `politica-privacidad.html`, y reflejar el proveedor y las cookies (o su ausencia) en `politica-cookies.html`. No se ha añadido GA4.
+- La analítica activa es Cloudflare Web Analytics. Si se cambia o se añade otra, hay que actualizar la base jurídica y el plazo de conservación en `politica-privacidad.html`, y reflejar el proveedor y las cookies (o su ausencia) en `politica-cookies.html`. No se ha añadido GA4.
 
 ## Accesibilidad y movimiento reducido
 
