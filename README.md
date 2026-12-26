@@ -11,7 +11,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 - Las fichas de Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Richard Gere — ONU-Hábitat, Savida, Melo's — Micro documental, Scarlette Bonnie, Dani Novoa — Fashion Film y Cerveza Patanel concentran el vídeo y los créditos; las tarjetas y el home solo enlazan a ellas.
 - Reproductor cinematográfico compartido para las fichas de YouTube: modal oscuro, controles propios, sin chrome ni recomendaciones de YouTube.
 - Home con una selección fija de tres piezas (Showreel 2026, Infama y Míniver), con imágenes seguras y sin créditos. La bio breve aparece al pasar el cursor o enfocar «NICO MELO» mediante un botón accesible; en táctil se abre y cierra al tocar, con `aria-expanded`, `aria-controls` y `aria-describedby`.
-- Contacto con email y copiar al portapapeles, teléfono, Instagram y LinkedIn, e incluye la bio de «Sobre mí» con imagen.
+- Contacto con email y copiar al portapapeles, teléfono, Instagram y LinkedIn, e incluye la bio de «Sobre mí» con imagen y un formulario que envía los mensajes mediante FormSubmit AJAX.
 - Listo para GitHub Pages con dominio propio (`CNAME` = `nicomelo.com`).
 
 ## Contenido del repositorio
@@ -24,10 +24,10 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `musica.html` | Categoría Música: tarjetas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride enlazadas a sus fichas. |
 | `branded-content.html` | Categoría Publicidad: bloques Comerciales (Cerveza Patanel), Moda (Scarlette Bonnie y Dani Novoa — Fashion Film) y Branded Content (Richard Gere — ONU-Hábitat, Savida y Melo's — Micro documental). |
 | `publi.html` | Redirección legacy a `branded-content.html` para no romper enlaces antiguos. |
-| `contacto.html` | Datos de contacto, bio de «Sobre mí» con imagen y copiado del email. |
+| `contacto.html` | Bio de «Sobre mí» con imagen, datos de contacto, copiado del email y formulario con FormSubmit. |
 | `aviso-legal.html` | Aviso legal: titular, contacto, carácter de portfolio, propiedad intelectual y enlaces. |
-| `politica-privacidad.html` | Política de privacidad: responsable, finalidades, base jurídica, destinatarios, transferencias, conservación, derechos y AEPD. |
-| `politica-cookies.html` | Política de cookies: Cloudflare Web Analytics sin cookies ni banner; localStorage de idioma. |
+| `politica-privacidad.html` | Política de privacidad: responsable, formulario de contacto, FormSubmit, base jurídica, destinatarios, transferencias, conservación, derechos y AEPD. |
+| `politica-cookies.html` | Política de cookies: Cloudflare Web Analytics y FormSubmit sin cookies; localStorage de idioma. |
 | `miniver-noche-abismal.html` | Ficha del videoclip: iframe estándar de YouTube y créditos completos de Míniver — Noche Abismal. |
 | `no-es-la-vida-que-esperabas.html` | Ficha del videoclip de Rodricc: iframe estándar de YouTube y créditos completos. |
 | `esta-noche.html` | Ficha del videoclip de Carolina Donati: modal con vídeo nativo desde Cloudflare R2 y créditos completos. |
@@ -151,6 +151,14 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - **Textos de las fichas**: títulos, roles, fichas técnicas, briefs y decisiones visuales son borradores editables. La ficha técnica usa `Digital · 16:9 · Color` como valor provisional.
 - **CNAME y .nojekyll**: deben permanecer en la raíz con ese nombre.
 
+## Formulario de contacto
+
+- El formulario de `contacto.html` envía los mensajes mediante `fetch` a `https://formsubmit.co/ajax/nicolasignacio.melo@gmail.com`, sin backend propio y sin `mailto:`.
+- Envía los campos `name`, `email` y `message`, además de `_subject`, `_captcha=false` y un `_honey` oculto.
+- La primera vez que se use, FormSubmit envía a `nicolasignacio.melo@gmail.com` un correo de activación; hay que abrir el enlace de ese correo para que los mensajes siguientes se entreguen. El correo de activación no se activa desde el repositorio.
+- Los estados de carga, éxito y error se muestran en la propia página y están traducidos en ES/FR/EN.
+- FormSubmit no añade cookies. El formulario no almacena los datos en una base de datos propia.
+
 ## Instagram en la Home
 - La sección aparece después del CTA «Hablemos / Rodemos» y antes del footer. Tiene la etiqueta pequeña «Últimas publicaciones», un carrusel horizontal de 6 imágenes con `scroll-snap`, botones «‹ / ›», contador `01 / 06`, soporte de teclado (flechas izquierda/derecha, Inicio y Fin) y el enlace «Ver más en Instagram».
 - El carrusel muestra 3 tarjetas a la vez en escritorio, 2 en tablet y 1 con un ligero asomo de la siguiente en móvil. Las tarjetas tienen proporción 4:5, sin autoplay. Los botones y el contador se actualizan al deslizar; el contador indica la primera publicación visible y `prefers-reduced-motion` desactiva el desplazamiento suave.
@@ -178,8 +186,8 @@ El selector ES/FR/EN es en cliente: hay una sola URL por página. El inglés usa
 ## Legal, cookies y analítica
 - Las páginas legales son `aviso-legal.html`, `politica-privacidad.html` y `politica-cookies.html`; están enlazadas en el footer de las 26 páginas reales y redactadas en español como versión de referencia.
 - Las páginas legales no incluyen NIF, DNI ni domicilio. No añadir datos fiscales personales sin indicación expresa.
-- La web no usa cookies de análisis ni de terceros. La analítica activa es Cloudflare Web Analytics (Cloudflare, Inc.), con `type='module'`, sin cookies y sin identificadores persistentes; no requiere banner. La preferencia de idioma se guarda en `localStorage` (`nm-lang`), no en una cookie.
-- El contacto es por email, teléfono y redes sociales; **no existe formulario de contacto** ni casilla de privacidad. Si se añade un formulario, debe incluir una casilla no premarcada «He leído y acepto la política de privacidad» con enlace a `politica-privacidad.html`. Si el envío se hace por email o mediante un servicio externo, hay que documentar ese tratamiento (finalidad, base jurídica y proveedor) en la política de privacidad.
+- La web no usa cookies de análisis ni de terceros. La analítica activa es Cloudflare Web Analytics (Cloudflare, Inc.), con `type='module'`, sin cookies y sin identificadores persistentes; no requiere banner. FormSubmit no añade cookies. La preferencia de idioma se guarda en `localStorage` (`nm-lang`), no en una cookie.
+- El contacto incluye email, teléfono, redes sociales y un formulario con FormSubmit. La casilla «He leído y acepto la política de privacidad» no está premarcada y enlaza a `politica-privacidad.html`. El tratamiento (finalidad, base jurídica y proveedor) está documentado en la política de privacidad.
 - **Cloudflare Web Analytics (activo, sin cookies, sin banner)**: instalado con el token `d313039e20374446ac3fe36c6a2b6806` en las 26 páginas reales, justo antes de `</body>`:
   ```html
   <!-- Cloudflare Web Analytics -->

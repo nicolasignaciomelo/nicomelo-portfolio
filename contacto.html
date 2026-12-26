@@ -129,35 +129,65 @@
             <div class="about__content">
               <h2 class="section-title about__title" id="about-title" data-i18n="about.title">SOBRE MÍ</h2>
               <p class="about__text" data-i18n="about.bio1">Soy Nicolás Melo, director de fotografía afincado en Madrid y disponible para rodar en toda España.</p>
-              <p class="about__text" data-i18n="about.bio2">Mi trabajo se centra principalmente en narrativa, música y moda: desde cortometrajes como Infama, Expiación, La Silla Vacía o La Cita, hasta videoclips y directos como Noche Abismal, Esta noche o Telluride, además de fashion films y piezas publicitarias puntuales.</p>
-              <p class="about__text" data-i18n="about.bio3">Me interesan la luz natural, el encuadre preciso y una atmósfera que sostenga la escena. Colaboro con equipos independientes y productoras para que cada pieza tenga una identidad visual propia.</p>
+              <p class="about__text" data-i18n="about.bio2">Mi experiencia se centra principalmente en narrativa, música y moda: desde cortometrajes como Infama, Expiación, La Silla Vacía o La Cita, hasta videoclips y directos como Noche Abismal, Esta noche o Telluride, además de fashion films y piezas publicitarias.</p>
+              <p class="about__text" data-i18n="about.bio3">Colaboro con equipos independientes y productoras para que cada pieza tenga una identidad visual propia.</p>
+              <div class="contact__details" id="contacto-datos">
+                <div class="contact__item">
+                  <span class="contact__label" data-i18n="contact.emailLabel">CORREO ELECTRÓNICO</span>
+                  <div class="contact__row">
+                    <a class="contact__value" href="mailto:nicolasignacio.melo@gmail.com">nicolasignacio.melo@gmail.com</a>
+                    <button class="copy-btn" type="button" data-copy="nicolasignacio.melo@gmail.com" aria-label="Copiar correo electrónico" data-i18n-aria-label="contact.copyEmail">
+                      <span data-i18n="contact.copy">COPIAR</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="contact__item">
+                  <span class="contact__label" data-i18n="contact.phoneLabel">TELÉFONO</span>
+                  <a class="contact__value" href="tel:+34686302370">686302370</a>
+                </div>
+                <div class="contact__item">
+                  <span class="contact__label">INSTAGRAM</span>
+                  <a class="contact__value" href="https://www.instagram.com/soyelmelo_/" target="_blank" rel="noopener noreferrer">@soyelmelo_</a>
+                </div>
+                <div class="contact__item">
+                  <span class="contact__label">LINKEDIN</span>
+                  <a class="contact__value" href="https://www.linkedin.com/in/nicol%C3%A1s-ignacio-melo-04525894/" target="_blank" rel="noopener noreferrer">Nicolás Ignacio Melo</a>
+                </div>
+              </div>
+              <form class="contact-form" id="contactForm" action="https://formsubmit.co/nicolasignacio.melo@gmail.com" method="post" aria-labelledby="contactFormTitle">
+                <h3 class="eyebrow" id="contactFormTitle" data-i18n="contact.formTitle">ESCRÍBEME</h3>
+                <div class="contact-form__grid">
+                  <div class="contact-form__field">
+                    <label class="contact-form__label" for="contactName" data-i18n="contact.formName">Nombre</label>
+                    <input class="contact-form__input" id="contactName" name="name" type="text" autocomplete="name" placeholder="Tu nombre" data-i18n-placeholder="contact.formNamePlaceholder" required>
+                  </div>
+                  <div class="contact-form__field">
+                    <label class="contact-form__label" for="contactEmail" data-i18n="contact.formEmail">Email</label>
+                    <input class="contact-form__input" id="contactEmail" name="email" type="email" autocomplete="email" placeholder="tu@email.com" data-i18n-placeholder="contact.formEmailPlaceholder" required>
+                  </div>
+                  <div class="contact-form__field contact-form__field--full">
+                    <label class="contact-form__label" for="contactMessage" data-i18n="contact.formMessage">Mensaje</label>
+                    <textarea class="contact-form__textarea" id="contactMessage" name="message" rows="6" placeholder="Cuéntame sobre tu proyecto" data-i18n-placeholder="contact.formMessagePlaceholder" required></textarea>
+                  </div>
+                </div>
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_subject" value="Nuevo mensaje desde nicomelo.com">
+                <div class="contact-form__honey" aria-hidden="true">
+                  <label for="contactHoney">No completar</label>
+                  <input id="contactHoney" name="_honey" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="contact-form__privacy">
+                  <input class="contact-form__checkbox" id="contactPrivacy" name="privacy" type="checkbox" required>
+                  <label for="contactPrivacy"><span data-i18n="contact.formPrivacyPrefix">He leído y acepto la </span><a href="politica-privacidad.html" data-i18n="contact.formPrivacyLink">política de privacidad</a>.</label>
+                </div>
+                <div class="contact-form__actions">
+                  <button class="contact-form__submit" id="contactSubmit" type="submit" data-i18n="contact.formSubmit">ENVIAR MENSAJE</button>
+                  <p class="contact-form__status" id="contactStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+                </div>
+              </form>
             </div>
           </div>
         </section>
-
-        <div class="contact__details" id="contacto-datos">
-          <div class="contact__item">
-            <span class="contact__label" data-i18n="contact.emailLabel">CORREO ELECTRÓNICO</span>
-            <div class="contact__row">
-              <a class="contact__value" href="mailto:nicolasignacio.melo@gmail.com">nicolasignacio.melo@gmail.com</a>
-              <button class="copy-btn" type="button" data-copy="nicolasignacio.melo@gmail.com" aria-label="Copiar correo electrónico" data-i18n-aria-label="contact.copyEmail">
-                <span data-i18n="contact.copy">COPIAR</span>
-              </button>
-            </div>
-          </div>
-          <div class="contact__item">
-            <span class="contact__label" data-i18n="contact.phoneLabel">TELÉFONO</span>
-            <a class="contact__value" href="tel:+34686302370">686302370</a>
-          </div>
-          <div class="contact__item">
-            <span class="contact__label">INSTAGRAM</span>
-            <a class="contact__value" href="https://www.instagram.com/soyelmelo_/" target="_blank" rel="noopener noreferrer">@soyelmelo_</a>
-          </div>
-          <div class="contact__item">
-            <span class="contact__label">LINKEDIN</span>
-            <a class="contact__value" href="https://www.linkedin.com/in/nicol%C3%A1s-ignacio-melo-04525894/" target="_blank" rel="noopener noreferrer">Nicolás Ignacio Melo</a>
-          </div>
-        </div>
 
       </div>
     </section>

@@ -145,8 +145,8 @@
       "about.title": "SOBRE MÍ",
       "about.imageAlt": "Nicolás Melo, director de fotografía, durante un rodaje en un bosque.",
       "about.bio1": "Soy Nicolás Melo, director de fotografía afincado en Madrid y disponible para rodar en toda España.",
-      "about.bio2": "Mi trabajo se centra principalmente en narrativa, música y moda: desde cortometrajes como Infama, Expiación, La Silla Vacía o La Cita, hasta videoclips y directos como Noche Abismal, Esta noche o Telluride, además de fashion films y piezas publicitarias puntuales.",
-      "about.bio3": "Me interesan la luz natural, el encuadre preciso y una atmósfera que sostenga la escena. Colaboro con equipos independientes y productoras para que cada pieza tenga una identidad visual propia.",
+      "about.bio2": "Mi experiencia se centra principalmente en narrativa, música y moda: desde cortometrajes como Infama, Expiación, La Silla Vacía o La Cita, hasta videoclips y directos como Noche Abismal, Esta noche o Telluride, además de fashion films y piezas publicitarias.",
+      "about.bio3": "Colaboro con equipos independientes y productoras para que cada pieza tenga una identidad visual propia.",
       "hero.bio": "Con base en Madrid, disponible para proyectos en toda España. Trabajo sobre todo narrativa, videoclip y moda, buscando que la imagen acompañe a la historia sin subrayarla de más.",
       "contact.cta": "HABLEMOS / RODEMOS",
       "cta.talkShoot": "HABLEMOS / RODEMOS",
@@ -155,6 +155,20 @@
       "contact.emailLabel": "CORREO ELECTRÓNICO",
       "contact.phoneLabel": "TELÉFONO",
       "contact.copy": "COPIAR",
+      "contact.formTitle": "ESCRÍBEME",
+      "contact.formName": "Nombre",
+      "contact.formEmail": "Email",
+      "contact.formMessage": "Mensaje",
+      "contact.formNamePlaceholder": "Tu nombre",
+      "contact.formEmailPlaceholder": "tu@email.com",
+      "contact.formMessagePlaceholder": "Cuéntame sobre tu proyecto",
+      "contact.formSubmit": "ENVIAR MENSAJE",
+      "contact.formPrivacyPrefix": "He leído y acepto la ",
+      "contact.formPrivacyLink": "política de privacidad",
+      "contact.formSending": "Enviando…",
+      "contact.formSuccess": "Mensaje enviado. Gracias.",
+      "contact.formError": "No se pudo enviar el mensaje. Inténtalo de nuevo.",
+      "contact.formInvalid": "Revisa los campos obligatorios y acepta la política de privacidad.",
       "contact.copyEmail": "Copiar correo electrónico",
       "contact.copied": "Correo copiado",
       "contact.copyError": "No se pudo copiar el correo",
@@ -482,8 +496,8 @@
       "about.title": "À PROPOS",
       "about.imageAlt": "Nicolás Melo, directeur de la photographie, pendant un tournage en forêt.",
       "about.bio1": "Je suis Nicolás Melo, directeur de la photographie basé à Madrid et disponible pour tourner dans toute l’Espagne.",
-      "about.bio2": "Mon travail se concentre principalement sur la fiction, la musique et la mode : des courts-métrages comme Infama, Expiación, La Silla Vacía ou La Cita aux clips et sessions live comme Noche Abismal, Esta noche ou Telluride, en passant par les fashion films et quelques pièces publicitaires.",
-      "about.bio3": "Je m’intéresse à la lumière naturelle, au cadrage précis et à une atmosphère qui accompagne la scène. Je collabore avec des équipes indépendantes et des maisons de production pour donner à chaque projet une identité visuelle propre.",
+      "about.bio2": "Mon expérience se concentre principalement sur la fiction, la musique et la mode : des courts-métrages comme Infama, Expiación, La Silla Vacía ou La Cita aux clips et sessions live comme Noche Abismal, Esta noche ou Telluride, en passant par les fashion films et les pièces publicitaires.",
+      "about.bio3": "Je collabore avec des équipes indépendantes et des maisons de production pour donner à chaque projet une identité visuelle propre.",
       "hero.bio": "Basé à Madrid et disponible pour des projets dans toute l’Espagne. Je travaille principalement la fiction, le clip et la mode, avec l’idée que l’image accompagne le récit sans le surligner.",
       "contact.cta": "PARLONS-EN / TOURNONS",
       "cta.talkShoot": "PARLONS-EN / TOURNONS",
@@ -492,6 +506,20 @@
       "contact.emailLabel": "ADRESSE E-MAIL",
       "contact.phoneLabel": "TÉLÉPHONE",
       "contact.copy": "COPIER",
+      "contact.formTitle": "ÉCRIVEZ-MOI",
+      "contact.formName": "Nom",
+      "contact.formEmail": "E-mail",
+      "contact.formMessage": "Message",
+      "contact.formNamePlaceholder": "Votre nom",
+      "contact.formEmailPlaceholder": "vous@email.com",
+      "contact.formMessagePlaceholder": "Parlez-moi de votre projet",
+      "contact.formSubmit": "ENVOYER LE MESSAGE",
+      "contact.formPrivacyPrefix": "J’ai lu et j’accepte la ",
+      "contact.formPrivacyLink": "politique de confidentialité",
+      "contact.formSending": "Envoi en cours…",
+      "contact.formSuccess": "Message envoyé. Merci.",
+      "contact.formError": "Impossible d’envoyer le message. Réessayez.",
+      "contact.formInvalid": "Vérifiez les champs obligatoires et acceptez la politique de confidentialité.",
       "contact.copyEmail": "Copier l'adresse e-mail",
       "contact.copied": "Adresse e-mail copiée",
       "contact.copyError": "Impossible de copier l'adresse e-mail",
@@ -819,8 +847,8 @@
       "about.title": "ABOUT",
       "about.imageAlt": "Nicolás Melo, director of photography, on set in a forest.",
       "about.bio1": "I am Nicolás Melo, a director of photography based in Madrid and available to shoot across Spain.",
-      "about.bio2": "My work focuses mainly on narrative, music and fashion: from short films such as Infama, Expiación, La Silla Vacía and La Cita, to music videos and live sessions like Noche Abismal, Esta noche and Telluride, as well as fashion films and occasional advertising pieces.",
-      "about.bio3": "I am drawn to natural light, precise framing and an atmosphere that supports the scene. I collaborate with independent crews and production companies to give every piece its own visual identity.",
+      "about.bio2": "My experience focuses mainly on narrative, music and fashion: from short films such as Infama, Expiación, La Silla Vacía and La Cita, to music videos and live sessions like Noche Abismal, Esta noche and Telluride, as well as fashion films and advertising pieces.",
+      "about.bio3": "I collaborate with independent crews and production companies to give every piece its own visual identity.",
       "hero.bio": "Based in Madrid and available for projects across Spain. I mainly work in narrative, music videos and fashion, looking for images that support the story without overstating it.",
       "contact.cta": "LET'S TALK / LET'S SHOOT",
       "cta.talkShoot": "LET'S TALK / LET'S SHOOT",
@@ -829,6 +857,20 @@
       "contact.emailLabel": "EMAIL",
       "contact.phoneLabel": "PHONE",
       "contact.copy": "COPY",
+      "contact.formTitle": "WRITE TO ME",
+      "contact.formName": "Name",
+      "contact.formEmail": "Email",
+      "contact.formMessage": "Message",
+      "contact.formNamePlaceholder": "Your name",
+      "contact.formEmailPlaceholder": "you@email.com",
+      "contact.formMessagePlaceholder": "Tell me about your project",
+      "contact.formSubmit": "SEND MESSAGE",
+      "contact.formPrivacyPrefix": "I have read and accept the ",
+      "contact.formPrivacyLink": "privacy policy",
+      "contact.formSending": "Sending…",
+      "contact.formSuccess": "Message sent. Thank you.",
+      "contact.formError": "The message could not be sent. Please try again.",
+      "contact.formInvalid": "Please check the required fields and accept the privacy policy.",
       "contact.copyEmail": "Copy email address",
       "contact.copied": "Email copied",
       "contact.copyError": "Could not copy the email",
@@ -1070,6 +1112,12 @@
     for (var a = 0; a < altNodes.length; a++) {
       var altKey = altNodes[a].getAttribute("data-i18n-alt");
       if (d[altKey] != null) altNodes[a].setAttribute("alt", d[altKey]);
+    }
+
+    var placeholderNodes = document.querySelectorAll("[data-i18n-placeholder]");
+    for (var ph = 0; ph < placeholderNodes.length; ph++) {
+      var placeholderKey = placeholderNodes[ph].getAttribute("data-i18n-placeholder");
+      if (d[placeholderKey] != null) placeholderNodes[ph].setAttribute("placeholder", d[placeholderKey]);
     }
 
     var metaTitle = d["meta." + page + ".title"] || d["meta.home.title"];
@@ -2011,6 +2059,127 @@
         });
       });
     }
+  })();
+
+  /* Formulario de contacto */
+  (function setupContactForm() {
+    var form = document.getElementById("contactForm");
+    if (!form) return;
+    var nameInput = document.getElementById("contactName");
+    var emailInput = document.getElementById("contactEmail");
+    var messageInput = document.getElementById("contactMessage");
+    var privacyInput = document.getElementById("contactPrivacy");
+    var honeyInput = document.getElementById("contactHoney");
+    var submitButton = document.getElementById("contactSubmit");
+    var status = document.getElementById("contactStatus");
+    if (!nameInput || !emailInput || !messageInput || !privacyInput || !status) return;
+
+    var endpoint = "https://formsubmit.co/ajax/nicolasignacio.melo@gmail.com";
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    form.noValidate = true;
+
+    function setStatus(key, state) {
+      if (key) {
+        status.setAttribute("data-i18n", key);
+        status.textContent = translate(key);
+      } else {
+        status.removeAttribute("data-i18n");
+        status.textContent = "";
+      }
+      if (state) status.setAttribute("data-state", state);
+      else status.removeAttribute("data-state");
+    }
+
+    function setSubmitting(sending) {
+      if (submitButton) submitButton.disabled = sending;
+      form.setAttribute("aria-busy", sending ? "true" : "false");
+    }
+
+    function clearInvalid(field) {
+      field.removeAttribute("aria-invalid");
+    }
+
+    function validate() {
+      var checks = [
+        { field: nameInput, valid: nameInput.value.trim() !== "" },
+        { field: emailInput, valid: emailPattern.test(emailInput.value.trim()) },
+        { field: messageInput, valid: messageInput.value.trim() !== "" },
+        { field: privacyInput, valid: privacyInput.checked }
+      ];
+      var firstInvalid = null;
+      for (var i = 0; i < checks.length; i++) {
+        if (checks[i].valid) {
+          clearInvalid(checks[i].field);
+        } else {
+          checks[i].field.setAttribute("aria-invalid", "true");
+          if (!firstInvalid) firstInvalid = checks[i].field;
+        }
+      }
+      if (firstInvalid) {
+        setStatus("contact.formInvalid", "error");
+        firstInvalid.focus();
+        return false;
+      }
+      return true;
+    }
+
+    var editable = [nameInput, emailInput, messageInput, privacyInput];
+    for (var e = 0; e < editable.length; e++) {
+      editable[e].addEventListener("input", function () { clearInvalid(this); });
+      editable[e].addEventListener("change", function () { clearInvalid(this); });
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (submitButton && submitButton.disabled) return;
+      if (!validate()) return;
+
+      if (honeyInput && honeyInput.value.trim() !== "") {
+        form.reset();
+        setStatus("contact.formSuccess", "success");
+        return;
+      }
+
+      setSubmitting(true);
+      setStatus("contact.formSending", "pending");
+
+      var payload = {
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        message: messageInput.value.trim(),
+        _subject: "Nuevo mensaje desde nicomelo.com",
+        _captcha: "false",
+        _honey: honeyInput ? honeyInput.value : ""
+      };
+
+      fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error("contact-form");
+          return response.json().catch(function () { return null; });
+        })
+        .then(function (data) {
+          if (data && (data.success === false || data.success === "false")) {
+            throw new Error("contact-form");
+          }
+          form.reset();
+          var fields = [nameInput, emailInput, messageInput, privacyInput];
+          for (var i = 0; i < fields.length; i++) clearInvalid(fields[i]);
+          setStatus("contact.formSuccess", "success");
+        })
+        .catch(function () {
+          setStatus("contact.formError", "error");
+        })
+        .then(function () {
+          setSubmitting(false);
+        });
+    });
   })();
 })();
 (function () {
