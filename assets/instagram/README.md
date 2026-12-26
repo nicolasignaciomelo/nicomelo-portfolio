@@ -1,14 +1,11 @@
 # Imágenes de Instagram
 
-Coloca aquí las seis publicaciones reales del carrusel de la Home, manteniendo estos nombres:
+Las seis imágenes del carrusel y `instagram-feed.json` se actualizan automáticamente mediante la GitHub Action `.github/workflows/update-instagram.yml`.
 
-- `instagram-01.jpg`
-- `instagram-02.jpg`
-- `instagram-03.jpg`
-- `instagram-04.jpg`
-- `instagram-05.jpg`
-- `instagram-06.jpg`
+- Las imágenes se guardan como `instagram-01.jpg` … `instagram-06.jpg`, en JPEG cuadrado de 1080 × 1080 px.
+- `instagram-feed.json` contiene los enlaces permanentes de las publicaciones y la versión del feed que usa el carrusel.
+- `instagram-placeholder.jpg` es el monograma NM de respaldo: HTML y JS solo lo usan si una imagen no existe o falla la carga.
 
-Formato recomendado: JPEG cuadrado de 1080 × 1080 px. El carrusel aplica `object-fit: cover` y `aspect-ratio: 1 / 1`.
+Si sustituyes una imagen manualmente, la siguiente ejecución de la Action la sobrescribirá. Para ejecutar la actualización a mano, lanza el workflow **Update Instagram feed** con `workflow_dispatch`.
 
-Las seis imágenes actuales son placeholders con el monograma NM. `instagram-placeholder.jpg` es el monograma de respaldo: solo se muestra si una de las seis imágenes anteriores no existe o falla la carga.
+La configuración completa de Meta, secretos y renovación del token está en el README raíz.

@@ -331,7 +331,7 @@
       "footer.cookies": "Cookies",
       "instagram.title": "ÚLTIMAS PUBLICACIONES",
       "instagram.cta": "VER MÁS EN INSTAGRAM",
-      "instagram.alt": "Marcador provisional de la galería de Instagram de Nicolás Melo.",
+      "instagram.alt": "Publicación de Instagram de Nicolás Melo.",
       "instagram.gallery": "Galería de Instagram de Nicolás Melo",
       "instagram.controls": "Controles del carrusel",
       "instagram.prev": "Publicación anterior",
@@ -669,7 +669,7 @@
       "footer.cookies": "Cookies",
       "instagram.title": "DERNIÈRES PUBLICATIONS",
       "instagram.cta": "VOIR PLUS SUR INSTAGRAM",
-      "instagram.alt": "Marqueur provisoire de la galerie Instagram de Nicolás Melo.",
+      "instagram.alt": "Publication Instagram de Nicolás Melo.",
       "instagram.gallery": "Galerie Instagram de Nicolás Melo",
       "instagram.controls": "Contrôles du carrousel",
       "instagram.prev": "Publication précédente",
@@ -1007,7 +1007,7 @@
       "footer.cookies": "Cookies",
       "instagram.title": "LATEST POSTS",
       "instagram.cta": "SEE MORE ON INSTAGRAM",
-      "instagram.alt": "Placeholder for Nicolás Melo's Instagram gallery.",
+      "instagram.alt": "Instagram post by Nicolás Melo.",
       "instagram.gallery": "Nicolás Melo's Instagram gallery",
       "instagram.controls": "Carousel controls",
       "instagram.prev": "Previous post",
@@ -2108,4 +2108,33 @@
       if (image.complete && image.naturalWidth === 0) applyFallback(image);
     })(images[i]);
   }
+})();
+(function () {
+  var carousel = document.querySelector(".instagram-carousel");
+  if (!carousel || !window.fetch) return;
+  var feedUrl = carousel.getAttribute("data-instagram-feed");
+  if (!feedUrl) return;
+  var items = carousel.querySelectorAll(".instagram-carousel__item");
+  fetch(feedUrl + "?t=" + Date.now(), { cache: "no-store" })
+    .then(function (response) {
+      if (!response.ok) throw new Error("feed");
+      return response.json();
+    })
+    .then(function (feed) {
+      if (!feed || !Array.isArray(feed.items)) return;
+      var suffix = feed.version ? "?v=" + encodeURIComponent(feed.version) : "";
+      for (var i = 0; i < items.length && i < feed.items.length; i++) {
+        var post = feed.items[i];
+        if (!post || typeof post !== "object") continue;
+        if (typeof post.permalink === "string" && /^https:\/\/(www\.)?instagram\.com\//.test(post.permalink)) {
+          items[i].href = post.permalink;
+        }
+        var image = items[i].querySelector("img");
+        if (image && typeof post.image === "string" && /^assets\/instagram\/instagram-0[1-6]\.jpg$/.test(post.image)) {
+          image.removeAttribute("data-fallback-applied");
+          image.src = post.image + suffix;
+        }
+      }
+    })
+    .catch(function () {});
 })();
