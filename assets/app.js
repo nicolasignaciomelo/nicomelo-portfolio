@@ -147,7 +147,7 @@
       "about.bio1": "Soy Nicolás Melo, director de fotografía afincado en Madrid y disponible para rodar en toda España.",
       "about.bio2": "Mi trabajo se centra principalmente en narrativa, música y moda: desde cortometrajes como Infama, Expiación, La Silla Vacía o La Cita, hasta videoclips y directos como Noche Abismal, Esta noche o Telluride, además de fashion films y piezas publicitarias puntuales.",
       "about.bio3": "Me interesan la luz natural, el encuadre preciso y una atmósfera que sostenga la escena. Colaboro con equipos independientes y productoras para que cada pieza tenga una identidad visual propia.",
-      "home.bio": "Soy Nicolás Melo, director de fotografía con base en Madrid, disponible para proyectos en toda España. Trabajo sobre todo narrativa, videoclip y moda, buscando que la imagen acompañe a la historia sin subrayarla de más.",
+      "hero.bio": "Con base en Madrid, disponible para proyectos en toda España. Trabajo sobre todo narrativa, videoclip y moda, buscando que la imagen acompañe a la historia sin subrayarla de más.",
       "contact.cta": "HABLEMOS / RODEMOS",
       "cta.talkShoot": "HABLEMOS / RODEMOS",
       "cta.contact": "Ir a contacto",
@@ -484,7 +484,7 @@
       "about.bio1": "Je suis Nicolás Melo, directeur de la photographie basé à Madrid et disponible pour tourner dans toute l’Espagne.",
       "about.bio2": "Mon travail se concentre principalement sur la fiction, la musique et la mode : des courts-métrages comme Infama, Expiación, La Silla Vacía ou La Cita aux clips et sessions live comme Noche Abismal, Esta noche ou Telluride, en passant par les fashion films et quelques pièces publicitaires.",
       "about.bio3": "Je m’intéresse à la lumière naturelle, au cadrage précis et à une atmosphère qui accompagne la scène. Je collabore avec des équipes indépendantes et des maisons de production pour donner à chaque projet une identité visuelle propre.",
-      "home.bio": "Je suis Nicolás Melo, directeur de la photographie basé à Madrid et disponible pour des projets dans toute l’Espagne. Je travaille principalement la fiction, le clip et la mode, avec l’idée que l’image accompagne le récit sans le surligner.",
+      "hero.bio": "Basé à Madrid et disponible pour des projets dans toute l’Espagne. Je travaille principalement la fiction, le clip et la mode, avec l’idée que l’image accompagne le récit sans le surligner.",
       "contact.cta": "PARLONS-EN / TOURNONS",
       "cta.talkShoot": "PARLONS-EN / TOURNONS",
       "cta.contact": "Aller au contact",
@@ -821,7 +821,7 @@
       "about.bio1": "I am Nicolás Melo, a director of photography based in Madrid and available to shoot across Spain.",
       "about.bio2": "My work focuses mainly on narrative, music and fashion: from short films such as Infama, Expiación, La Silla Vacía and La Cita, to music videos and live sessions like Noche Abismal, Esta noche and Telluride, as well as fashion films and occasional advertising pieces.",
       "about.bio3": "I am drawn to natural light, precise framing and an atmosphere that supports the scene. I collaborate with independent crews and production companies to give every piece its own visual identity.",
-      "home.bio": "I am Nicolás Melo, a director of photography based in Madrid and available for projects across Spain. I mainly work in narrative, music videos and fashion, looking for images that support the story without overstating it.",
+      "hero.bio": "Based in Madrid and available for projects across Spain. I mainly work in narrative, music videos and fashion, looking for images that support the story without overstating it.",
       "contact.cta": "LET'S TALK / LET'S SHOOT",
       "cta.talkShoot": "LET'S TALK / LET'S SHOOT",
       "cta.contact": "Go to contact",
@@ -2105,4 +2105,22 @@
       if (image.complete && image.naturalWidth === 0) applyFallback(image);
     })(images[i]);
   }
+})();
+(function () {
+  var toggle = document.getElementById("heroBioToggle");
+  var heading = toggle ? toggle.closest(".hero__heading") : null;
+  if (!toggle || !heading) return;
+  function setOpen(open) {
+    heading.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (!open) toggle.blur();
+  }
+  toggle.addEventListener("click", function () {
+    setOpen(!heading.classList.contains("is-open"));
+  });
+  toggle.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && heading.classList.contains("is-open")) {
+      setOpen(false);
+    }
+  });
 })();
