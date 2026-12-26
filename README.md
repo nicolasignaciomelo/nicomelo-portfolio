@@ -24,7 +24,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `musica.html` | Categoría Música: tarjetas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride enlazadas a sus fichas. |
 | `branded-content.html` | Categoría Publicidad: bloques Comerciales (Cerveza Patanel), Moda (Scarlette Bonnie y Dani Novoa — Fashion Film) y Branded Content (Richard Gere — ONU-Hábitat, Savida y Melo's — Micro documental). |
 | `publi.html` | Redirección legacy a `branded-content.html` para no romper enlaces antiguos. |
-| `contacto.html` | Bio de «Sobre mí» con imagen, datos de contacto, copiado del email y formulario con FormSubmit. |
+| `contacto.html` | Contacto en dos columnas: imagen + datos a la izquierda; bio + formulario a la derecha. Incluye copiado del email y formulario con FormSubmit. |
 | `aviso-legal.html` | Aviso legal: titular, contacto, carácter de portfolio, propiedad intelectual y enlaces. |
 | `politica-privacidad.html` | Política de privacidad: responsable, formulario de contacto, FormSubmit, base jurídica, destinatarios, transferencias, conservación, derechos y AEPD. |
 | `politica-cookies.html` | Política de cookies: Cloudflare Web Analytics y FormSubmit sin cookies; localStorage de idioma. |
@@ -153,8 +153,9 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 
 ## Formulario de contacto
 
-- El formulario de `contacto.html` envía los mensajes mediante `fetch` a `https://formsubmit.co/ajax/nicolasignacio.melo@gmail.com`, sin backend propio y sin `mailto:`.
-- Envía los campos `name`, `email` y `message`, además de `_subject`, `_captcha=false` y un `_honey` oculto.
+- El formulario de `contacto.html` envía los mensajes mediante `fetch` a `https://formsubmit.co/ajax/nicolasignacio.melo@gmail.com`, sin backend propio y sin `mailto:` en el formulario.
+- Campos: nombre, email y mensaje obligatorios; tipo de proyecto y fechas/localización opcionales; casilla de privacidad obligatoria y no premarcada.
+- Envía los campos `name`, `email`, `message`, `project_type` y `dates_location` (estos dos opcionales), además de `_subject`, `_captcha=false` y un `_honey` oculto.
 - La primera vez que se use, FormSubmit envía a `nicolasignacio.melo@gmail.com` un correo de activación; hay que abrir el enlace de ese correo para que los mensajes siguientes se entreguen. El correo de activación no se activa desde el repositorio.
 - Los estados de carga, éxito y error se muestran en la propia página y están traducidos en ES/FR/EN.
 - FormSubmit no añade cookies. El formulario no almacena los datos en una base de datos propia.

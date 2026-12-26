@@ -15,8 +15,8 @@
       "meta.patanel.desc": "Cerveza Patanel, pieza publicitaria sobre una cerveza artesanal madrileña con Nicolás Melo como director de fotografía.",
       "meta.music.title": "Música — Nicolás Melo",
       "meta.music.desc": "Videoclips y directos como director de fotografía.",
-      "meta.contact.title": "Contacto — Nicolás Melo, director de fotografía",
-      "meta.contact.desc": "Sobre mí y contacto de Nicolás Melo, director de fotografía en Madrid: email, teléfono, Instagram y LinkedIn.",
+      "meta.contact.title": "Nicolás Melo — Director de fotografía | Contacto y sobre mí",
+      "meta.contact.desc": "Contacto y sobre mí de Nicolás Melo, director de fotografía en Madrid: bio, email, teléfono, Instagram, LinkedIn y formulario para proyectos de narrativa, música, moda y publicidad.",
       "meta.miniver.title": "Míniver — Noche Abismal — Nicolás Melo",
       "meta.miniver.desc": "Míniver — Noche Abismal, videoclip con Nicolás Melo como director de fotografía.",
       "meta.rodricc.title": "No es la vida que esperabas — Rodricc — Nicolás Melo",
@@ -149,18 +149,28 @@
       "about.bio3": "Colaboro con equipos independientes y productoras para que cada pieza tenga una identidad visual propia.",
       "hero.bio": "Con base en Madrid, disponible para proyectos en toda España. Trabajo sobre todo narrativa, videoclip y moda, buscando que la imagen acompañe a la historia sin subrayarla de más.",
       "contact.cta": "HABLEMOS / RODEMOS",
+      "contact.h1": "SOBRE MÍ Y CONTACTO",
       "cta.talkShoot": "HABLEMOS / RODEMOS",
       "cta.contact": "Ir a contacto",
       "contact.desc": "Para ver las piezas completas, guiones o referencias, escríbeme.",
-      "contact.emailLabel": "CORREO ELECTRÓNICO",
+      "contact.emailLabel": "CORREO / EMAIL",
       "contact.phoneLabel": "TELÉFONO",
       "contact.copy": "COPIAR",
       "contact.formTitle": "ESCRÍBEME",
       "contact.formName": "Nombre",
-      "contact.formEmail": "Email",
+      "contact.formEmail": "CORREO / EMAIL",
       "contact.formMessage": "Mensaje",
       "contact.formNamePlaceholder": "Tu nombre",
       "contact.formEmailPlaceholder": "tu@email.com",
+      "contact.formProjectType": "Tipo de proyecto (opcional)",
+      "contact.formProjectPlaceholder": "Selecciona una opción",
+      "contact.formProjectShortfilm": "Cortometraje",
+      "contact.formProjectMusicVideo": "Videoclip",
+      "contact.formProjectFashion": "Fashion film",
+      "contact.formProjectAdvertising": "Publicidad",
+      "contact.formProjectOther": "Otro",
+      "contact.formDates": "Fechas o localización (opcional)",
+      "contact.formDatesPlaceholder": "Ciudad, fechas previstas…",
       "contact.formMessagePlaceholder": "Cuéntame sobre tu proyecto",
       "contact.formSubmit": "ENVIAR MENSAJE",
       "contact.formPrivacyPrefix": "He leído y acepto la ",
@@ -170,7 +180,7 @@
       "contact.formError": "No se pudo enviar el mensaje. Inténtalo de nuevo.",
       "contact.formInvalid": "Revisa los campos obligatorios y acepta la política de privacidad.",
       "contact.copyEmail": "Copiar correo electrónico",
-      "contact.copied": "Correo copiado",
+      "contact.copied": "Copiado",
       "contact.copyError": "No se pudo copiar el correo",
       "projectsPage.back": "VOLVER AL HOME",
       "projectsPage.eyebrow": "PROYECTOS",
@@ -332,7 +342,7 @@
       "alt.savida": "Puerta de cristal con el logotipo de Savida, fotograma de las piezas para redes sociales.",
       "alt.melos": "Hombre sonriendo en la cocina de Melo's, fotograma del micro documental.",
       "hero.h1Suffix": " — Director de fotografía",
-      "contact.h1Suffix": " — Contacto de Nicolás Melo, director de fotografía",
+      "contact.h1Suffix": " — Nicolás Melo, director de fotografía",
       "meta.legalnotice.title": "Aviso legal — Nicolás Melo",
       "meta.legalnotice.desc": "Información legal del portfolio de Nicolás Melo: titular, contacto, condiciones de uso y propiedad intelectual.",
       "meta.privacy.title": "Política de privacidad — Nicolás Melo",
@@ -366,8 +376,8 @@
       "meta.patanel.desc": "Cerveza Patanel, pièce publicitaire sur une bière artisanale madrilène, avec Nicolás Melo comme directeur de la photographie.",
       "meta.music.title": "Musique — Nicolás Melo",
       "meta.music.desc": "Clips et directs comme directeur de la photographie.",
-      "meta.contact.title": "Contact — Nicolás Melo, directeur de la photographie",
-      "meta.contact.desc": "À propos et contact de Nicolás Melo, directeur de la photographie à Madrid : e-mail, téléphone, Instagram et LinkedIn.",
+      "meta.contact.title": "Nicolás Melo — Directeur de la photographie | Contact et à propos",
+      "meta.contact.desc": "Contact et à propos de Nicolás Melo, directeur de la photographie à Madrid : bio, e-mail, téléphone, Instagram, LinkedIn et formulaire pour des projets de fiction, musique, mode et publicité.",
       "meta.miniver.title": "Míniver — Noche Abismal — Nicolás Melo",
       "meta.miniver.desc": "Míniver — Noche Abismal, clip avec Nicolás Melo comme directeur de la photographie.",
       "meta.rodricc.title": "No es la vida que esperabas — Rodricc — Nicolás Melo",
@@ -500,18 +510,28 @@
       "about.bio3": "Je collabore avec des équipes indépendantes et des maisons de production pour donner à chaque projet une identité visuelle propre.",
       "hero.bio": "Basé à Madrid et disponible pour des projets dans toute l’Espagne. Je travaille principalement la fiction, le clip et la mode, avec l’idée que l’image accompagne le récit sans le surligner.",
       "contact.cta": "PARLONS-EN / TOURNONS",
+      "contact.h1": "À PROPOS ET CONTACT",
       "cta.talkShoot": "PARLONS-EN / TOURNONS",
       "cta.contact": "Aller au contact",
       "contact.desc": "Pour voir les pièces complètes, les scénarios ou des références, écrivez-moi.",
-      "contact.emailLabel": "ADRESSE E-MAIL",
+      "contact.emailLabel": "E-MAIL",
       "contact.phoneLabel": "TÉLÉPHONE",
       "contact.copy": "COPIER",
       "contact.formTitle": "ÉCRIVEZ-MOI",
       "contact.formName": "Nom",
-      "contact.formEmail": "E-mail",
+      "contact.formEmail": "E-MAIL",
       "contact.formMessage": "Message",
       "contact.formNamePlaceholder": "Votre nom",
       "contact.formEmailPlaceholder": "vous@email.com",
+      "contact.formProjectType": "Type de projet (optionnel)",
+      "contact.formProjectPlaceholder": "Choisissez une option",
+      "contact.formProjectShortfilm": "Court-métrage",
+      "contact.formProjectMusicVideo": "Clip",
+      "contact.formProjectFashion": "Fashion film",
+      "contact.formProjectAdvertising": "Publicité",
+      "contact.formProjectOther": "Autre",
+      "contact.formDates": "Dates ou lieu (optionnel)",
+      "contact.formDatesPlaceholder": "Ville, dates prévues…",
       "contact.formMessagePlaceholder": "Parlez-moi de votre projet",
       "contact.formSubmit": "ENVOYER LE MESSAGE",
       "contact.formPrivacyPrefix": "J’ai lu et j’accepte la ",
@@ -521,7 +541,7 @@
       "contact.formError": "Impossible d’envoyer le message. Réessayez.",
       "contact.formInvalid": "Vérifiez les champs obligatoires et acceptez la politique de confidentialité.",
       "contact.copyEmail": "Copier l'adresse e-mail",
-      "contact.copied": "Adresse e-mail copiée",
+      "contact.copied": "Copié",
       "contact.copyError": "Impossible de copier l'adresse e-mail",
       "projectsPage.back": "RETOUR À L'ACCUEIL",
       "projectsPage.eyebrow": "PROJETS",
@@ -683,7 +703,7 @@
       "alt.savida": "Porte en verre avec le logo de Savida, image des pièces pour les réseaux sociaux.",
       "alt.melos": "Homme souriant dans la cuisine de Melo's, image du micro-documentaire.",
       "hero.h1Suffix": " — Directeur de la photographie",
-      "contact.h1Suffix": " — Contact de Nicolás Melo, directeur de la photographie",
+      "contact.h1Suffix": " — Nicolás Melo, directeur de la photographie",
       "meta.legalnotice.title": "Aviso legal — Nicolás Melo",
       "meta.legalnotice.desc": "Información legal del portfolio de Nicolás Melo: titular, contacto, condiciones de uso y propiedad intelectual.",
       "meta.privacy.title": "Política de privacidad — Nicolás Melo",
@@ -717,8 +737,8 @@
       "meta.patanel.desc": "Cerveza Patanel, an advertising piece about a Madrid craft beer, with Nicolás Melo as director of photography.",
       "meta.music.title": "Music — Nicolás Melo",
       "meta.music.desc": "Music videos and live performances as director of photography.",
-      "meta.contact.title": "Contact — Nicolás Melo, director of photography",
-      "meta.contact.desc": "About and contact for Nicolás Melo, director of photography in Madrid: email, phone, Instagram and LinkedIn.",
+      "meta.contact.title": "Nicolás Melo — Director of Photography | Contact and About",
+      "meta.contact.desc": "Contact and about Nicolás Melo, director of photography in Madrid: bio, email, phone, Instagram, LinkedIn and a form for narrative, music, fashion and advertising projects.",
       "meta.miniver.title": "Míniver — Noche Abismal — Nicolás Melo",
       "meta.miniver.desc": "Míniver — Noche Abismal, a music video with Nicolás Melo as director of photography.",
       "meta.rodricc.title": "No es la vida que esperabas — Rodricc — Nicolás Melo",
@@ -851,6 +871,7 @@
       "about.bio3": "I collaborate with independent crews and production companies to give every piece its own visual identity.",
       "hero.bio": "Based in Madrid and available for projects across Spain. I mainly work in narrative, music videos and fashion, looking for images that support the story without overstating it.",
       "contact.cta": "LET'S TALK / LET'S SHOOT",
+      "contact.h1": "ABOUT AND CONTACT",
       "cta.talkShoot": "LET'S TALK / LET'S SHOOT",
       "cta.contact": "Go to contact",
       "contact.desc": "To view full pieces, scripts or references, write to me.",
@@ -859,10 +880,19 @@
       "contact.copy": "COPY",
       "contact.formTitle": "WRITE TO ME",
       "contact.formName": "Name",
-      "contact.formEmail": "Email",
+      "contact.formEmail": "EMAIL",
       "contact.formMessage": "Message",
       "contact.formNamePlaceholder": "Your name",
       "contact.formEmailPlaceholder": "you@email.com",
+      "contact.formProjectType": "Project type (optional)",
+      "contact.formProjectPlaceholder": "Select an option",
+      "contact.formProjectShortfilm": "Short film",
+      "contact.formProjectMusicVideo": "Music video",
+      "contact.formProjectFashion": "Fashion film",
+      "contact.formProjectAdvertising": "Advertising",
+      "contact.formProjectOther": "Other",
+      "contact.formDates": "Dates or location (optional)",
+      "contact.formDatesPlaceholder": "City, planned dates…",
       "contact.formMessagePlaceholder": "Tell me about your project",
       "contact.formSubmit": "SEND MESSAGE",
       "contact.formPrivacyPrefix": "I have read and accept the ",
@@ -872,7 +902,7 @@
       "contact.formError": "The message could not be sent. Please try again.",
       "contact.formInvalid": "Please check the required fields and accept the privacy policy.",
       "contact.copyEmail": "Copy email address",
-      "contact.copied": "Email copied",
+      "contact.copied": "Copied",
       "contact.copyError": "Could not copy the email",
       "projectsPage.back": "BACK TO HOME",
       "projectsPage.eyebrow": "PROJECTS",
@@ -1034,7 +1064,7 @@
       "alt.savida": "Glass door with the Savida logo, still from the social media pieces.",
       "alt.melos": "Man smiling in the Melo's kitchen, still from the micro-documentary.",
       "hero.h1Suffix": " — Director of Photography",
-      "contact.h1Suffix": " — Contact for Nicolás Melo, director of photography",
+      "contact.h1Suffix": " — Nicolás Melo, director of photography",
       "meta.legalnotice.title": "Aviso legal — Nicolás Melo",
       "meta.legalnotice.desc": "Información legal del portfolio de Nicolás Melo: titular, contacto, condiciones de uso y propiedad intelectual.",
       "meta.privacy.title": "Política de privacidad — Nicolás Melo",
@@ -2051,9 +2081,32 @@
 
     for (var c = 0; c < copyButtons.length; c++) {
       copyButtons[c].addEventListener("click", function () {
-        var text = this.getAttribute("data-copy");
+        var button = this;
+        var text = button.getAttribute("data-copy");
+        var label = button.querySelector("[data-copy-label]");
+        var feedback = button.parentNode ? button.parentNode.querySelector("[data-copy-status]") : null;
         copyText(text).then(function () {
-          showToast(translate("contact.copied"));
+          if (label) {
+            label.setAttribute("data-i18n", "contact.copied");
+            label.textContent = translate("contact.copied");
+          }
+          button.classList.add("is-copied");
+          if (feedback) {
+            feedback.setAttribute("data-i18n", "contact.copied");
+            feedback.textContent = translate("contact.copied");
+          }
+          if (button._copyTimer) window.clearTimeout(button._copyTimer);
+          button._copyTimer = window.setTimeout(function () {
+            if (label) {
+              label.setAttribute("data-i18n", "contact.copy");
+              label.textContent = translate("contact.copy");
+            }
+            button.classList.remove("is-copied");
+            if (feedback) {
+              feedback.removeAttribute("data-i18n");
+              feedback.textContent = "";
+            }
+          }, 2000);
         }).catch(function () {
           showToast(translate("contact.copyError"));
         });
@@ -2069,8 +2122,11 @@
     var emailInput = document.getElementById("contactEmail");
     var messageInput = document.getElementById("contactMessage");
     var privacyInput = document.getElementById("contactPrivacy");
+    var projectTypeInput = document.getElementById("contactProjectType");
+    var datesInput = document.getElementById("contactDates");
     var honeyInput = document.getElementById("contactHoney");
     var submitButton = document.getElementById("contactSubmit");
+    var submitLabel = submitButton ? submitButton.querySelector("[data-submit-label]") : null;
     var status = document.getElementById("contactStatus");
     if (!nameInput || !emailInput || !messageInput || !privacyInput || !status) return;
 
@@ -2092,6 +2148,11 @@
 
     function setSubmitting(sending) {
       if (submitButton) submitButton.disabled = sending;
+      if (submitLabel) {
+        var labelKey = sending ? "contact.formSending" : "contact.formSubmit";
+        submitLabel.setAttribute("data-i18n", labelKey);
+        submitLabel.textContent = translate(labelKey);
+      }
       form.setAttribute("aria-busy", sending ? "true" : "false");
     }
 
@@ -2147,6 +2208,8 @@
         name: nameInput.value.trim(),
         email: emailInput.value.trim(),
         message: messageInput.value.trim(),
+        project_type: projectTypeInput ? projectTypeInput.value : "",
+        dates_location: datesInput ? datesInput.value.trim() : "",
         _subject: "Nuevo mensaje desde nicomelo.com",
         _captcha: "false",
         _honey: honeyInput ? honeyInput.value : ""
