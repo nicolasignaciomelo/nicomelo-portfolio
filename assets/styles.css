@@ -1521,6 +1521,64 @@ button { color: inherit; font: inherit; }
   line-height: 1.75;
 }
 
+/* Páginas legales */
+.legal-page .page-head {
+  margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
+}
+.legal-content {
+  max-width: 50rem;
+  color: var(--muted);
+  font-weight: 300;
+}
+.legal-updated {
+  margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
+  color: var(--dim);
+  font-size: .62rem;
+  letter-spacing: .16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.legal-content h2 {
+  margin: clamp(2rem, 3.5vw, 2.75rem) 0 .65rem;
+  color: var(--fg);
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  font-weight: 400;
+  letter-spacing: .01em;
+  line-height: 1.35;
+}
+.legal-content p {
+  margin: 0;
+  font-size: clamp(.9rem, 1.1vw, .98rem);
+  line-height: 1.8;
+}
+.legal-content p + p {
+  margin-top: .9rem;
+}
+.legal-content ul {
+  display: grid;
+  gap: .45rem;
+  margin: .9rem 0 0;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+.legal-content li {
+  font-size: clamp(.9rem, 1.1vw, .98rem);
+  line-height: 1.75;
+}
+.legal-content a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: .2em;
+}
+.legal-content a:hover {
+  text-decoration-color: var(--fg);
+}
+.legal-content strong {
+  color: var(--fg);
+  font-weight: 500;
+}
+
 /* Publicidad: bloques de Comerciales, Moda y Branded Content */
 .advertising-group {
   scroll-margin-top: calc(var(--header-height) + 1.5rem);

@@ -25,6 +25,9 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `branded-content.html` | Categoría Publicidad: bloques Comerciales (Cerveza Patanel), Moda (Scarlette Bonnie y Dani Novoa — Fashion Film) y Branded Content (Richard Gere — ONU-Hábitat, Savida y Melo's — Micro documental). |
 | `publi.html` | Redirección legacy a `branded-content.html` para no romper enlaces antiguos. |
 | `contacto.html` | Datos de contacto, perfil de «Sobre mí», descarga del CV y copiado del email. |
+| `aviso-legal.html` | Aviso legal: titular, contacto, carácter de portfolio, propiedad intelectual y enlaces. |
+| `politica-privacidad.html` | Política de privacidad: responsable, finalidades, base jurídica, destinatarios, transferencias, conservación, derechos y AEPD. |
+| `politica-cookies.html` | Política de cookies: sin cookies de análisis ni de terceros; localStorage de idioma y analítica futura. |
 | `miniver-noche-abismal.html` | Ficha del videoclip: iframe estándar de YouTube y créditos completos de Míniver — Noche Abismal. |
 | `no-es-la-vida-que-esperabas.html` | Ficha del videoclip de Rodricc: iframe estándar de YouTube y créditos completos. |
 | `esta-noche.html` | Ficha del videoclip de Carolina Donati: modal con vídeo nativo desde Cloudflare R2 y créditos completos. |
@@ -44,7 +47,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `melos-micro-documental.html` | Ficha de Melo's — Micro documental: modal con vídeo nativo desde R2, descripción y crédito base de fotografía. |
 | `proyectos.html` | Redirección legacy a `index.html` (no tiene enlace en el menú). |
 | `sobre-mi.html` | Redirección legacy a `contacto.html#sobre-mi` (no tiene enlace en el menú). |
-| `sitemap.xml` | Sitemap de las 23 URLs reales (home, categorías, Showreel, Contacto y 17 fichas); excluye las redirecciones legacy. |
+| `sitemap.xml` | Sitemap de las 26 URLs reales (home, categorías, Showreel, Contacto, 17 fichas y 3 páginas legales); excluye las redirecciones legacy. |
 | `robots.txt` | Permite el rastreo y declara `sitemap.xml`. |
 | `assets/styles.css` | Estilos compartidos por todas las páginas, incluidos subtítulos de proyecto, parrilla de tarjetas y selección del home. |
 | `assets/app.js` | Traducciones ES/FR/EN, idioma persistente, menú móvil, vídeo del hero, reproductor de YouTube y reproductor nativo en modal, copiar email y SCROLL. |
@@ -152,19 +155,43 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 
 ## Editar textos y traducciones
 
-Los textos visibles llevan `data-i18n="clave"` (o `data-i18n-aria-label` / `data-i18n-alt`) y las traducciones están en el objeto `I18N` de `assets/app.js`, con las claves `es`, `fr` y `en`. Para cambiar un texto, edita las tres versiones; para añadir uno nuevo, añade el atributo en el HTML y la clave en los tres idiomas. El título, la meta description, Open Graph, el `locale`, las Twitter Cards y el `lang` del documento se actualizan al cambiar de idioma según `data-page` (`home`, `showreel`, `narrativa`, `music`, `branded`, `patanel`, `richardgere`, `savida`, `melos`, `contact`, `miniver`, `rodricc`, `estanoche`, `brooksneria`, `infama`, `expiacion`, `rececho`, `haerentia`, `lacita`, `lasillavacia`, `nochentevayas`, `scarlette` o `daninovoa`) en el `<html>`.
+Los textos visibles llevan `data-i18n="clave"` (o `data-i18n-aria-label` / `data-i18n-alt`) y las traducciones están en el objeto `I18N` de `assets/app.js`, con las claves `es`, `fr` y `en`. Para cambiar un texto, edita las tres versiones; para añadir uno nuevo, añade el atributo en el HTML y la clave en los tres idiomas. El título, la meta description, Open Graph, el `locale`, las Twitter Cards y el `lang` del documento se actualizan al cambiar de idioma según `data-page` (`home`, `showreel`, `narrativa`, `music`, `branded`, `patanel`, `richardgere`, `savida`, `melos`, `legalnotice`, `privacy`, `cookies`, `contact`, `miniver`, `rodricc`, `estanoche`, `brooksneria`, `infama`, `expiacion`, `rececho`, `haerentia`, `lacita`, `lasillavacia`, `nochentevayas`, `scarlette` o `daninovoa`) en el `<html>`.
 
 El idioma inicial es `fr` o `en` si el navegador lo pide o si es la última elección guardada; en cualquier otro caso es `es`. Las etiquetas `ES` / `FR` / `EN` de la cabecera (y del menú móvil) permiten cambiarlo.
 
 El selector ES/FR/EN es en cliente: hay una sola URL por página. El inglés usa el locale `en_US`. Si en el futuro se quiere SEO multilingüe real, habría que crear versiones estáticas `/fr/` y `/en/` con `hreflang`.
 
 ## SEO y rendimiento
-- `sitemap.xml` incluye las 23 URLs reales con `lastmod`, y `robots.txt` permite el rastreo y apunta al sitemap. Las redirecciones `publi.html`, `proyectos.html` y `sobre-mi.html` quedan fuera.
+- `sitemap.xml` incluye las 26 URLs reales con `lastmod`, y `robots.txt` permite el rastreo y apunta al sitemap. Las redirecciones `publi.html`, `proyectos.html` y `sobre-mi.html` quedan fuera.
 - Cada página real tiene `title`, `meta description`, canonical, Open Graph y Twitter Cards únicos; las redirecciones están marcadas con `noindex`.
 - Home y Contacto incluyen `Person` JSON-LD con `sameAs` a Instagram, LinkedIn y YouTube. Showreel y las 17 fichas con vídeo incluyen `VideoObject` con el póster, la URL de R2 o el `embedUrl` de YouTube; A Rececho declara sus tres extractos.
 - Las imágenes usan pósters JPEG optimizados, `loading="lazy"`, `decoding="async"` y `alt` descriptivo traducido ES/FR/EN. El póster del hero del home se precarga con `fetchpriority="high"`.
 - Los vídeos usan `preload="metadata"` y el JS de la página se carga con `defer`. La fuente local Jost ya usa `font-display: swap`.
 - Sin analítica, píxeles ni cookies.
+
+## Legal, cookies y analítica
+- Las páginas legales son `aviso-legal.html`, `politica-privacidad.html` y `politica-cookies.html`; están enlazadas en el footer de las 26 páginas reales y redactadas en español como versión de referencia.
+- La web no usa cookies de análisis ni de terceros. La preferencia de idioma se guarda en `localStorage` (`nm-lang`), no en una cookie. Actualmente no hay ningún script de analítica ni banner de consentimiento.
+- El contacto es por email, teléfono y redes sociales; **no existe formulario de contacto** ni casilla de privacidad. Si se añade un formulario, debe incluir una casilla no premarcada «He leído y acepto la política de privacidad» con enlace a `politica-privacidad.html`. Si el envío se hace por email o mediante un servicio externo, hay que documentar ese tratamiento (finalidad, base jurídica y proveedor) en la política de privacidad.
+- **Plausible (sin cookies, sin banner)**: añadir antes de `</head>` en las páginas que se quieran medir:
+  ```html
+  <script defer data-domain="nicomelo.com" src="https://plausible.io/js/script.js"></script>
+  ```
+- **Umami (sin cookies, sin banner)**: añadir una línea equivalente con el ID del sitio; también puede autoalojarse:
+  ```html
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="UUID_DEL_SITIO" data-domains="nicomelo.com"></script>
+  ```
+- **GA4 (requiere consentimiento previo y banner)**: no debe activarse sin un CMP/bloqueo previo y sin actualizar la política de cookies y de privacidad. Ejemplo de carga (solo tras consentimiento):
+  ```html
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  ```
+- Al activar cualquier analítica hay que actualizar la base jurídica y el plazo de conservación en `politica-privacidad.html`, y reflejar el proveedor y las cookies (o su ausencia) en `politica-cookies.html`. Ninguno de estos scripts está añadido actualmente.
 
 ## Accesibilidad y movimiento reducido
 
