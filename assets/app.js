@@ -2090,3 +2090,22 @@
   });
   update();
 })();
+(function () {
+  var images = document.querySelectorAll(".instagram-carousel__img[data-fallback]");
+  if (!images.length) return;
+
+  function applyFallback(image) {
+    if (image.getAttribute("data-fallback-applied")) return;
+    var fallback = image.getAttribute("data-fallback");
+    if (!fallback) return;
+    image.setAttribute("data-fallback-applied", "true");
+    image.src = fallback;
+  }
+
+  for (var i = 0; i < images.length; i++) {
+    (function (image) {
+      image.addEventListener("error", function () { applyFallback(image); });
+      if (image.complete && image.naturalWidth === 0) applyFallback(image);
+    })(images[i]);
+  }
+})();
