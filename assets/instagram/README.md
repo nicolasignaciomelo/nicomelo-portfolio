@@ -9,6 +9,6 @@ Coloca aquí las seis publicaciones reales del carrusel de la Home, manteniendo 
 - `instagram-05.jpg`
 - `instagram-06.jpg`
 
-Formato recomendado: JPEG cuadrado de 1080 × 1080 px. El carrusel aplica `object-fit: cover` y `aspect-ratio: 1 / 1`.
+Formato recomendado: JPEG 1080 × 1350 px (4:5). El carrusel aplica `object-fit: cover` y `aspect-ratio: 4 / 5`.
 
-Las seis imágenes actuales son placeholders con el monograma NM. `instagram-placeholder.jpg` es el monograma de respaldo: solo se muestra si una de las seis imágenes anteriores no existe o falla la carga.
+Las seis imágenes actuales ya contienen las fotos del collage. Para cambiarlas, sustituye los archivos manteniendo los nombres. `instagram-placeholder.jpg` es el monograma de respaldo: solo se muestra si una de las seis imágenes anteriores no existe o falla la carga.

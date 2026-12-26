@@ -1033,7 +1033,7 @@ button { color: inherit; font: inherit; }
 .instagram-carousel__item {
   flex: 0 0 calc((100% - (2 * var(--instagram-gap))) / 3);
   display: block;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
   min-width: 0;
   overflow: hidden;
   scroll-snap-align: start;
