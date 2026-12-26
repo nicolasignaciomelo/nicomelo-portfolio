@@ -29,7 +29,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `no-es-la-vida-que-esperabas.html` | Ficha del videoclip de Rodricc: reproductor y créditos completos. |
 | `esta-noche.html` | Ficha del videoclip de Carolina Donati: reproductor y créditos completos. |
 | `brooks-neria-telluride.html` | Ficha del directo de Brooks Neria: reproductor, descripción y créditos completos. |
-| `infama-short-film.html` | Ficha del cortometraje Infama: reproductor y créditos completos. |
+| `infama-short-film.html` | Ficha del cortometraje Infama: modal con vídeo nativo desde Cloudflare R2 y créditos completos. |
 | `expiacion.html` | Ficha del cortometraje Expiación: reproductor y créditos completos. |
 | `a-rececho.html` | Ficha del cortometraje A Rececho: tres extractos nativos desde Cloudflare R2 y créditos completos. |
 | `haerentia.html` | Ficha del cortometraje Haerentia: vídeo nativo desde Cloudflare R2 y créditos completos. |
@@ -42,7 +42,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `proyectos.html` | Redirección legacy a `index.html` (no tiene enlace en el menú). |
 | `sobre-mi.html` | Redirección legacy a `contacto.html#sobre-mi` (no tiene enlace en el menú). |
 | `assets/styles.css` | Estilos compartidos por todas las páginas, incluidos subtítulos de proyecto, parrilla de tarjetas y selección del home. |
-| `assets/app.js` | Traducciones ES/FR, idioma persistente, menú móvil, vídeo del hero, reproductor de YouTube, copiar email y SCROLL. |
+| `assets/app.js` | Traducciones ES/FR, idioma persistente, menú móvil, vídeo del hero, reproductor de YouTube y reproductor nativo en modal, copiar email y SCROLL. |
 | `assets/fonts/jost-latin-wght-normal.woff2` | Jost variable 300–700 servida en local. |
 | `assets/fonts/OFL.txt` | Licencia SIL Open Font License de Jost. |
 | `assets/showreel-loop.mp4` | Loop seguro del hero: 12 s, 1080p, H.264, sin audio, `faststart` (~2,4 MB). |
@@ -84,7 +84,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - El vídeo tiene `muted`, `loop`, `playsinline`, `preload="metadata"` y `poster`. El autoplay se inicia por JavaScript para poder respetar `prefers-reduced-motion`: con movimiento reducido queda el poster y el botón permite reproducirlo manualmente.
 - El botón `PAUSAR VÍDEO` / `REANUDAR VÍDEO` controla el loop.
 - El enlace `VER REEL COMPLETO` del home carga `showreel.html`. En esa página, el reel completo se reproduce directamente en un `<video>` nativo desde Cloudflare R2, con el póster actual y controles nativos.
-- El modal reproductor está en las fichas con vídeo de YouTube (No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama y Expiación). Al abrirse pausa el loop del home si existe; al cerrarse destruye el player y devuelve el foco.
+- El modal reproductor está en las fichas con vídeo de YouTube (No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride y Expiación). Al abrirse pausa el loop del home si existe; al cerrarse destruye el player y devuelve el foco.
 - Para regenerar el loop y el poster:
   ```bash
   ffmpeg -ss 0 -t 12 -i reel-source.mp4 -an -c:v libx264 -preset slow -crf 28 \
@@ -96,6 +96,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - En las fichas con YouTube, el reproductor usa la YouTube IFrame API con `controls=0`, `modestbranding=1`, `rel=0`, `iv_load_policy=3` y controles propios (play/pausa, progreso, tiempo, silencio y pantalla completa). El iframe no se carga hasta el primer play. Al pausar se muestra un poster propio que tapa la interfaz de YouTube; al terminar se tapa la pantalla final con una capa de repetición. Al cerrar el modal se destruye el player.
 - En los reproductores de YouTube, el iframe va dentro de `.yt-clip`, sobredimensionado con escala uniforme 16:9 para recortar la barra superior de título/canal; en pantallas de hasta 1000 px el recorte superior se amplía. El overlay inferior oculta el logo de YouTube. El iframe y el overlay llevan `pointer-events: none`; los controles propios quedan por encima con `z-index` superior.
 - **Showreel**, **Míniver — Noche Abismal**, **A Rececho**, **Haerentia**, **La Cita**, **La Silla Vacía**, **Scarlette Bonnie**, **Dani Novoa — Fashion Film**, **Noche no te vayas** y **Patanel Publi** no usan YouTube ni modal: reproducen directamente MP4 desde Cloudflare R2 con `<video controls preload="metadata" playsinline poster="...">`, manteniendo el póster actual; el vídeo se muestra a su proporción nativa y sin overlays de recorte. Noche no te vayas tiene además una galería de 19 stills de R2 con `loading="lazy"`.
+- **Infama** conserva el modal compartido, pero reproduce un `<video>` nativo desde Cloudflare R2 con controles propios, sonido activo al pulsar play y sin recortes, sombras ni degradados sobre el vídeo.
 
 ## Categorías y proyectos
 
@@ -115,7 +116,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - **No es la vida que esperabas — Rodricc**: categoría **Música / Videoclip**, vídeo de YouTube `Ary0HLS8rUU`; créditos completos con «Director de fotografía: Nicolás Melo», departamento de arte, maquillaje/peluquería/FX, protagonistas y figuración.
 - **Esta noche — Carolina Donati**: categoría **Música / Videoclip**, vídeo de YouTube `jYKociObBmE`; créditos completos con «Director de Fotografía (DoP): Nicolás Melo» y «Edición y Etalonaje: Andrei Arrunategui, Nicolás Melo», más nota «© 2025».
 - **Brooks Neria — Telluride**: categoría **Música / Directo**, vídeo de YouTube `MPV-2tJxoJ4`; descripción propia de la ficha, créditos de equipo, grupo de músicos y ubicación Los Pequeños Seres.
-- **Infama**: categoría **Narrativa**, vídeo de YouTube `ZFGVkRBtcsc`; créditos completos con «Director de fotografía: Nicolás Melo» y «Guion y Dirección: Chema Ramírez».
+- **Infama**: categoría **Narrativa**, vídeo MP4 directo desde Cloudflare R2 en modal nativo; créditos completos con «Director de fotografía: Nicolás Melo» y «Guion y Dirección: Chema Ramírez».
 - **Expiación**: categoría **Narrativa**, vídeo de YouTube `ZnvhPW0JkVw`; créditos completos con «Dirección de fotografía: Nicolás Melo» destacada.
 - **A Rececho**: categoría **Narrativa**, tres extractos nativos desde Cloudflare R2; créditos completos y «DoP: Nicolás Melo» destacado. El título original del vídeo contiene un typo; en la web se muestra «A Rececho».
 - **Haerentia**: categoría **Narrativa**, vídeo MP4 directo desde Cloudflare R2; créditos completos con «Dirección de fotografía, montaje y color grading: Nicolás Melo» destacada.

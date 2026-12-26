@@ -136,6 +136,7 @@
       "player.unmute": "Activar sonido",
       "player.fullscreen": "Pantalla completa",
       "player.exitFullscreen": "Salir de pantalla completa",
+      "player.close": "Cerrar",
       "player.progress": "Progreso del vídeo",
       "player.replay": "Reproducir de nuevo",
       "player.loading": "CARGANDO...",
@@ -342,6 +343,7 @@
       "player.unmute": "Activer le son",
       "player.fullscreen": "Plein écran",
       "player.exitFullscreen": "Quitter le plein écran",
+      "player.close": "Fermer",
       "player.progress": "Progression de la vidéo",
       "player.replay": "Lire à nouveau",
       "player.loading": "CHARGEMENT...",
@@ -1057,6 +1059,257 @@
     });
 
     syncControls();
+  })();
+
+  /* Reproductor nativo en modal para fichas con MP4 directo */
+  (function setupNativeVideoModal() {
+    if (!videoModal) return;
+
+    var nativeVideo = document.getElementById("videoPlayerNative");
+    if (!nativeVideo) return;
+
+    var modalTitle = document.getElementById("videoModalTitle");
+    var playerHost = document.getElementById("videoPlayer");
+    var playButton = document.getElementById("videoPlayerPlay");
+    var progress = document.getElementById("videoPlayerProgress");
+    var timeLabel = document.getElementById("videoPlayerTime");
+    var muteButton = document.getElementById("videoPlayerMute");
+    var fullscreenButton = document.getElementById("videoPlayerFullscreen");
+    var errorBox = document.getElementById("videoPlayerError");
+    var fallbackLink = document.getElementById("videoPlayerFallback");
+    if (!playerHost) return;
+
+    var seeking = false;
+    var nativeLastTrigger = null;
+    var pendingFocusTrigger = null;
+    var heroWasPlaying = false;
+    var fullscreenSupported = !!(playerHost.requestFullscreen || playerHost.webkitRequestFullscreen);
+
+    if (fullscreenButton && !fullscreenSupported) fullscreenButton.hidden = true;
+
+    function formatTime(seconds) {
+      var total = Math.max(0, Math.floor(Number(seconds) || 0));
+      var minutes = Math.floor(total / 60);
+      var secs = total % 60;
+      return minutes + ":" + (secs < 10 ? "0" : "") + secs;
+    }
+
+    function isPlaying() {
+      return !nativeVideo.paused && !nativeVideo.ended;
+    }
+
+    function isMuted() {
+      return nativeVideo.muted || nativeVideo.volume === 0;
+    }
+
+    function syncLabels() {
+      if (playButton) {
+        var labelKey = nativeVideo.ended
+          ? "player.replay"
+          : (isPlaying() ? "player.pause" : "player.play");
+        playButton.setAttribute("aria-label", translate(labelKey));
+      }
+      if (muteButton) {
+        muteButton.setAttribute("aria-label", translate(isMuted() ? "player.unmute" : "player.mute"));
+      }
+      if (fullscreenButton) {
+        var fullscreenActive = document.fullscreenElement === playerHost || document.webkitFullscreenElement === playerHost;
+        fullscreenButton.setAttribute("aria-label", translate(fullscreenActive ? "player.exitFullscreen" : "player.fullscreen"));
+      }
+      playerHost.classList.toggle("is-playing", isPlaying());
+      playerHost.classList.toggle("is-muted", isMuted());
+    }
+
+    syncVideoPlayerLabels = syncLabels;
+
+    function updateTime() {
+      var duration = Number(nativeVideo.duration);
+      if (!isFinite(duration)) duration = 0;
+      var current = Number(nativeVideo.currentTime) || 0;
+      if (progress) {
+        var percent = duration ? Math.min(100, (current / duration) * 100) : 0;
+        if (!seeking) progress.value = percent;
+        progress.setAttribute("aria-valuetext", formatTime(current) + " / " + formatTime(duration));
+      }
+      if (timeLabel) timeLabel.textContent = formatTime(current) + " / " + formatTime(duration);
+    }
+
+    function togglePlayback() {
+      if (nativeVideo.ended) nativeVideo.currentTime = 0;
+      if (nativeVideo.paused) {
+        var attempt = nativeVideo.play();
+        if (attempt && typeof attempt.catch === "function") attempt.catch(function () {});
+      } else {
+        nativeVideo.pause();
+      }
+    }
+
+    function toggleMute() {
+      if (nativeVideo.muted || nativeVideo.volume === 0) {
+        nativeVideo.muted = false;
+        if (nativeVideo.volume === 0) nativeVideo.volume = 1;
+      } else {
+        nativeVideo.muted = true;
+      }
+      syncLabels();
+    }
+
+    function openNativeModal(event) {
+      if (event) event.preventDefault();
+      var trigger = (event && event.currentTarget) ? event.currentTarget : document.activeElement;
+      if (!trigger) return;
+
+      pendingFocusTrigger = null;
+      nativeLastTrigger = trigger;
+      var title = trigger.getAttribute("data-video-title") || (modalTitle ? modalTitle.textContent : "");
+      if (modalTitle) modalTitle.textContent = title;
+      if (fallbackLink) fallbackLink.href = trigger.getAttribute("href") || fallbackLink.href;
+      if (errorBox) errorBox.hidden = !nativeVideo.error;
+
+      if (video && !video.paused) {
+        heroWasPlaying = true;
+        video.pause();
+      } else {
+        heroWasPlaying = false;
+      }
+
+      nativeVideo.muted = false;
+      if (nativeVideo.volume === 0) nativeVideo.volume = 1;
+      if (nativeVideo.ended) nativeVideo.currentTime = 0;
+
+      videoModal.hidden = false;
+      root.classList.add("modal-open");
+      if (modalCloseButton) modalCloseButton.focus();
+      updateTime();
+      syncLabels();
+    }
+
+    function restorePendingFocus() {
+      if (!videoModal.hidden || !pendingFocusTrigger) return;
+      var trigger = pendingFocusTrigger;
+      pendingFocusTrigger = null;
+      if (typeof trigger.focus === "function") trigger.focus();
+    }
+
+    function closeNativeModal() {
+      if (videoModal.hidden) return;
+      var triggerToFocus = nativeLastTrigger;
+      var wasFullscreen = !!(document.fullscreenElement === playerHost || document.webkitFullscreenElement === playerHost);
+      nativeVideo.pause();
+      videoModal.hidden = true;
+      root.classList.remove("modal-open");
+      if (errorBox) errorBox.hidden = true;
+      pendingFocusTrigger = triggerToFocus;
+      nativeLastTrigger = null;
+      if (wasFullscreen) {
+        if (document.exitFullscreen) {
+          try {
+            var exitAttempt = document.exitFullscreen();
+            if (exitAttempt && typeof exitAttempt.catch === "function") exitAttempt.catch(function () {});
+          } catch (error) {}
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+        window.setTimeout(restorePendingFocus, 250);
+      } else {
+        window.setTimeout(restorePendingFocus, 0);
+      }
+      syncLabels();
+      if (heroWasPlaying && video) {
+        heroWasPlaying = false;
+        video.muted = true;
+        var attempt = video.play();
+        if (attempt && typeof attempt.catch === "function") attempt.catch(function () {});
+      }
+    }
+
+    nativeVideo.addEventListener("play", syncLabels);
+    nativeVideo.addEventListener("pause", syncLabels);
+    nativeVideo.addEventListener("ended", syncLabels);
+    nativeVideo.addEventListener("volumechange", syncLabels);
+    nativeVideo.addEventListener("timeupdate", updateTime);
+    nativeVideo.addEventListener("loadedmetadata", updateTime);
+    nativeVideo.addEventListener("durationchange", updateTime);
+    nativeVideo.addEventListener("loadeddata", function () {
+      if (errorBox) errorBox.hidden = true;
+      updateTime();
+    });
+    nativeVideo.addEventListener("error", function () {
+      if (videoModal.hidden) return;
+      if (errorBox) errorBox.hidden = false;
+      syncLabels();
+    });
+    nativeVideo.addEventListener("click", togglePlayback);
+
+    var openers = document.querySelectorAll("[data-native-video-open]");
+    for (var o = 0; o < openers.length; o++) {
+      openers[o].addEventListener("click", openNativeModal);
+    }
+
+    var closers = videoModal.querySelectorAll("[data-modal-close]");
+    for (var c = 0; c < closers.length; c++) {
+      closers[c].addEventListener("click", closeNativeModal);
+    }
+
+    if (playButton) playButton.addEventListener("click", togglePlayback);
+    if (muteButton) muteButton.addEventListener("click", toggleMute);
+    if (fullscreenButton) {
+      fullscreenButton.addEventListener("click", function () {
+        var active = document.fullscreenElement === playerHost || document.webkitFullscreenElement === playerHost;
+        if (active) {
+          if (document.exitFullscreen) document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        } else if (playerHost.requestFullscreen) {
+          var request = playerHost.requestFullscreen();
+          if (request && typeof request.catch === "function") request.catch(function () {});
+        } else if (playerHost.webkitRequestFullscreen) {
+          playerHost.webkitRequestFullscreen();
+        }
+      });
+    }
+
+    if (progress) {
+      progress.addEventListener("pointerdown", function () { seeking = true; });
+      progress.addEventListener("input", function () {
+        var duration = Number(nativeVideo.duration);
+        if (!isFinite(duration) || !duration) return;
+        nativeVideo.currentTime = duration * (Number(progress.value) / 100);
+        updateTime();
+      });
+      window.addEventListener("pointerup", function () {
+        if (!seeking) return;
+        seeking = false;
+        updateTime();
+      });
+      progress.addEventListener("keydown", function (event) {
+        if (event.key === " " || event.key === "Enter") {
+          event.preventDefault();
+          togglePlayback();
+        }
+      });
+    }
+
+    document.addEventListener("fullscreenchange", function () {
+      syncLabels();
+      restorePendingFocus();
+    });
+    document.addEventListener("webkitfullscreenchange", function () {
+      syncLabels();
+      restorePendingFocus();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (videoModal.hidden) return;
+      if (event.key === "Escape") {
+        closeNativeModal();
+      } else if (event.key === "Tab") {
+        var dialog = videoModal.querySelector(".modal__dialog");
+        if (dialog) trapFocus(dialog, event);
+      }
+    });
+
+    syncLabels();
+    updateTime();
   })();
 
   /* Tarjetas de proyecto: sin enlace real todavía */
