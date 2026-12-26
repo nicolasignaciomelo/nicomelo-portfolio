@@ -167,21 +167,21 @@ El selector ES/FR/EN es en cliente: hay una sola URL por página. El inglés usa
 - Home y Contacto incluyen `Person` JSON-LD con `sameAs` a Instagram, LinkedIn y YouTube. Showreel y las 17 fichas con vídeo incluyen `VideoObject` con el póster, la URL de R2 o el `embedUrl` de YouTube; A Rececho declara sus tres extractos.
 - Las imágenes usan pósters JPEG optimizados, `loading="lazy"`, `decoding="async"` y `alt` descriptivo traducido ES/FR/EN. El póster del hero del home se precarga con `fetchpriority="high"`.
 - Los vídeos usan `preload="metadata"` y el JS de la página se carga con `defer`. La fuente local Jost ya usa `font-display: swap`.
-- Sin analítica, píxeles ni cookies.
+- Analítica Plausible sin cookies y sin píxeles publicitarios.
 
 ## Legal, cookies y analítica
 - Las páginas legales son `aviso-legal.html`, `politica-privacidad.html` y `politica-cookies.html`; están enlazadas en el footer de las 26 páginas reales y redactadas en español como versión de referencia.
-- La web no usa cookies de análisis ni de terceros. La preferencia de idioma se guarda en `localStorage` (`nm-lang`), no en una cookie. Actualmente no hay ningún script de analítica ni banner de consentimiento.
+- La web no usa cookies de análisis ni de terceros. La analítica activa es Plausible Analytics (`nicomelo.com`), con script diferido, sin cookies y sin identificadores persistentes; no requiere banner. La preferencia de idioma se guarda en `localStorage` (`nm-lang`), no en una cookie.
 - El contacto es por email, teléfono y redes sociales; **no existe formulario de contacto** ni casilla de privacidad. Si se añade un formulario, debe incluir una casilla no premarcada «He leído y acepto la política de privacidad» con enlace a `politica-privacidad.html`. Si el envío se hace por email o mediante un servicio externo, hay que documentar ese tratamiento (finalidad, base jurídica y proveedor) en la política de privacidad.
-- **Plausible (sin cookies, sin banner)**: añadir antes de `</head>` en las páginas que se quieran medir:
+- **Plausible (activo, sin cookies, sin banner)**: ya está cargado en las 26 páginas reales antes de `</head>` con `data-domain="nicomelo.com"` y `defer`:
   ```html
   <script defer data-domain="nicomelo.com" src="https://plausible.io/js/script.js"></script>
   ```
-- **Umami (sin cookies, sin banner)**: añadir una línea equivalente con el ID del sitio; también puede autoalojarse:
+- **Umami (alternativa futura, sin cookies, sin banner)**: añadir una línea equivalente con el ID del sitio; también puede autoalojarse:
   ```html
   <script defer src="https://cloud.umami.is/script.js" data-website-id="UUID_DEL_SITIO" data-domains="nicomelo.com"></script>
   ```
-- **GA4 (requiere consentimiento previo y banner)**: no debe activarse sin un CMP/bloqueo previo y sin actualizar la política de cookies y de privacidad. Ejemplo de carga (solo tras consentimiento):
+- **GA4 (no activo; requiere consentimiento previo y banner)**: no debe activarse sin un CMP/bloqueo previo y sin actualizar la política de cookies y de privacidad. Ejemplo de carga (solo tras consentimiento):
   ```html
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
   <script>
@@ -191,7 +191,7 @@ El selector ES/FR/EN es en cliente: hay una sola URL por página. El inglés usa
     gtag('config', 'G-XXXXXXXXXX');
   </script>
   ```
-- Al activar cualquier analítica hay que actualizar la base jurídica y el plazo de conservación en `politica-privacidad.html`, y reflejar el proveedor y las cookies (o su ausencia) en `politica-cookies.html`. Ninguno de estos scripts está añadido actualmente.
+- La analítica activa es Plausible. Si se cambia o se añade otra, hay que actualizar la base jurídica y el plazo de conservación en `politica-privacidad.html`, y reflejar el proveedor y las cookies (o su ausencia) en `politica-cookies.html`. No se ha añadido GA4.
 
 ## Accesibilidad y movimiento reducido
 
