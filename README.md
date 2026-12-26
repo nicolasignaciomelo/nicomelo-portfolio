@@ -34,7 +34,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `brooks-neria-telluride.html` | Ficha del directo de Brooks Neria: reproductor, descripción y créditos completos. |
 | `infama-short-film.html` | Ficha del cortometraje Infama: modal con vídeo nativo desde Cloudflare R2 y créditos completos. |
 | `expiacion.html` | Ficha del cortometraje Expiación: modal con vídeo nativo desde Cloudflare R2 y créditos completos. |
-| `a-rececho.html` | Ficha del cortometraje A Rececho: tres extractos nativos desde Cloudflare R2 y créditos completos. |
+| `a-rececho.html` | Ficha del cortometraje A Rececho: iframe estándar de YouTube (`sr7ixpNV2Bg`), sinopsis y créditos completos. |
 | `haerentia.html` | Ficha del cortometraje Haerentia: vídeo nativo desde Cloudflare R2 y créditos completos. |
 | `la-cita.html` | Ficha del cortometraje La Cita: vídeo nativo desde Cloudflare R2, descripción y créditos completos. |
 | `la-silla-vacia.html` | Ficha del cortometraje La Silla Vacía: vídeo nativo desde Cloudflare R2, descripción y créditos completos. |
@@ -61,10 +61,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `assets/posters/brooks-neria-telluride.jpg` | Póster 16:9 de «Brooks Neria — Telluride». |
 | `assets/posters/infama.jpg` | Poster 16:9 del cortometraje Infama. |
 | `assets/posters/expiracion.jpg` | Poster 16:9 del cortometraje Expiación. |
-| `assets/posters/a-rececho.jpg` | Poster 16:9 del cortometraje A Rececho. |
-| `assets/posters/a-rececho-01.jpg` | Póster nativo 2048×858 del extracto 01 de A Rececho. |
-| `assets/posters/a-rececho-02.jpg` | Póster nativo 2048×858 del extracto 02 de A Rececho. |
-| `assets/posters/a-rececho-03.jpg` | Póster nativo 2048×858 del extracto 03 de A Rececho. |
+| `assets/posters/a-rececho.jpg` | Miniatura 1280×720 del vídeo de YouTube de A Rececho. |
 | `assets/posters/haerentia.jpg` | Poster 16:9 del cortometraje Haerentia. |
 | `assets/posters/la-cita.jpg` | Póster 16:9 de «La Cita», desde el `maxresdefault` de YouTube. |
 | `assets/posters/la-silla-vacia.jpg` | Póster 16:9 de «La Silla Vacía», desde el `maxresdefault` de YouTube. |
@@ -107,9 +104,9 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - Si cambias de reel, actualiza en `showreel.html` el `source` de `REEL_2026_WEB.mp4` y el póster, además de `assets/showreel-loop.mp4` y `assets/posters/showreel.jpg`.
 - En las fichas con modal de YouTube, el reproductor usa la YouTube IFrame API con `controls=0`, `modestbranding=1`, `rel=0`, `iv_load_policy=3` y controles propios (play/pausa, progreso, tiempo, silencio y pantalla completa). El iframe no se carga hasta el primer play. Al pausar se muestra un poster propio que tapa la interfaz de YouTube; al terminar se tapa la pantalla final con una capa de repetición. Al cerrar el modal se destruye el player.
 - En los reproductores de YouTube, el iframe va dentro de `.yt-clip`, sobredimensionado con escala uniforme 16:9 para recortar la barra superior de título/canal; en pantallas de hasta 1000 px el recorte superior se amplía. El overlay inferior oculta el logo de YouTube. El iframe y el overlay llevan `pointer-events: none`; los controles propios quedan por encima con `z-index` superior.
-- **Showreel**, **A Rececho**, **Haerentia**, **La Cita**, **La Silla Vacía**, **Scarlette Bonnie**, **Dani Novoa — Fashion Film**, **Noche no te vayas** y **Cerveza Patanel** no usan YouTube ni modal: reproducen directamente MP4 desde Cloudflare R2 con `<video controls preload="metadata" playsinline poster="...">`, manteniendo el póster actual; el vídeo se muestra a su proporción nativa y sin overlays de recorte. Noche no te vayas tiene además una galería de 19 stills de R2 con `loading="lazy"`.
+- **Showreel**, **Haerentia**, **La Cita**, **La Silla Vacía**, **Scarlette Bonnie**, **Dani Novoa — Fashion Film**, **Noche no te vayas** y **Cerveza Patanel** no usan YouTube ni modal: reproducen directamente MP4 desde Cloudflare R2 con `<video controls preload="metadata" playsinline poster="...">`, manteniendo el póster actual; el vídeo se muestra a su proporción nativa y sin overlays de recorte. Noche no te vayas tiene además una galería de 19 stills de R2 con `loading="lazy"`.
 - **Infama**, **Expiación**, **Esta noche — Carolina Donati**, **Richard Gere — ONU-Hábitat**, **Savida** y **Melo's — Micro documental** conservan el modal compartido, pero reproducen un `<video>` nativo desde Cloudflare R2 con controles propios, sonido activo al pulsar play y sin recortes, sombras ni degradados sobre el vídeo. Savida es vertical y limita su altura en el modal.
-- **No es la vida que esperabas — Rodricc** y **Míniver — Noche Abismal** incrustan un iframe estándar de YouTube (`youtube-nocookie.com`) visible directamente en la ficha, sin fachada, modal, recortes ni controles personalizados.
+- **No es la vida que esperabas — Rodricc**, **Míniver — Noche Abismal** y **A Rececho** incrustan un iframe estándar de YouTube (`youtube-nocookie.com`) visible directamente en la ficha, sin fachada, modal, recortes ni controles personalizados.
 
 ## Categorías y proyectos
 
@@ -130,7 +127,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - **Brooks Neria — Telluride**: categoría **Música / Directo**, vídeo de YouTube `MPV-2tJxoJ4`; descripción propia de la ficha, créditos de equipo, grupo de músicos y ubicación Los Pequeños Seres.
 - **Infama**: categoría **Narrativa**, vídeo MP4 directo desde Cloudflare R2 en modal nativo; créditos completos con «Director de fotografía: Nicolás Melo» y «Guion y Dirección: Chema Ramírez».
 - **Expiación**: categoría **Narrativa**, vídeo MP4 directo desde Cloudflare R2 en modal nativo; créditos completos con «Dirección de fotografía: Nicolás Melo» destacada.
-- **A Rececho**: categoría **Narrativa**, tres extractos nativos desde Cloudflare R2; créditos completos y «DoP: Nicolás Melo» destacado. El título original del vídeo contiene un typo; en la web se muestra «A Rececho».
+- **A Rececho**: categoría **Narrativa**, iframe estándar de YouTube (`sr7ixpNV2Bg`) para el vídeo completo, sinopsis oficial y créditos completos; «DoP: Nicolás Melo» destacado.
 - **Haerentia**: categoría **Narrativa**, vídeo MP4 directo desde Cloudflare R2; créditos completos con «Dirección de fotografía, montaje y color grading: Nicolás Melo» destacada.
 - **La Cita**: categoría **Narrativa / Cortometraje**, vídeo MP4 directo desde Cloudflare R2; descripción propia de la ficha y créditos completos con «Dop y colorista: Nicolás Melo».
 - **La Silla Vacía**: categoría **Narrativa / Cortometraje**, vídeo MP4 directo desde Cloudflare R2; descripción propia de la ficha y créditos completos con «DoP: Nicolás Aguilera».
@@ -172,7 +169,7 @@ El selector ES/FR/EN es en cliente: hay una sola URL por página. El inglés usa
 ## SEO y rendimiento
 - `sitemap.xml` incluye las 26 URLs reales con `lastmod`, y `robots.txt` permite el rastreo y apunta al sitemap. Las redirecciones `publi.html`, `proyectos.html` y `sobre-mi.html` quedan fuera.
 - Cada página real tiene `title`, `meta description`, canonical, Open Graph y Twitter Cards únicos; las redirecciones están marcadas con `noindex`.
-- Home y Contacto incluyen `Person` JSON-LD con `sameAs` a Instagram, LinkedIn y YouTube. Showreel y las 17 fichas con vídeo incluyen `VideoObject` con el póster, la URL de R2 o el `embedUrl` de YouTube; A Rececho declara sus tres extractos.
+- Home y Contacto incluyen `Person` JSON-LD con `sameAs` a Instagram, LinkedIn y YouTube. Showreel y las 17 fichas con vídeo incluyen `VideoObject` con el póster, la URL de R2 o el `embedUrl` de YouTube.
 - Las imágenes usan pósters JPEG optimizados, `loading="lazy"`, `decoding="async"` y `alt` descriptivo traducido ES/FR/EN. El póster del hero del home se precarga con `fetchpriority="high"`.
 - Los vídeos usan `preload="metadata"` y el JS de la página se carga con `defer`. La fuente local Jost ya usa `font-display: swap`.
 - Analítica Cloudflare Web Analytics sin cookies y sin píxeles publicitarios.
@@ -210,7 +207,7 @@ El selector ES/FR/EN es en cliente: hay una sola URL por página. El inglés usa
 - `prefers-reduced-motion`: no se inicia el vídeo (queda el poster), se desactivan animaciones y scroll suave.
 - El modal reproductor (donde existe) y el menú móvil atrapan el foco, se cierran con Escape y devuelven el foco al elemento que los abrió.
 - Cada página tiene un único `h1`; la navegación marca la página activa con `aria-current="page"`.
-- En las fichas con modal de YouTube, los controles son botones nativos con `aria-label` traducidos, la barra de progreso es un `input[type=range]` y el iframe queda fuera del recorrido de teclado; el enlace de play abre YouTube si no hay JavaScript. Showreel, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Cerveza Patanel y las dos fichas de Publicidad usan los controles nativos de `<video>`. Las nuevas fichas de Branded Content usan el modal nativo con controles propios.
+- En las fichas con modal de YouTube, los controles son botones nativos con `aria-label` traducidos, la barra de progreso es un `input[type=range]` y el iframe queda fuera del recorrido de teclado; el enlace de play abre YouTube si no hay JavaScript. Showreel, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Cerveza Patanel y las dos fichas de Publicidad usan los controles nativos de `<video>`. A Rececho, Míniver y Rodricc usan el iframe estándar de YouTube. Las nuevas fichas de Branded Content usan el modal nativo con controles propios.
 - Enlace «Saltar al contenido», `aria-label` en navegación, selector de idioma, botón de menú, modal y botón de copiar; foco visible; imágenes con `alt` descriptivo traducido; las tarjetas de proyecto muestran su título/categoría al recibir foco o en dispositivos sin hover.
 
 ## Probar en local
