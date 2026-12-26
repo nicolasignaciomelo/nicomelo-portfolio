@@ -1024,7 +1024,7 @@ button { color: inherit; font: inherit; }
   padding-block: clamp(2rem, 3.2vw, 3rem);
 }
 .instagram-section .container {
-  max-width: calc(1040px + (var(--gutter) * 2));
+  max-width: calc(960px + (var(--gutter) * 2));
 }
 .instagram-section__head {
   display: flex;
@@ -1035,6 +1035,27 @@ button { color: inherit; font: inherit; }
 }
 .instagram-section__head .eyebrow {
   margin: 0;
+}
+.instagram-section__label {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-width: 0;
+}
+.instagram-section__icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  color: currentColor;
+}
+.instagram-section__label .instagram-section__icon {
+  color: var(--muted);
+}
+.instagram-section__link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
 }
 .instagram-carousel {
   --instagram-gap: clamp(.4rem, 1vw, .85rem);
