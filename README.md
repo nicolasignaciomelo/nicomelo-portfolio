@@ -44,6 +44,8 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `melos-micro-documental.html` | Ficha de Melo's — Micro documental: modal con vídeo nativo desde R2, descripción y crédito base de fotografía. |
 | `proyectos.html` | Redirección legacy a `index.html` (no tiene enlace en el menú). |
 | `sobre-mi.html` | Redirección legacy a `contacto.html#sobre-mi` (no tiene enlace en el menú). |
+| `sitemap.xml` | Sitemap de las 23 URLs reales (home, categorías, Showreel, Contacto y 17 fichas); excluye las redirecciones legacy. |
+| `robots.txt` | Permite el rastreo y declara `sitemap.xml`. |
 | `assets/styles.css` | Estilos compartidos por todas las páginas, incluidos subtítulos de proyecto, parrilla de tarjetas y selección del home. |
 | `assets/app.js` | Traducciones ES/FR/EN, idioma persistente, menú móvil, vídeo del hero, reproductor de YouTube y reproductor nativo en modal, copiar email y SCROLL. |
 | `assets/fonts/jost-latin-wght-normal.woff2` | Jost variable 300–700 servida en local. |
@@ -156,13 +158,21 @@ El idioma inicial es `fr` o `en` si el navegador lo pide o si es la última elec
 
 El selector ES/FR/EN es en cliente: hay una sola URL por página. El inglés usa el locale `en_US`. Si en el futuro se quiere SEO multilingüe real, habría que crear versiones estáticas `/fr/` y `/en/` con `hreflang`.
 
+## SEO y rendimiento
+- `sitemap.xml` incluye las 23 URLs reales con `lastmod`, y `robots.txt` permite el rastreo y apunta al sitemap. Las redirecciones `publi.html`, `proyectos.html` y `sobre-mi.html` quedan fuera.
+- Cada página real tiene `title`, `meta description`, canonical, Open Graph y Twitter Cards únicos; las redirecciones están marcadas con `noindex`.
+- Home y Contacto incluyen `Person` JSON-LD con `sameAs` a Instagram, LinkedIn y YouTube. Showreel y las 17 fichas con vídeo incluyen `VideoObject` con el póster, la URL de R2 o el `embedUrl` de YouTube; A Rececho declara sus tres extractos.
+- Las imágenes usan pósters JPEG optimizados, `loading="lazy"`, `decoding="async"` y `alt` descriptivo traducido ES/FR/EN. El póster del hero del home se precarga con `fetchpriority="high"`.
+- Los vídeos usan `preload="metadata"` y el JS de la página se carga con `defer`. La fuente local Jost ya usa `font-display: swap`.
+- Sin analítica, píxeles ni cookies.
+
 ## Accesibilidad y movimiento reducido
 
 - `prefers-reduced-motion`: no se inicia el vídeo (queda el poster), se desactivan animaciones y scroll suave.
 - El modal reproductor (donde existe) y el menú móvil atrapan el foco, se cierran con Escape y devuelven el foco al elemento que los abrió.
 - Cada página tiene un único `h1`; la navegación marca la página activa con `aria-current="page"`.
 - En las fichas con modal de YouTube, los controles son botones nativos con `aria-label` traducidos, la barra de progreso es un `input[type=range]` y el iframe queda fuera del recorrido de teclado; el enlace de play abre YouTube si no hay JavaScript. Showreel, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Cerveza Patanel y las dos fichas de Publicidad usan los controles nativos de `<video>`. Las nuevas fichas de Branded Content usan el modal nativo con controles propios.
-- Enlace «Saltar al contenido», `aria-label` en navegación, selector de idioma, botón de menú, modal y botón de copiar; foco visible; imágenes decorativas con `alt=""`; las tarjetas de proyecto muestran su título/categoría al recibir foco o en dispositivos sin hover.
+- Enlace «Saltar al contenido», `aria-label` en navegación, selector de idioma, botón de menú, modal y botón de copiar; foco visible; imágenes con `alt` descriptivo traducido; las tarjetas de proyecto muestran su título/categoría al recibir foco o en dispositivos sin hover.
 
 ## Probar en local
 
