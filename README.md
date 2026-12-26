@@ -1,6 +1,6 @@
 # nicomelo.com — Nicolás Melo · Director de Fotografía
 
-Portafolio estático multipágina de Nicolás Melo, director de fotografía. Home cinematográfica minimalista en blanco y negro con reel en bucle, una selección de tres piezas destacadas, CTA y footer; Showreel, Narrativa, Música, Publicidad y Contacto tienen páginas propias. Contacto integra además el perfil y el CV. Incluye fichas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Richard Gere — ONU-Hábitat, Savida, Melo's — Micro documental, Scarlette Bonnie, Dani Novoa — Fashion Film y Cerveza Patanel.
+Portafolio estático multipágina de Nicolás Melo, director de fotografía. Home cinematográfica minimalista en blanco y negro con reel en bucle, una selección de tres piezas destacadas, CTA, sección de Instagram y footer; Showreel, Narrativa, Música, Publicidad y Contacto tienen páginas propias. Contacto integra además el perfil y el CV. Incluye fichas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Richard Gere — ONU-Hábitat, Savida, Melo's — Micro documental, Scarlette Bonnie, Dani Novoa — Fashion Film y Cerveza Patanel.
 
 - Sin build ni dependencias de npm: el CSS, el JS, la fuente, los posters y el loop viven en `assets/`. La API de IFrame de YouTube solo se carga al pulsar play en las fichas que siguen usando YouTube.
 - Todos los pósters de proyecto y del showreel están centralizados en `assets/posters/` y se referencian con rutas relativas.
@@ -18,7 +18,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 
 | Archivo | Para qué sirve |
 | --- | --- |
-| `index.html` | Home: hero con loop seguro, selección de tres piezas, CTA y footer. |
+| `index.html` | Home: hero con loop seguro, selección de tres piezas, CTA, sección de Instagram y footer. |
 | `showreel.html` | Página del showreel: `<video>` nativo del reel completo desde Cloudflare R2, con el póster actual. |
 | `narrativa.html` | Categoría Narrativa: tarjetas de Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía y Noche no te vayas enlazadas a sus fichas. |
 | `musica.html` | Categoría Música: tarjetas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride enlazadas a sus fichas. |
@@ -74,6 +74,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `assets/posters/richard-gere-onu-habitat.jpg` | Póster nativo 1280×676 de «Richard Gere — ONU-Hábitat». |
 | `assets/posters/savida.jpg` | Póster vertical 1080×1920 de «Savida». |
 | `assets/posters/melos-micro-documental.jpg` | Póster nativo 1280×824 de «Melo's — Micro documental». |
+| `assets/instagram/instagram-01.jpg`…`instagram-06.jpg` | Seis placeholders oscuros 1080×1080 para la sección de Instagram de la Home; sustituir por publicaciones reales manteniendo los nombres. |
 | `assets/projects/w1.svg`…`w6.svg` | Placeholders gráficos legacy, retirados de las páginas y no referenciados actualmente. |
 | `Nicolas-Melo-CV.pdf` | CV descargable desde Contacto. |
 | `CNAME` | Dominio personalizado de GitHub Pages. **No lo borres.** |
@@ -146,12 +147,19 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 
 ## Contacto y contenido provisional
 
-- **Contacto**: email `nicolasignacio.melo@gmail.com` con botón de copiar (Clipboard API con fallback a `execCommand`), teléfono `686302370` (`tel:+34686302370`), Instagram `@soyelmelo` y LinkedIn. Los datos están en `contacto.html` y en el pie; el CTA del home enlaza a `contacto.html`.
+- **Contacto**: email `nicolasignacio.melo@gmail.com` con botón de copiar (Clipboard API con fallback a `execCommand`), teléfono `686302370` (`tel:+34686302370`), Instagram `@soyelmelo_` y LinkedIn. Los datos están en `contacto.html` y en el pie; el CTA del home enlaza a `contacto.html`.
 - **Sobre mí y CV**: el perfil y el bloque de CV están integrados dentro de `contacto.html` (sección `#sobre-mi`). El antiguo `sobre-mi.html` redirige a esa sección. El CV es `Nicolas-Melo-CV.pdf` y se descarga desde Contacto.
 - **Vimeo**: no había ningún enlace a Vimeo en el código, así que no se ha inventado; se añadirá cuando exista la URL.
 - **CV**: `Nicolas-Melo-CV.pdf` es un resumen provisional generado a partir del contenido del sitio. Sustitúyelo por el CV completo manteniendo el nombre del archivo, o actualiza el enlace `href` si cambias el nombre.
 - **Textos de las fichas**: títulos, roles, fichas técnicas, briefs y decisiones visuales son borradores editables. La ficha técnica usa `Digital · 16:9 · Color` como valor provisional.
 - **CNAME y .nojekyll**: deben permanecer en la raíz con ese nombre.
+
+## Instagram en la Home
+- La sección aparece después del CTA «Hablemos / Rodemos» y antes del footer. Tiene la etiqueta pequeña «Últimas publicaciones», una cuadrícula de 6 imágenes (3×2 en escritorio, 2×3 en móvil) y el enlace «Ver más en Instagram».
+- Todos los enlaces de la sección apuntan a `https://www.instagram.com/soyelmelo_/` y se abren fuera del sitio con `rel="noopener noreferrer"`. No se usan iframes, scripts ni recursos de Instagram/Meta.
+- Las imágenes actuales son placeholders oscuros 1080×1080 en `assets/instagram/instagram-01.jpg` … `instagram-06.jpg`. Para publicar imágenes reales, sustitúyelas manteniendo los nombres y una proporción cuadrada; el CSS usa `object-fit: cover`.
+- Actualiza el `alt` traducido de las imágenes. Todas usan `data-i18n-alt="instagram.alt"` en `assets/app.js` (ES/FR/EN); si quieres descripciones distintas por imagen, crea claves `instagram.alt1`…`instagram.alt6` y cambia cada atributo. El texto actual describe los placeholders y debe reemplazarse cuando las imágenes sean reales.
+- El handle correcto en todo el sitio es `@soyelmelo_`; se usa en el footer, en `contacto.html`, en el CTA de la sección y en el `sameAs` del JSON-LD `Person`.
 
 ## Editar textos y traducciones
 

@@ -330,6 +330,9 @@
       "footer.legal": "Aviso legal",
       "footer.privacy": "Privacidad",
       "footer.cookies": "Cookies",
+      "instagram.title": "ÚLTIMAS PUBLICACIONES",
+      "instagram.cta": "VER MÁS EN INSTAGRAM",
+      "instagram.alt": "Marcador provisional de la galería de Instagram de Nicolás Melo.",
     },
     fr: {
       "meta.home.title": "Nicolás Melo — Directeur de la photographie",
@@ -659,6 +662,9 @@
       "footer.legal": "Mentions légales",
       "footer.privacy": "Confidentialité",
       "footer.cookies": "Cookies",
+      "instagram.title": "DERNIÈRES PUBLICATIONS",
+      "instagram.cta": "VOIR PLUS SUR INSTAGRAM",
+      "instagram.alt": "Marqueur provisoire de la galerie Instagram de Nicolás Melo.",
     },
     en: {
       "meta.home.title": "Nicolás Melo — Director of Photography",
@@ -988,6 +994,9 @@
       "footer.legal": "Legal notice",
       "footer.privacy": "Privacy",
       "footer.cookies": "Cookies",
+      "instagram.title": "LATEST POSTS",
+      "instagram.cta": "SEE MORE ON INSTAGRAM",
+      "instagram.alt": "Placeholder for Nicolás Melo's Instagram gallery.",
     }
   };
 

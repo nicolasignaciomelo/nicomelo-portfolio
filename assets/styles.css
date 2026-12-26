@@ -1008,6 +1008,46 @@ button { color: inherit; font: inherit; }
   background: currentColor;
   opacity: .3;
 }
+
+/* Instagram en la Home */
+.instagram-section {
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
+}
+.instagram-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.25rem, 2.4vw, 2rem);
+}
+.instagram-section__head .eyebrow {
+  margin: 0;
+}
+.instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.4rem, 1vw, .85rem);
+}
+.instagram-grid__link {
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+.instagram-grid__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: .9;
+  transition: transform .9s var(--ease), opacity .5s ease;
+}
+.instagram-grid__link:hover .instagram-grid__img,
+.instagram-grid__link:focus-visible .instagram-grid__img {
+  transform: scale(1.03);
+  opacity: 1;
+}
 .contact__intro {
   max-width: 32rem;
   margin: clamp(1.5rem, 4vw, 2.5rem) auto 0;
@@ -1900,6 +1940,8 @@ button { color: inherit; font: inherit; }
   .project-card:hover .project-card__img { transform: none; }
   .music-poster:hover .music-poster__img { transform: none; }
   .music-poster:hover .music-poster__play { transform: translate(-50%, -50%); }
+  .instagram-grid__link:hover .instagram-grid__img,
+  .instagram-grid__link:focus-visible .instagram-grid__img { transform: none; }
   .video-player__paused:hover .video-player__center-play { transform: none; }
   .scroll-cue__line { animation: none; }
 }
@@ -1908,4 +1950,15 @@ button { color: inherit; font: inherit; }
   .site-header, .mobile-menu, .modal, .toast, .video-toggle, .scroll-cue, .filter-bar, .copy-btn { display: none !important; }
   body.subpage { padding-top: 0; }
   .project-card__caption { opacity: 1; transform: none; }
+}
+
+@media (max-width: 720px) {
+  .instagram-section__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .75rem;
+  }
+  .instagram-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
