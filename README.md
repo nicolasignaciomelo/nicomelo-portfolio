@@ -71,7 +71,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `assets/posters/richard-gere-onu-habitat.jpg` | Póster nativo 1280×676 de «Richard Gere — ONU-Hábitat». |
 | `assets/posters/savida.jpg` | Póster vertical 1080×1920 de «Savida». |
 | `assets/posters/melos-micro-documental.jpg` | Póster nativo 1280×824 de «Melo's — Micro documental». |
-| `assets/instagram/instagram-01.jpg`…`instagram-06.jpg` | Seis placeholders oscuros 1080×1080 para la sección de Instagram de la Home; sustituir por publicaciones reales manteniendo los nombres. |
+| `assets/instagram/instagram-01.jpg`…`instagram-06.jpg` | Seis placeholders oscuros 1080×1080 para el carrusel de Instagram de la Home; sustituir por publicaciones reales manteniendo los nombres. |
 | `assets/projects/w1.svg`…`w6.svg` | Placeholders gráficos legacy, retirados de las páginas y no referenciados actualmente. |
 | `Nicolas-Melo-CV.pdf` | CV descargable desde Contacto. |
 | `CNAME` | Dominio personalizado de GitHub Pages. **No lo borres.** |
@@ -152,9 +152,10 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - **CNAME y .nojekyll**: deben permanecer en la raíz con ese nombre.
 
 ## Instagram en la Home
-- La sección aparece después del CTA «Hablemos / Rodemos» y antes del footer. Tiene la etiqueta pequeña «Últimas publicaciones», una cuadrícula de 6 imágenes (3×2 en escritorio, 2×3 en móvil) y el enlace «Ver más en Instagram».
+- La sección aparece después del CTA «Hablemos / Rodemos» y antes del footer. Tiene la etiqueta pequeña «Últimas publicaciones», un carrusel horizontal de 6 imágenes con `scroll-snap`, botones «‹ / ›», contador `01 / 06`, soporte de teclado (flechas izquierda/derecha, Inicio y Fin) y el enlace «Ver más en Instagram».
+- El carrusel muestra 3 tarjetas a la vez en escritorio, 2 en tablet y 1 con un ligero asomo de la siguiente en móvil. Las tarjetas tienen proporción 1:1, sin autoplay. Los botones y el contador se actualizan al deslizar; el contador indica la primera publicación visible y `prefers-reduced-motion` desactiva el desplazamiento suave.
 - Todos los enlaces de la sección apuntan a `https://www.instagram.com/soyelmelo_/` y se abren fuera del sitio con `rel="noopener noreferrer"`. No se usan iframes, scripts ni recursos de Instagram/Meta.
-- Las imágenes actuales son placeholders oscuros 1080×1080 en `assets/instagram/instagram-01.jpg` … `instagram-06.jpg`. Para publicar imágenes reales, sustitúyelas manteniendo los nombres y una proporción cuadrada; el CSS usa `object-fit: cover`.
+- Las imágenes actuales son placeholders oscuros 1080×1080 en `assets/instagram/instagram-01.jpg` … `instagram-06.jpg`. Para publicar imágenes reales, sustitúyelas manteniendo los nombres; lo ideal es que sean cuadradas, aunque el CSS usa `object-fit: cover` para adaptarlas a la tarjeta.
 - Actualiza el `alt` traducido de las imágenes. Todas usan `data-i18n-alt="instagram.alt"` en `assets/app.js` (ES/FR/EN); si quieres descripciones distintas por imagen, crea claves `instagram.alt1`…`instagram.alt6` y cambia cada atributo. El texto actual describe los placeholders y debe reemplazarse cuando las imágenes sean reales.
 - El handle correcto en todo el sitio es `@soyelmelo_`; se usa en el footer, en `contacto.html`, en el CTA de la sección y en el `sameAs` del JSON-LD `Person`.
 

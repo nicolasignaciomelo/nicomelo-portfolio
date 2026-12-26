@@ -332,6 +332,10 @@
       "instagram.title": "ÚLTIMAS PUBLICACIONES",
       "instagram.cta": "VER MÁS EN INSTAGRAM",
       "instagram.alt": "Marcador provisional de la galería de Instagram de Nicolás Melo.",
+      "instagram.gallery": "Galería de Instagram de Nicolás Melo",
+      "instagram.controls": "Controles del carrusel",
+      "instagram.prev": "Publicación anterior",
+      "instagram.next": "Publicación siguiente",
       "project.infamaSynopsis": "En un estudio fotográfico, una joven modelo se enfrenta al ojo de un experimentado fotógrafo. Tras una sesión aparentemente exitosa, el fotógrafo revela su lado oscuro y dobles intenciones. La modelo, decidida a mantener su integridad, se enfrenta a la amenaza de que le destruyan su carrera si no accede a las peticiones del fotógrafo. La historia intenta explorar un lado B de la industria de la moda, donde muchos y muchas se ven sometidos al abuso de poder al inicio de sus carreras.",
       "project.expiacionSynopsis": "El Rey Sagrado huye por un frondoso bosque sufriendo un ataque de ansiedad. Decide pararse en un claro para coger aliento. De pronto, una de las nueve sacerdotisas del poblado, Novena, lo encuentra y le pregunta por su lamentable estado. El Rey aprovecha para confesar su miedo y su inseguridad. Novena intenta calmarlo cuando este le propone un trato que los beneficiará a los dos pero que pondrá en peligro el orden político y religioso de su sociedad: usar un sacrificio animal simbólico y conservar el poder. Novena dudará, pero finalmente rechaza su oferta de acompañarlo como reina consorte. A él solo le quedará una sangrienta opción para salvar su cabeza y llevar a cabo su plan en solitario.",
       "project.recechoSynopsis": "Un cazador dispara a otro sin previo aviso y un tercero es testigo del suceso. La noche anterior, estos tres mismos hombres disfrutaban de unas cervezas juntos en su bar de confianza.",
@@ -666,6 +670,10 @@
       "instagram.title": "DERNIÈRES PUBLICATIONS",
       "instagram.cta": "VOIR PLUS SUR INSTAGRAM",
       "instagram.alt": "Marqueur provisoire de la galerie Instagram de Nicolás Melo.",
+      "instagram.gallery": "Galerie Instagram de Nicolás Melo",
+      "instagram.controls": "Contrôles du carrousel",
+      "instagram.prev": "Publication précédente",
+      "instagram.next": "Publication suivante",
       "project.infamaSynopsis": "Dans un studio photographique, une jeune mannequin se retrouve face à l’œil d’un photographe expérimenté. Après une séance apparemment réussie, le photographe révèle son côté sombre et ses doubles intentions. La mannequin, décidée à préserver son intégrité, fait face à la menace de voir sa carrière détruite si elle ne cède pas aux demandes du photographe. L’histoire cherche à explorer l’envers de l’industrie de la mode, où beaucoup de personnes subissent l’abus de pouvoir au début de leur carrière.",
       "project.expiacionSynopsis": "Le Rey Sagrado fuit à travers une forêt dense, en proie à une crise d’angoisse. Il décide de s’arrêter dans une clairière pour reprendre son souffle. Soudain, Novena, l’une des neuf prêtresses du village, le trouve et l’interroge sur son état lamentable. Le roi en profite pour confesser sa peur et son insécurité. Novena tente de le calmer lorsqu’il lui propose un accord qui les bénéficiera à tous les deux mais mettra en danger l’ordre politique et religieux de leur société : recourir à un sacrifice animal symbolique et conserver le pouvoir. Novena hésitera, mais finira par refuser son offre de l’accompagner comme reine consort. Il ne lui restera plus qu’une option sanglante pour sauver sa tête et mener son plan seul.",
       "project.recechoSynopsis": "Un chasseur tire sur un autre sans prévenir et un troisième est témoin de la scène. La nuit précédente, ces trois mêmes hommes partageaient des bières ensemble dans leur bar habituel.",
@@ -1000,6 +1008,10 @@
       "instagram.title": "LATEST POSTS",
       "instagram.cta": "SEE MORE ON INSTAGRAM",
       "instagram.alt": "Placeholder for Nicolás Melo's Instagram gallery.",
+      "instagram.gallery": "Nicolás Melo's Instagram gallery",
+      "instagram.controls": "Carousel controls",
+      "instagram.prev": "Previous post",
+      "instagram.next": "Next post",
       "project.infamaSynopsis": "In a photographic studio, a young model faces the eye of an experienced photographer. After an apparently successful session, the photographer reveals his dark side and ulterior motives. Determined to preserve her integrity, the model faces the threat that her career will be destroyed if she does not comply with his demands. The story seeks to explore the underside of the fashion industry, where many people are subjected to abuses of power at the start of their careers.",
       "project.expiacionSynopsis": "Rey Sagrado flees through a dense forest, suffering an anxiety attack. He decides to stop in a clearing to catch his breath. Suddenly, Novena, one of the village's nine priestesses, finds him and asks about his sorry state. The King takes the chance to confess his fear and insecurity. Novena tries to calm him when he proposes a deal that would benefit them both but would endanger the political and religious order of their society: use a symbolic animal sacrifice and keep power. Novena hesitates but finally rejects his offer to join him as queen consort. All that remains for him is one bloody option to save his head and carry out his plan alone.",
       "project.recechoSynopsis": "A hunter shoots another without warning, and a third man witnesses the event. The night before, these same three men were enjoying beers together at their local bar.",
@@ -2003,4 +2015,78 @@
       });
     }
   })();
+})();
+(function () {
+  var track = document.getElementById("instagramTrack");
+  var viewport = document.getElementById("instagramViewport");
+  if (!track || !viewport) return;
+  var items = track.children;
+  var total = items.length;
+  if (!total) return;
+  var prev = document.getElementById("instagramPrev");
+  var next = document.getElementById("instagramNext");
+  var counter = document.getElementById("instagramCounter");
+  var reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var ticking = false;
+
+  function pad(value) {
+    return (value < 10 ? "0" : "") + value;
+  }
+  function step() {
+    if (items.length < 2) return items[0].getBoundingClientRect().width;
+    return items[1].offsetLeft - items[0].offsetLeft;
+  }
+  function maxIndex() {
+    var size = Math.max(1, step());
+    return Math.max(0, Math.round((viewport.scrollWidth - viewport.clientWidth) / size));
+  }
+  function currentIndex() {
+    var size = Math.max(1, step());
+    return Math.min(maxIndex(), Math.max(0, Math.round(viewport.scrollLeft / size)));
+  }
+  function update() {
+    var index = currentIndex();
+    if (counter) counter.textContent = pad(index + 1) + " / " + pad(total);
+    if (prev) prev.disabled = index <= 0;
+    if (next) next.disabled = index >= maxIndex();
+  }
+  function goTo(index) {
+    var target = Math.min(maxIndex(), Math.max(0, index));
+    viewport.scrollTo({
+      left: target * Math.max(1, step()),
+      behavior: reduceMotion && reduceMotion.matches ? "auto" : "smooth"
+    });
+  }
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      ticking = false;
+      update();
+    });
+  }
+
+  if (prev) prev.addEventListener("click", function () { goTo(currentIndex() - 1); });
+  if (next) next.addEventListener("click", function () { goTo(currentIndex() + 1); });
+  viewport.addEventListener("scroll", onScroll, { passive: true });
+  viewport.addEventListener("keydown", function (event) {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      goTo(currentIndex() - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      goTo(currentIndex() + 1);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      goTo(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      goTo(maxIndex());
+    }
+  });
+  window.addEventListener("resize", function () {
+    window.requestAnimationFrame(update);
+  });
+  update();
 })();

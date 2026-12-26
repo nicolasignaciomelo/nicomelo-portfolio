@@ -200,25 +200,36 @@
           <h2 class="eyebrow" id="instagram-title" data-i18n="instagram.title">ÚLTIMAS PUBLICACIONES</h2>
           <a class="text-link" href="https://www.instagram.com/soyelmelo_/" target="_blank" rel="noopener noreferrer" data-i18n="instagram.cta">VER MÁS EN INSTAGRAM</a>
         </header>
-        <div class="instagram-grid">
-          <a class="instagram-grid__link" href="https://www.instagram.com/soyelmelo_/" target="_blank" rel="noopener noreferrer">
-            <img class="instagram-grid__img" src="assets/instagram/instagram-01.jpg" alt="Marcador provisional de la galería de Instagram de Nicolás Melo." width="1080" height="1080" loading="lazy" decoding="async" data-i18n-alt="instagram.alt">
-          </a>
-          <a class="instagram-grid__link" href="https://www.instagram.com/soyelmelo_/" target="_blank" rel="noopener noreferrer">
-            <img class="instagram-grid__img" src="assets/instagram/instagram-02.jpg" alt="Marcador provisional de la galería de Instagram de Nicolás Melo." width="1080" height="1080" loading="lazy" decoding="async" data-i18n-alt="instagram.alt">
-          </a>
-          <a class="instagram-grid__link" href="https://www.instagram.com/soyelmelo_/" target="_blank" rel="noopener noreferrer">
-            <img class="instagram-grid__img" src="assets/instagram/instagram-03.jpg" alt="Marcador provisional de la galería de Instagram de Nicolás Melo." width="1080" height="1080" loading="lazy" decoding="async" data-i18n-alt="instagram.alt">
-          </a>
-          <a class="instagram-grid__link" href="https://www.instagram.com/soyelmelo_/" target="_blank" rel="noopener noreferrer">
-            <img class="instagram-grid__img" src="assets/instagram/instagram-04.jpg" alt="Marcador provisional de la galería de Instagram de Nicolás Melo." width="1080" height="1080" loading="lazy" decoding="async" data-i18n-alt="instagram.alt">
-          </a>
-          <a class="instagram-grid__link" href="https://www.instagram.com/soyelmelo_/" target="_blank" rel="noopener noreferrer">
-            <img class="instagram-grid__img" src="assets/instagram/instagram-05.jpg" alt="Marcador provisional de la galería de Instagram de Nicolás Melo." width="1080" height="1080" loading="lazy" decoding="async" data-i18n-alt="instagram.alt">
-          </a>
-          <a class="instagram-grid__link" href="https://www.instagram.com/soyelmelo_/" target="_blank" rel="noopener noreferrer">
-            <img class="instagram-grid__img" src="assets/instagram/instagram-06.jpg" alt="Marcador provisional de la galería de Instagram de Nicolás Melo." width="1080" height="1080" loading="lazy" decoding="async" data-i18n-alt="instagram.alt">
-          </a>
+        <div class="instagram-carousel">
+          <div class="instagram-carousel__viewport" id="instagramViewport" role="region" aria-label="Galería de Instagram de Nicolás Melo" data-i18n-aria-label="instagram.gallery" tabindex="0">
+            <div class="instagram-carousel__track" id="instagramTrack">
+              <a class="instagram-carousel__item" href="https://www.instagram.com/soyelmelo_/" target="_blank" rel="noopener noreferrer">
+                <img class="instagram-carousel__img" src="assets/instagram/instagram-01.jpg" alt="Marcador provisional de la galería de Instagram de Nicolás Melo." width="1080" height="1080" loading="lazy" decoding="async" data-i18n-alt="instagram.alt">
+              </a>
+              <a class="instagram-carousel__item" href="https://www.instagram.com/soyelmelo_/" target="_blank" rel="noopener noreferrer">
+                <img class="instagram-carousel__img" src="assets/instagram/instagram-02.jpg" alt="Marcador provisional de la galería de Instagram de Nicolás Melo." width="1080" height="1080" loading="lazy" decoding="async" data-i18n-alt="instagram.alt">
+              </a>
+              <a class="instagram-carousel__item" href="https://www.instagram.com/soyelmelo_/" target="_blank" rel="noopener noreferrer">
+                <img class="instagram-carousel__img" src="assets/instagram/instagram-03.jpg" alt="Marcador provisional de la galería de Instagram de Nicolás Melo." width="1080" height="1080" loading="lazy" decoding="async" data-i18n-alt="instagram.alt">
+              </a>
+              <a class="instagram-carousel__item" href="https://www.instagram.com/soyelmelo_/" target="_blank" rel="noopener noreferrer">
+                <img class="instagram-carousel__img" src="assets/instagram/instagram-04.jpg" alt="Marcador provisional de la galería de Instagram de Nicolás Melo." width="1080" height="1080" loading="lazy" decoding="async" data-i18n-alt="instagram.alt">
+              </a>
+              <a class="instagram-carousel__item" href="https://www.instagram.com/soyelmelo_/" target="_blank" rel="noopener noreferrer">
+                <img class="instagram-carousel__img" src="assets/instagram/instagram-05.jpg" alt="Marcador provisional de la galería de Instagram de Nicolás Melo." width="1080" height="1080" loading="lazy" decoding="async" data-i18n-alt="instagram.alt">
+              </a>
+              <a class="instagram-carousel__item" href="https://www.instagram.com/soyelmelo_/" target="_blank" rel="noopener noreferrer">
+                <img class="instagram-carousel__img" src="assets/instagram/instagram-06.jpg" alt="Marcador provisional de la galería de Instagram de Nicolás Melo." width="1080" height="1080" loading="lazy" decoding="async" data-i18n-alt="instagram.alt">
+              </a>
+            </div>
+          </div>
+          <div class="instagram-carousel__controls" role="group" aria-label="Controles del carrusel" data-i18n-aria-label="instagram.controls">
+            <span class="instagram-counter" id="instagramCounter" aria-live="polite" aria-atomic="true">01 / 06</span>
+            <div class="instagram-carousel__arrows">
+              <button class="instagram-arrow" id="instagramPrev" type="button" aria-label="Publicación anterior" data-i18n-aria-label="instagram.prev" aria-controls="instagramViewport" disabled><span aria-hidden="true">‹</span></button>
+              <button class="instagram-arrow" id="instagramNext" type="button" aria-label="Publicación siguiente" data-i18n-aria-label="instagram.next" aria-controls="instagramViewport"><span aria-hidden="true">›</span></button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
