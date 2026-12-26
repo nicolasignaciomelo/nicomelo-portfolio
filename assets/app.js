@@ -2109,32 +2109,3 @@
     })(images[i]);
   }
 })();
-(function () {
-  var carousel = document.querySelector(".instagram-carousel");
-  if (!carousel || !window.fetch) return;
-  var feedUrl = carousel.getAttribute("data-instagram-feed");
-  if (!feedUrl) return;
-  var items = carousel.querySelectorAll(".instagram-carousel__item");
-  fetch(feedUrl + "?t=" + Date.now(), { cache: "no-store" })
-    .then(function (response) {
-      if (!response.ok) throw new Error("feed");
-      return response.json();
-    })
-    .then(function (feed) {
-      if (!feed || !Array.isArray(feed.items)) return;
-      var suffix = feed.version ? "?v=" + encodeURIComponent(feed.version) : "";
-      for (var i = 0; i < items.length && i < feed.items.length; i++) {
-        var post = feed.items[i];
-        if (!post || typeof post !== "object") continue;
-        if (typeof post.permalink === "string" && /^https:\/\/(www\.)?instagram\.com\//.test(post.permalink)) {
-          items[i].href = post.permalink;
-        }
-        var image = items[i].querySelector("img");
-        if (image && typeof post.image === "string" && /^assets\/instagram\/instagram-0[1-6]\.jpg$/.test(post.image)) {
-          image.removeAttribute("data-fallback-applied");
-          image.src = post.image + suffix;
-        }
-      }
-    })
-    .catch(function () {});
-})();

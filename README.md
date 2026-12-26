@@ -71,12 +71,8 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `assets/posters/richard-gere-onu-habitat.jpg` | Póster nativo 1280×676 de «Richard Gere — ONU-Hábitat». |
 | `assets/posters/savida.jpg` | Póster vertical 1080×1920 de «Savida». |
 | `assets/posters/melos-micro-documental.jpg` | Póster nativo 1280×824 de «Melo's — Micro documental». |
-| `assets/instagram/instagram-01.jpg`…`instagram-06.jpg` | Seis imágenes 1080×1080 del carrusel; actualmente son placeholders y la Action las sustituye por las últimas publicaciones. |
+| `assets/instagram/instagram-01.jpg`…`instagram-06.jpg` | Seis imágenes 1080×1080 del carrusel; actualmente son placeholders y se sustituyen manualmente por publicaciones reales manteniendo los nombres. |
 | `assets/instagram/instagram-placeholder.jpg` | Monograma NM de respaldo para el carrusel; solo se muestra si una de las seis imágenes falla o no existe. |
-| `assets/instagram/instagram-feed.json` | Feed generado por la Action con hasta 6 publicaciones, sus enlaces permanentes y una versión para cache-busting. |
-| `.github/workflows/update-instagram.yml` | Workflow que sincroniza las imágenes y el feed cada 6 horas y permite ejecución manual. |
-| `.github/scripts/update_instagram.py` | Script de descarga, normalización de imágenes y renovación del token de Instagram. |
-| `.github/instagram-token-state.json` | Estado generado en tiempo de ejecución con la fecha de la última renovación del token; no contiene el token. |
 | `assets/projects/w1.svg`…`w6.svg` | Placeholders gráficos legacy, retirados de las páginas y no referenciados actualmente. |
 | `Nicolas-Melo-CV.pdf` | CV descargable desde Contacto. |
 | `CNAME` | Dominio personalizado de GitHub Pages. **No lo borres.** |
@@ -159,58 +155,10 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 ## Instagram en la Home
 - La sección aparece después del CTA «Hablemos / Rodemos» y antes del footer. Tiene la etiqueta pequeña «Últimas publicaciones», un carrusel horizontal de 6 imágenes con `scroll-snap`, botones «‹ / ›», contador `01 / 06`, soporte de teclado (flechas izquierda/derecha, Inicio y Fin) y el enlace «Ver más en Instagram».
 - El carrusel muestra 3 tarjetas a la vez en escritorio, 2 en tablet y 1 con un ligero asomo de la siguiente en móvil. Las tarjetas tienen proporción 1:1, sin autoplay. Los botones y el contador se actualizan al deslizar; el contador indica la primera publicación visible y `prefers-reduced-motion` desactiva el desplazamiento suave.
-- La Action `Update Instagram feed` descarga las últimas 6 publicaciones, sobrescribe `assets/instagram/instagram-01.jpg` … `instagram-06.jpg` y escribe `assets/instagram/instagram-feed.json`. El carrusel carga ese JSON, actualiza las imágenes y enlaza cada tarjeta a su publicación.
-- Si el JSON o una imagen fallan, el carrusel conserva las imágenes estáticas y el fallback NM. No se usan iframes, scripts ni recursos de Instagram/Meta. Los enlaces de las tarjetas se abren fuera del sitio con `rel="noopener noreferrer"`; el CTA superior sigue apuntando a `https://www.instagram.com/soyelmelo_/`.
+- Las seis imágenes se sustituyen manualmente en `assets/instagram/instagram-01.jpg` … `instagram-06.jpg`; no hay Action, API, tokens ni feed dinámico. Si una imagen no existe o falla, se usa el fallback NM. No se usan iframes, scripts ni recursos de Instagram/Meta. Las tarjetas enlazan al perfil y se abren fuera del sitio con `rel="noopener noreferrer"`; el CTA superior apunta a `https://www.instagram.com/soyelmelo_/`.
 - `assets/instagram/instagram-placeholder.jpg` es el fallback NM. HTML y JS lo usan solo cuando una imagen no existe o falla la carga; si las seis existen, el fallback no se activa. La carpeta incluye una nota breve en `assets/instagram/README.md`.
 - El `alt` genérico y traducido es «Publicación de Instagram de Nicolás Melo» / «Publication Instagram de Nicolás Melo» / «Instagram post by Nicolás Melo» mediante `instagram.alt` en `assets/app.js`. Si quieres descripciones por imagen, crea claves `instagram.alt1`…`instagram.alt6` y cambia cada atributo.
 - El handle correcto en todo el sitio es `@soyelmelo_`; se usa en el footer, en `contacto.html`, en el CTA de la sección y en el `sameAs` del JSON-LD `Person`.
-
-## Feed automático de Instagram
-
-### Cómo funciona
-
-1. El workflow `.github/workflows/update-instagram.yml` se ejecuta cada 6 horas (`0 */6 * * *`) y también a mano desde **Actions → Update Instagram feed → Run workflow**.
-2. El script consulta la Instagram API con Instagram Login (`graph.instagram.com`), pide las últimas 6 publicaciones y descarga su imagen (`media_url` o `thumbnail_url`; en carruseles usa el primer hijo).
-3. Cada imagen se recorta y centra en 1080 × 1080, y se guarda como JPEG de calidad 88 en `assets/instagram/instagram-01.jpg` … `instagram-06.jpg`.
-4. Se escribe `assets/instagram/instagram-feed.json` con los enlaces permanentes y una versión derivada de las publicaciones. El JS de la Home lee ese JSON y actualiza enlaces e imágenes; la marca de versión evita cachés antiguas.
-5. El workflow solo hace commit si hay cambios. No usa widgets, iframes ni cookies de Instagram.
-
-### Crear la app en Meta y obtener el token
-
-1. La cuenta de Instagram debe ser **profesional** (Business o Creator). No hace falta una página de Facebook para el flujo de Instagram Login.
-2. Crea una app en [Meta for Developers](https://developers.facebook.com/apps/) y añade el producto **Instagram** con **Instagram API with Instagram Login** (Business Login for Instagram). Configura una URI de redirección válida para tu app.
-3. En modo desarrollo, añade tu cuenta de Instagram como tester de la app y acepta la invitación. Para leer publicaciones propias basta el permiso `instagram_business_basic`; para cuentas de terceros necesitarás revisión de la app.
-4. Obtén un token de usuario de Instagram de corta duración con ese permiso y cámbialo por uno de larga duración (60 días):
-
-```bash
-curl -G "https://graph.instagram.com/access_token" \
-  --data-urlencode "grant_type=ig_exchange_token" \
-  --data-urlencode "client_secret=TU_APP_SECRET" \
-  --data-urlencode "access_token=TU_SHORT_LIVED_TOKEN"
-```
-
-5. Guarda el `access_token` resultante como secreto del repositorio `IG_ACCESS_TOKEN` en **Settings → Secrets and variables → Actions**. No lo escribas en ningún archivo del repositorio.
-
-La API usa por defecto `v27.0`. Si Meta publica una versión nueva, define la variable de repositorio `IG_API_VERSION`. El `IG_USER_ID` se obtiene con `/me?fields=user_id,username`; si quieres fijarlo, crea la variable `IG_USER_ID`.
-
-### Secretos y permisos de GitHub
-
-- `IG_ACCESS_TOKEN` (obligatorio): token largo de Instagram del usuario profesional.
-- `GH_PAT` (obligatorio para la rotación automática): token personal de GitHub de grano fino con permiso **Secrets: read and write** sobre este repositorio, además del acceso de lectura a metadatos que GitHub añade por defecto. Se usa con `gh secret set` para actualizar `IG_ACCESS_TOKEN` sin exponerlo en logs. No necesita permisos de escritura de contenidos: los commits los hace `GITHUB_TOKEN`. Créalo en **Settings → Developer settings → Personal access tokens → Fine-grained tokens**, selecciona este repositorio y concede **Repository permissions → Secrets: Read and write**.
-- Variables opcionales: `IG_API_VERSION` y `IG_USER_ID`.
-
-### Renovación del token
-
-El token largo de Instagram dura 60 días y el endpoint `refresh_access_token` solo permite renovar tokens con al menos 24 horas de antigüedad. El script guarda en `.github/instagram-token-state.json` la fecha de la última renovación:
-
-- Primera ejecución: si el estado no existe, inicializa la fecha y **no renueva** todavía. Esto evita fallar con un token recién creado.
-- A partir de ahí, cuando pasan 30 días, renueva el token, lo valida con `/me`, actualiza el secreto `IG_ACCESS_TOKEN` mediante `gh secret set` y guarda la nueva fecha.
-- Si el token ya tiene más de 30 días cuando configuras el repositorio, ejecuta el workflow manualmente con `force_token_refresh` en `true`. La API rechazará la renovación si el token tiene menos de 24 horas.
-- Si `GH_PAT` falta, caduca o no tiene permisos de secretos, el workflow fallará en la renovación; las imágenes no se actualizarán con un token caducado.
-- El token nunca se guarda en el repositorio; el runner lo escribe en un archivo temporal con permisos 600.
-- El workflow declara `permissions: contents: write` para poder hacer el commit. Si `main` tiene protección de rama, permite los pushes de GitHub Actions o adapta la protección.
-
-Documentación oficial: [Instagram API with Instagram Login](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/get-started) y [Refresh Access Token](https://developers.facebook.com/docs/instagram-platform/reference/refresh_access_token).
 
 ## Editar textos y traducciones
 
