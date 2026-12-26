@@ -1,6 +1,6 @@
 # nicomelo.com — Nicolás Melo · Director de Fotografía
 
-Portafolio estático multipágina de Nicolás Melo, director de fotografía. Home cinematográfica minimalista en blanco y negro con reel en bucle, una selección de tres piezas destacadas, CTA, sección de Instagram y footer; la bio breve es un texto emergente del hero; Showreel, Narrativa, Música, Publicidad y Contacto tienen páginas propias. Contacto integra además la bio con imagen. Incluye fichas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Richard Gere — ONU-Hábitat, Savida, Melo's — Micro documental, Scarlette Bonnie, Dani Novoa — Fashion Film y Cerveza Patanel.
+Portafolio estático multipágina de Nicolás Melo, director de fotografía. Home cinematográfica minimalista en blanco y negro con reel en bucle, una selección de tres piezas destacadas, CTA, sección de Instagram y footer; Showreel, Narrativa, Música, Publicidad y Contacto tienen páginas propias. Contacto integra además la bio con imagen. Incluye fichas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Richard Gere — ONU-Hábitat, Savida, Melo's — Micro documental, Scarlette Bonnie, Dani Novoa — Fashion Film y Cerveza Patanel.
 
 - Sin build ni dependencias de npm: el CSS, el JS, la fuente, los posters y el loop viven en `assets/`. La API de IFrame de YouTube solo se carga al pulsar play en las fichas que siguen usando YouTube.
 - Todos los pósters de proyecto y del showreel están centralizados en `assets/posters/` y se referencian con rutas relativas.
@@ -10,7 +10,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 - El reel completo se reproduce en `showreel.html` con un `<video>` nativo desde Cloudflare R2.
 - Las fichas de Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Richard Gere — ONU-Hábitat, Savida, Melo's — Micro documental, Scarlette Bonnie, Dani Novoa — Fashion Film y Cerveza Patanel concentran el vídeo y los créditos; las tarjetas y el home solo enlazan a ellas.
 - Reproductor cinematográfico compartido para las fichas de YouTube: modal oscuro, controles propios, sin chrome ni recomendaciones de YouTube.
-- Home con una selección fija de tres piezas (Showreel 2026, Infama y Míniver), con imágenes seguras y sin créditos. La bio breve aparece al pasar el cursor o enfocar «NICO MELO» mediante un botón accesible; en táctil se abre y cierra al tocar, con `aria-expanded`, `aria-controls` y `aria-describedby`.
+- Home con una selección fija de tres piezas (Showreel 2026, Infama y Míniver), con imágenes seguras y sin créditos.
 - Contacto con email y copiar al portapapeles, teléfono, Instagram y LinkedIn, e incluye la bio de «Sobre mí» con imagen y un formulario que envía los mensajes mediante FormSubmit AJAX.
 - Listo para GitHub Pages con dominio propio (`CNAME` = `nicomelo.com`).
 
@@ -18,7 +18,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 
 | Archivo | Para qué sirve |
 | --- | --- |
-| `index.html` | Home: hero con loop seguro, selección de tres piezas, CTA, sección de Instagram y footer; bio breve emergente en el hero. |
+| `index.html` | Home: hero con loop seguro, selección de tres piezas, CTA, sección de Instagram y footer. |
 | `showreel.html` | Página del showreel: `<video>` nativo del reel completo desde Cloudflare R2, con el póster actual. |
 | `narrativa.html` | Categoría Narrativa: tarjetas de Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía y Noche no te vayas enlazadas a sus fichas. |
 | `musica.html` | Categoría Música: tarjetas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride enlazadas a sus fichas. |
