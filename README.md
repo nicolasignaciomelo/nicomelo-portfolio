@@ -4,7 +4,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 
 - Sin build ni dependencias de npm: el CSS, el JS, la fuente, los posters y el loop viven en `assets/`. La API de IFrame de YouTube solo se carga al pulsar play en las fichas que siguen usando YouTube.
 - Todos los pósters de proyecto y del showreel están centralizados en `assets/posters/` y se referencian con rutas relativas.
-- Selector ES / FR persistente en `localStorage` (`nm-lang`); actualiza textos, navegación, `<html lang>`, título y metadatos.
+- Selector ES / FR / EN persistente en `localStorage` (`nm-lang`); actualiza textos, navegación, `<html lang>`, título y metadatos.
 - Navegación multipágina real: `index.html`, `showreel.html`, `narrativa.html`, `musica.html`, `branded-content.html`, `contacto.html` y las fichas de cada proyecto. Las antiguas URLs `proyectos.html` y `sobre-mi.html` redirigen para no romper enlaces.
 - Hero `100vh` en el home con loop local seguro del showreel, botón de pausa/reanudar y botón `SCROLL` (sin monograma).
 - El reel completo se reproduce en `showreel.html` con un `<video>` nativo desde Cloudflare R2.
@@ -38,11 +38,11 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `noche-no-te-vayas.html` | Ficha del cortometraje Noche no te vayas: vídeo nativo, galería de 19 stills y créditos pendientes. |
 | `scarlette-bonnie.html` | Ficha del fashion film Scarlette Bonnie: reproductor y créditos base. |
 | `dani-novoa-fashion-film.html` | Ficha del fashion film de Dani Novoa: reproductor, descripción y créditos. |
-| `patanel-publi.html` | Ficha de Patanel Publi: vídeo nativo desde Cloudflare R2, cliente y créditos ES/FR. |
+| `patanel-publi.html` | Ficha de Patanel Publi: vídeo nativo desde Cloudflare R2, cliente y créditos ES/FR/EN. |
 | `proyectos.html` | Redirección legacy a `index.html` (no tiene enlace en el menú). |
 | `sobre-mi.html` | Redirección legacy a `contacto.html#sobre-mi` (no tiene enlace en el menú). |
 | `assets/styles.css` | Estilos compartidos por todas las páginas, incluidos subtítulos de proyecto, parrilla de tarjetas y selección del home. |
-| `assets/app.js` | Traducciones ES/FR, idioma persistente, menú móvil, vídeo del hero, reproductor de YouTube y reproductor nativo en modal, copiar email y SCROLL. |
+| `assets/app.js` | Traducciones ES/FR/EN, idioma persistente, menú móvil, vídeo del hero, reproductor de YouTube y reproductor nativo en modal, copiar email y SCROLL. |
 | `assets/fonts/jost-latin-wght-normal.woff2` | Jost variable 300–700 servida en local. |
 | `assets/fonts/OFL.txt` | Licencia SIL Open Font License de Jost. |
 | `assets/showreel-loop.mp4` | Loop seguro del hero: 12 s, 1080p, H.264, sin audio, `faststart` (~2,4 MB). |
@@ -71,9 +71,9 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 ## Páginas y navegación
 
 - La marca `NICO MELO` de la cabecera (y del menú móvil) enlaza siempre a `index.html`.
-- El menú superior y el menú móvil tienen exactamente cinco entradas: `SHOWREEL` → `showreel.html`, `NARRATIVA`/`NARRATIVE` → `narrativa.html`, `MÚSICA`/`MUSIQUE` → `musica.html`, `PUBLICIDAD`/`PUBLICITÉ` → `branded-content.html` y `CONTACTO`/`CONTACT` → `contacto.html`. La página actual se marca con `aria-current="page"`.
+- El menú superior y el menú móvil tienen exactamente cinco entradas: `SHOWREEL` → `showreel.html`, `NARRATIVA`/`NARRATIVE` → `narrativa.html`, `MÚSICA`/`MUSIQUE`/`MUSIC` → `musica.html`, `PUBLICIDAD`/`PUBLICITÉ`/`ADVERTISING` → `branded-content.html` y `CONTACTO`/`CONTACT` → `contacto.html`. La página actual se marca con `aria-current="page"`.
 - El botón `SCROLL` del hero baja a la sección `#seleccion` del home mediante JavaScript. Se conservan los anclajes heredados `#proyectos` y `#trabajos` dentro de esa sección para enlaces antiguos.
-- El home contiene: hero con showreel, selección de tres piezas, CTA `HABLEMOS / RODEMOS` (FR `PARLONS / TOURNONS`) y footer. No muestra créditos.
+- El home contiene: hero con showreel, selección de tres piezas, CTA `HABLEMOS / RODEMOS` (FR `PARLONS / TOURNONS`, EN `LET'S TALK / LET'S SHOOT`) y footer. No muestra créditos.
 - La selección del home enlaza a `showreel.html`, `infama-short-film.html` y `miniver-noche-abismal.html`.
 - `proyectos.html` y `sobre-mi.html` existen solo como redirecciones legacy para que los enlaces antiguos no den error. No aparecen en el menú.
 
@@ -125,8 +125,8 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - **Noche no te vayas**: categoría **Narrativa / Cortometraje**, vídeo MP4 directo desde Cloudflare R2 y galería de 19 stills; sin créditos inventados.
 - **Scarlette Bonnie**: categoría **Publicidad**, vídeo MP4 directo desde Cloudflare R2; crédito base «Director de fotografía: Nicolás Melo» y espacio comentado para más créditos.
 - **Dani Novoa — Fashion Film**: categoría **Fashion Film / Publicidad**, vídeo MP4 directo desde Cloudflare R2; descripción propia de la ficha y créditos de modelo, producción y dirección de fotografía, con el bloque preparado para más nombres.
-- **Patanel Publi**: categoría **Publicidad**, cliente **Cerveza Patanel**, vídeo MP4 directo desde Cloudflare R2; créditos completos con roles traducidos ES/FR.
-- Los créditos están en `.music-credits__grid` (dos columnas en escritorio, una en móvil) y `.music-credits__notes`. Los rótulos de función y las notas se traducen en ES/FR con claves `credit.*`; los nombres propios, cargos de marca y títulos de obra se mantienen.
+- **Patanel Publi**: categoría **Publicidad**, cliente **Cerveza Patanel**, vídeo MP4 directo desde Cloudflare R2; créditos completos con roles traducidos ES/FR/EN.
+- Los créditos están en `.music-credits__grid` (dos columnas en escritorio, una en móvil) y `.music-credits__notes`. Los rótulos de función y las notas se traducen en ES/FR/EN con claves `credit.*`; los nombres propios, cargos de marca y títulos de obra se mantienen.
 - Los enlaces de vuelta de Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía y Noche no te vayas apuntan a `narrativa.html`; los de Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride, a `musica.html`, y los de Scarlette Bonnie, Dani Novoa — Fashion Film y Patanel Publi, a `branded-content.html`.
 - Los títulos visibles de proyecto y de modal no usan guiones bajos. Los identificadores originales de YouTube y el handle de Script de La Silla se conservan tal cual.
 
@@ -141,9 +141,11 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 
 ## Editar textos y traducciones
 
-Los textos visibles llevan `data-i18n="clave"` (o `data-i18n-aria-label` / `data-i18n-alt`) y las traducciones están en el objeto `I18N` de `assets/app.js`, con las claves `es` y `fr`. Para cambiar un texto, edita las dos versiones; para añadir uno nuevo, añade el atributo en el HTML y la clave en ambos idiomas. El título, la meta description, Open Graph, el `locale`, las Twitter Cards y el `lang` del documento se actualizan al cambiar de idioma según `data-page` (`home`, `showreel`, `narrativa`, `music`, `branded`, `patanel`, `contact`, `miniver`, `rodricc`, `estanoche`, `brooksneria`, `infama`, `expiacion`, `rececho`, `haerentia`, `lacita`, `lasillavacia`, `nochentevayas`, `scarlette` o `daninovoa`) en el `<html>`.
+Los textos visibles llevan `data-i18n="clave"` (o `data-i18n-aria-label` / `data-i18n-alt`) y las traducciones están en el objeto `I18N` de `assets/app.js`, con las claves `es`, `fr` y `en`. Para cambiar un texto, edita las tres versiones; para añadir uno nuevo, añade el atributo en el HTML y la clave en los tres idiomas. El título, la meta description, Open Graph, el `locale`, las Twitter Cards y el `lang` del documento se actualizan al cambiar de idioma según `data-page` (`home`, `showreel`, `narrativa`, `music`, `branded`, `patanel`, `contact`, `miniver`, `rodricc`, `estanoche`, `brooksneria`, `infama`, `expiacion`, `rececho`, `haerentia`, `lacita`, `lasillavacia`, `nochentevayas`, `scarlette` o `daninovoa`) en el `<html>`.
 
-El idioma inicial es `fr` si el navegador lo pide o si es la última elección guardada; en cualquier otro caso es `es`. Las etiquetas `ES` / `FR` de la cabecera (y del menú móvil) permiten cambiarlo.
+El idioma inicial es `fr` o `en` si el navegador lo pide o si es la última elección guardada; en cualquier otro caso es `es`. Las etiquetas `ES` / `FR` / `EN` de la cabecera (y del menú móvil) permiten cambiarlo.
+
+El selector ES/FR/EN es en cliente: hay una sola URL por página. El inglés usa el locale `en_US`. Si en el futuro se quiere SEO multilingüe real, habría que crear versiones estáticas `/fr/` y `/en/` con `hreflang`.
 
 ## Accesibilidad y movimiento reducido
 
