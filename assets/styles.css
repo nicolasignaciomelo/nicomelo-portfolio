@@ -992,6 +992,32 @@ button { color: inherit; font: inherit; }
   background: currentColor;
   opacity: .3;
 }
+.home-cta--internal {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+.home-cta--internal .contact__cta {
+  transition: opacity .35s ease;
+}
+.home-cta--internal .contact__cta-title {
+  font-size: clamp(1.45rem, 7.2vw, 5.75rem);
+  line-height: .95;
+  text-wrap: balance;
+}
+.home-cta--internal .contact__cta:hover {
+  background: transparent;
+  color: var(--fg);
+  opacity: .72;
+}
+.home-cta--internal .contact__cta:focus-visible {
+  background: transparent;
+  color: var(--fg);
+  outline: 1px solid var(--fg);
+  outline-offset: 4px;
+}
+.home-cta--internal .contact__cta:hover .contact__cta-line,
+.home-cta--internal .contact__cta:focus-visible .contact__cta-line {
+  opacity: .65;
+}
 
 /* Instagram en la Home */
 .instagram-section {
