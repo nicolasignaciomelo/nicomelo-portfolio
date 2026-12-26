@@ -1,6 +1,6 @@
 # nicomelo.com — Nicolás Melo · Director de Fotografía
 
-Portafolio estático multipágina de Nicolás Melo, director de fotografía. Home cinematográfica minimalista en blanco y negro con reel en bucle, una selección de tres piezas destacadas, CTA y footer; Showreel, Narrativa, Música, Publicidad y Contacto tienen páginas propias. Contacto integra además el perfil y el CV. Incluye fichas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Richard Gere — ONU-Hábitat, Savida, Melo's — Micro documental, Scarlette Bonnie, Dani Novoa — Fashion Film y Patanel Publi.
+Portafolio estático multipágina de Nicolás Melo, director de fotografía. Home cinematográfica minimalista en blanco y negro con reel en bucle, una selección de tres piezas destacadas, CTA y footer; Showreel, Narrativa, Música, Publicidad y Contacto tienen páginas propias. Contacto integra además el perfil y el CV. Incluye fichas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Richard Gere — ONU-Hábitat, Savida, Melo's — Micro documental, Scarlette Bonnie, Dani Novoa — Fashion Film y Cerveza Patanel.
 
 - Sin build ni dependencias de npm: el CSS, el JS, la fuente, los posters y el loop viven en `assets/`. La API de IFrame de YouTube solo se carga al pulsar play en las fichas que siguen usando YouTube.
 - Todos los pósters de proyecto y del showreel están centralizados en `assets/posters/` y se referencian con rutas relativas.
@@ -8,7 +8,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 - Navegación multipágina real: `index.html`, `showreel.html`, `narrativa.html`, `musica.html`, `branded-content.html`, `contacto.html` y las fichas de cada proyecto. Las antiguas URLs `proyectos.html` y `sobre-mi.html` redirigen para no romper enlaces.
 - Hero `100vh` en el home con loop local seguro del showreel, botón de pausa/reanudar y botón `SCROLL` (sin monograma).
 - El reel completo se reproduce en `showreel.html` con un `<video>` nativo desde Cloudflare R2.
-- Las fichas de Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Richard Gere — ONU-Hábitat, Savida, Melo's — Micro documental, Scarlette Bonnie, Dani Novoa — Fashion Film y Patanel Publi concentran el vídeo y los créditos; las tarjetas y el home solo enlazan a ellas.
+- Las fichas de Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Richard Gere — ONU-Hábitat, Savida, Melo's — Micro documental, Scarlette Bonnie, Dani Novoa — Fashion Film y Cerveza Patanel concentran el vídeo y los créditos; las tarjetas y el home solo enlazan a ellas.
 - Reproductor cinematográfico compartido para las fichas de YouTube: modal oscuro, controles propios, sin chrome ni recomendaciones de YouTube.
 - Home con una selección fija de tres piezas (Showreel 2026, Infama y Míniver), con imágenes seguras y sin créditos.
 - Contacto con email y copiar al portapapeles, teléfono, Instagram y LinkedIn, e incluye el perfil de «Sobre mí» y la descarga del CV.
@@ -22,7 +22,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `showreel.html` | Página del showreel: `<video>` nativo del reel completo desde Cloudflare R2, con el póster actual. |
 | `narrativa.html` | Categoría Narrativa: tarjetas de Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía y Noche no te vayas enlazadas a sus fichas. |
 | `musica.html` | Categoría Música: tarjetas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride enlazadas a sus fichas. |
-| `branded-content.html` | Categoría Publicidad: bloques Comerciales (Patanel Publi), Moda (Scarlette Bonnie y Dani Novoa — Fashion Film) y Branded Content (Richard Gere — ONU-Hábitat, Savida y Melo's — Micro documental). |
+| `branded-content.html` | Categoría Publicidad: bloques Comerciales (Cerveza Patanel), Moda (Scarlette Bonnie y Dani Novoa — Fashion Film) y Branded Content (Richard Gere — ONU-Hábitat, Savida y Melo's — Micro documental). |
 | `publi.html` | Redirección legacy a `branded-content.html` para no romper enlaces antiguos. |
 | `contacto.html` | Datos de contacto, perfil de «Sobre mí», descarga del CV y copiado del email. |
 | `miniver-noche-abismal.html` | Ficha del videoclip: iframe estándar de YouTube y créditos completos de Míniver — Noche Abismal. |
@@ -38,7 +38,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `noche-no-te-vayas.html` | Ficha del cortometraje Noche no te vayas: vídeo nativo, galería de 19 stills y créditos pendientes. |
 | `scarlette-bonnie.html` | Ficha del fashion film Scarlette Bonnie: reproductor y créditos base. |
 | `dani-novoa-fashion-film.html` | Ficha del fashion film de Dani Novoa: reproductor, descripción y créditos. |
-| `patanel-publi.html` | Ficha de Patanel Publi: vídeo nativo desde Cloudflare R2, cliente y créditos ES/FR/EN. |
+| `patanel-publi.html` | Ficha de Cerveza Patanel: vídeo nativo desde Cloudflare R2 y créditos ES/FR/EN. |
 | `richard-gere-onu-habitat.html` | Ficha de Richard Gere — ONU-Hábitat: modal con vídeo nativo desde R2, descripción y crédito base de fotografía. |
 | `savida.html` | Ficha de Savida: modal con vídeo vertical nativo desde R2, descripción y crédito base de fotografía. |
 | `melos-micro-documental.html` | Ficha de Melo's — Micro documental: modal con vídeo nativo desde R2, descripción y crédito base de fotografía. |
@@ -65,7 +65,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `assets/posters/la-silla-vacia.jpg` | Póster 16:9 de «La Silla Vacía», desde el `maxresdefault` de YouTube. |
 | `assets/posters/scarlette-bonnie.jpg` | Poster 16:9 del fashion film Scarlette Bonnie. |
 | `assets/posters/dani-novoa-fashion-film.jpg` | Poster 16:9 del fashion film de Dani Novoa. |
-| `assets/posters/patanel-publi.jpg` | Póster 16:9 de «Patanel Publi», extraído del vídeo. |
+| `assets/posters/patanel-publi.jpg` | Póster 16:9 de «Cerveza Patanel», extraído del vídeo. |
 | `assets/posters/richard-gere-onu-habitat.jpg` | Póster nativo 1280×676 de «Richard Gere — ONU-Hábitat». |
 | `assets/posters/savida.jpg` | Póster vertical 1080×1920 de «Savida». |
 | `assets/posters/melos-micro-documental.jpg` | Póster nativo 1280×824 de «Melo's — Micro documental». |
@@ -101,7 +101,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - Si cambias de reel, actualiza en `showreel.html` el `source` de `REEL_2026_WEB.mp4` y el póster, además de `assets/showreel-loop.mp4` y `assets/posters/showreel.jpg`.
 - En las fichas con modal de YouTube, el reproductor usa la YouTube IFrame API con `controls=0`, `modestbranding=1`, `rel=0`, `iv_load_policy=3` y controles propios (play/pausa, progreso, tiempo, silencio y pantalla completa). El iframe no se carga hasta el primer play. Al pausar se muestra un poster propio que tapa la interfaz de YouTube; al terminar se tapa la pantalla final con una capa de repetición. Al cerrar el modal se destruye el player.
 - En los reproductores de YouTube, el iframe va dentro de `.yt-clip`, sobredimensionado con escala uniforme 16:9 para recortar la barra superior de título/canal; en pantallas de hasta 1000 px el recorte superior se amplía. El overlay inferior oculta el logo de YouTube. El iframe y el overlay llevan `pointer-events: none`; los controles propios quedan por encima con `z-index` superior.
-- **Showreel**, **A Rececho**, **Haerentia**, **La Cita**, **La Silla Vacía**, **Scarlette Bonnie**, **Dani Novoa — Fashion Film**, **Noche no te vayas** y **Patanel Publi** no usan YouTube ni modal: reproducen directamente MP4 desde Cloudflare R2 con `<video controls preload="metadata" playsinline poster="...">`, manteniendo el póster actual; el vídeo se muestra a su proporción nativa y sin overlays de recorte. Noche no te vayas tiene además una galería de 19 stills de R2 con `loading="lazy"`.
+- **Showreel**, **A Rececho**, **Haerentia**, **La Cita**, **La Silla Vacía**, **Scarlette Bonnie**, **Dani Novoa — Fashion Film**, **Noche no te vayas** y **Cerveza Patanel** no usan YouTube ni modal: reproducen directamente MP4 desde Cloudflare R2 con `<video controls preload="metadata" playsinline poster="...">`, manteniendo el póster actual; el vídeo se muestra a su proporción nativa y sin overlays de recorte. Noche no te vayas tiene además una galería de 19 stills de R2 con `loading="lazy"`.
 - **Infama**, **Expiación**, **Esta noche — Carolina Donati**, **Richard Gere — ONU-Hábitat**, **Savida** y **Melo's — Micro documental** conservan el modal compartido, pero reproducen un `<video>` nativo desde Cloudflare R2 con controles propios, sonido activo al pulsar play y sin recortes, sombras ni degradados sobre el vídeo. Savida es vertical y limita su altura en el modal.
 - **No es la vida que esperabas — Rodricc** y **Míniver — Noche Abismal** incrustan un iframe estándar de YouTube (`youtube-nocookie.com`) visible directamente en la ficha, sin fachada, modal, recortes ni controles personalizados.
 
@@ -109,7 +109,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 
 - **Narrativa**: `narrativa.html` muestra siete tarjetas (Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía y Noche no te vayas) y enlaza a sus fichas. Para añadir otra pieza, crea su ficha con el bloque `.music-project`, añade una tarjeta en `narrativa.html` y, si corresponde, en la selección del home.
 - **Música**: `musica.html` muestra las tarjetas de **Míniver — Noche Abismal** (iframe estándar de YouTube `L_secAidxks`), **No es la vida que esperabas — Rodricc** (iframe estándar de YouTube `Ary0HLS8rUU`), **Esta noche — Carolina Donati** (vídeo nativo desde Cloudflare R2) y **Brooks Neria — Telluride** (vídeo `MPV-2tJxoJ4`), y enlaza a sus fichas.
-- **Publicidad**: `branded-content.html` organiza tres bloques: **Comerciales** (Patanel Publi), **Moda** (Scarlette Bonnie y Dani Novoa — Fashion Film) y **Branded Content** (Richard Gere — ONU-Hábitat, Savida y Melo's — Micro documental). El HTML incluye comentarios de estructura para añadir tarjetas en cada bloque sin tocar el resto.
+- **Publicidad**: `branded-content.html` organiza tres bloques: **Comerciales** (Cerveza Patanel), **Moda** (Scarlette Bonnie y Dani Novoa — Fashion Film) y **Branded Content** (Richard Gere — ONU-Hábitat, Savida y Melo's — Micro documental). El HTML incluye comentarios de estructura para añadir tarjetas en cada bloque sin tocar el resto.
 - **Selección del home**: tres tarjetas fijas (Showreel 2026, Infama y Míniver — Noche Abismal) con imágenes seguras/profesionales y sin créditos. Si se cambia la selección, mantén tres piezas y evita placeholders genéricos.
 - **Tarjetas de proyecto**: todas usan la misma proporción 16:9, `height: 100%` dentro de una cuadrícula con `align-items: stretch` y captions ancladas abajo a la izquierda. Las imágenes usan `object-fit: cover`. Los pósters nuevos de Branded Content conservan la proporción nativa del vídeo para el modal (Savida es vertical) y las tarjetas los recortan a 16:9.
 - Las antiguas tarjetas placeholder y el bloque de «Últimos trabajos» se retiraron. Los SVG `assets/projects/w1.svg`…`w6.svg` quedan como assets legacy sin referencia.
@@ -131,12 +131,12 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - **Noche no te vayas**: categoría **Narrativa / Cortometraje**, vídeo MP4 directo desde Cloudflare R2 y galería de 19 stills; sin créditos inventados.
 - **Scarlette Bonnie**: categoría **Publicidad**, vídeo MP4 directo desde Cloudflare R2; crédito base «Director de fotografía: Nicolás Melo» y espacio comentado para más créditos.
 - **Dani Novoa — Fashion Film**: categoría **Fashion Film / Publicidad**, vídeo MP4 directo desde Cloudflare R2; descripción propia de la ficha y créditos de modelo, producción y dirección de fotografía, con el bloque preparado para más nombres.
-- **Patanel Publi**: categoría **Publicidad**, cliente **Cerveza Patanel**, vídeo MP4 directo desde Cloudflare R2; créditos completos con roles traducidos ES/FR/EN.
+- **Cerveza Patanel**: categoría **Publicidad**, vídeo MP4 directo desde Cloudflare R2; créditos completos con roles traducidos ES/FR/EN.
 - **Richard Gere — ONU-Hábitat**: categoría **Branded Content / Publicidad**, modal nativo con vídeo desde R2 y crédito base «Director de fotografía: Nicolás Melo»; incluye `VideoObject` JSON-LD con `contentUrl` de R2.
 - **Savida**: categoría **Branded Content / Publicidad**, modal nativo con vídeo vertical desde R2 y crédito base «Director de fotografía: Nicolás Melo»; incluye `VideoObject` JSON-LD con `contentUrl` de R2.
 - **Melo's — Micro documental**: categoría **Branded Content / Publicidad**, modal nativo con vídeo desde R2 y crédito base «Director de fotografía: Nicolás Melo»; incluye `VideoObject` JSON-LD con `contentUrl` de R2.
 - Los créditos están en `.music-credits__grid` (dos columnas en escritorio, una en móvil) y `.music-credits__notes`. Los rótulos de función y las notas se traducen en ES/FR/EN con claves `credit.*`; los nombres propios, cargos de marca y títulos de obra se mantienen.
-- Los enlaces de vuelta de Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía y Noche no te vayas apuntan a `narrativa.html`; los de Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride, a `musica.html`, y los de Richard Gere — ONU-Hábitat, Savida, Melo's — Micro documental, Scarlette Bonnie, Dani Novoa — Fashion Film y Patanel Publi, a `branded-content.html`.
+- Los enlaces de vuelta de Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía y Noche no te vayas apuntan a `narrativa.html`; los de Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride, a `musica.html`, y los de Richard Gere — ONU-Hábitat, Savida, Melo's — Micro documental, Scarlette Bonnie, Dani Novoa — Fashion Film y Cerveza Patanel, a `branded-content.html`.
 - Los títulos visibles de proyecto y de modal no usan guiones bajos. Los identificadores originales de YouTube y el handle de Script de La Silla se conservan tal cual.
 
 ## Contacto y contenido provisional
@@ -161,7 +161,7 @@ El selector ES/FR/EN es en cliente: hay una sola URL por página. El inglés usa
 - `prefers-reduced-motion`: no se inicia el vídeo (queda el poster), se desactivan animaciones y scroll suave.
 - El modal reproductor (donde existe) y el menú móvil atrapan el foco, se cierran con Escape y devuelven el foco al elemento que los abrió.
 - Cada página tiene un único `h1`; la navegación marca la página activa con `aria-current="page"`.
-- En las fichas con modal de YouTube, los controles son botones nativos con `aria-label` traducidos, la barra de progreso es un `input[type=range]` y el iframe queda fuera del recorrido de teclado; el enlace de play abre YouTube si no hay JavaScript. Showreel, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Patanel Publi y las dos fichas de Publicidad usan los controles nativos de `<video>`. Las nuevas fichas de Branded Content usan el modal nativo con controles propios.
+- En las fichas con modal de YouTube, los controles son botones nativos con `aria-label` traducidos, la barra de progreso es un `input[type=range]` y el iframe queda fuera del recorrido de teclado; el enlace de play abre YouTube si no hay JavaScript. Showreel, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Cerveza Patanel y las dos fichas de Publicidad usan los controles nativos de `<video>`. Las nuevas fichas de Branded Content usan el modal nativo con controles propios.
 - Enlace «Saltar al contenido», `aria-label` en navegación, selector de idioma, botón de menú, modal y botón de copiar; foco visible; imágenes decorativas con `alt=""`; las tarjetas de proyecto muestran su título/categoría al recibir foco o en dispositivos sin hover.
 
 ## Probar en local

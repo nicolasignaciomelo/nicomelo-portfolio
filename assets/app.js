@@ -11,8 +11,8 @@
       "meta.narrativa.desc": "Cortometrajes y piezas de narrativa de Nicolás Melo, director de fotografía.",
       "meta.branded.title": "Publicidad — Nicolás Melo",
       "meta.branded.desc": "Comerciales, moda y contenidos de marca de Nicolás Melo, director de fotografía.",
-      "meta.patanel.title": "Patanel Publi — Nicolás Melo",
-      "meta.patanel.desc": "Patanel Publi, pieza publicitaria para Cerveza Patanel con dirección de fotografía de Nicolás Melo.",
+      "meta.patanel.title": "Cerveza Patanel — Nicolás Melo",
+      "meta.patanel.desc": "Cerveza Patanel, pieza publicitaria sobre una cerveza artesanal madrileña con dirección de fotografía de Nicolás Melo.",
       "meta.music.title": "Música — Nicolás Melo",
       "meta.music.desc": "Videoclips y proyectos musicales de Nicolás Melo, director de fotografía.",
       "meta.contact.title": "Contacto — Nicolás Melo",
@@ -301,6 +301,7 @@
       "project.richardGereDescription": "Entrevista para una pieza protagonizada por Richard Gere, desarrollada dentro de una campaña internacional de ONU-Hábitat sobre vivienda y ciudades sostenibles.",
       "project.savidaDescription": "Piezas audiovisuales para redes sociales centradas en la identidad del local, sus productos y la atmósfera de la marca.",
       "project.melosDescription": "Un retrato visual de un espacio con historia propia. Pieza documental que se sumerge en la atmósfera del local, sus protagonistas y el carácter que define la marca.",
+      "project.patanelDescription": "Cerveza artesanal nacida en Madrid. Una pieza publicitaria que retrata el carácter cercano y la energía de una marca local, construida alrededor de sus protagonistas y de los momentos compartidos en el barrio.",
     },
     fr: {
       "meta.home.title": "Nicolás Melo — Directeur de la photographie",
@@ -311,8 +312,8 @@
       "meta.narrativa.desc": "Courts-métrages et pièces narratives de Nicolás Melo, directeur de la photographie.",
       "meta.branded.title": "Publicité — Nicolás Melo",
       "meta.branded.desc": "Spots, mode et contenus de marque de Nicolás Melo, directeur de la photographie.",
-      "meta.patanel.title": "Patanel Publi — Nicolás Melo",
-      "meta.patanel.desc": "Patanel Publi, publicité pour Cerveza Patanel, avec Nicolás Melo à la direction de la photographie.",
+      "meta.patanel.title": "Cerveza Patanel — Nicolás Melo",
+      "meta.patanel.desc": "Cerveza Patanel, pièce publicitaire sur une bière artisanale madrilène, avec Nicolás Melo à la direction de la photographie.",
       "meta.music.title": "Musique — Nicolás Melo",
       "meta.music.desc": "Clips et projets musicaux de Nicolás Melo, directeur de la photographie.",
       "meta.contact.title": "Contact — Nicolás Melo",
@@ -601,6 +602,7 @@
       "project.richardGereDescription": "Entretien pour une pièce avec Richard Gere, réalisée dans le cadre d'une campagne internationale d'ONU-Hábitat sur le logement et les villes durables.",
       "project.savidaDescription": "Pièces audiovisuelles pour les réseaux sociaux centrées sur l'identité du lieu, ses produits et l'atmosphère de la marque.",
       "project.melosDescription": "Un portrait visuel d'un lieu chargé d'histoire. Une pièce documentaire qui plonge dans l'atmosphère du lieu, ses protagonistes et le caractère qui définit la marque.",
+      "project.patanelDescription": "Bière artisanale née à Madrid. Une pièce publicitaire qui dresse le portrait du caractère proche et de l'énergie d'une marque locale, construite autour de ses protagonistes et des moments partagés dans le quartier.",
     },
     en: {
       "meta.home.title": "Nicolás Melo — Director of Photography",
@@ -611,8 +613,8 @@
       "meta.narrativa.desc": "Short films and narrative pieces by Nicolás Melo, director of photography.",
       "meta.branded.title": "Advertising — Nicolás Melo",
       "meta.branded.desc": "Commercials, fashion and branded content by Nicolás Melo, director of photography.",
-      "meta.patanel.title": "Patanel Publi — Nicolás Melo",
-      "meta.patanel.desc": "Patanel Publi, an advertising piece for Cerveza Patanel with cinematography by Nicolás Melo.",
+      "meta.patanel.title": "Cerveza Patanel — Nicolás Melo",
+      "meta.patanel.desc": "Cerveza Patanel, an advertising piece about a Madrid craft beer, with cinematography by Nicolás Melo.",
       "meta.music.title": "Music — Nicolás Melo",
       "meta.music.desc": "Music videos and music projects by Nicolás Melo, director of photography.",
       "meta.contact.title": "Contact — Nicolás Melo",
@@ -901,6 +903,7 @@
       "project.richardGereDescription": "Interview for a piece featuring Richard Gere, produced as part of an international ONU-Hábitat campaign on housing and sustainable cities.",
       "project.savidaDescription": "Audiovisual pieces for social media focused on the venue's identity, its products and the brand's atmosphere.",
       "project.melosDescription": "A visual portrait of a place with a history of its own. A documentary piece that immerses itself in the atmosphere of the venue, its protagonists and the character that defines the brand.",
+      "project.patanelDescription": "Craft beer born in Madrid. An advertising piece that portrays the approachable character and energy of a local brand, built around its protagonists and the moments shared in the neighborhood.",
     }
   };
 
