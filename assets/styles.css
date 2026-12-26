@@ -1421,6 +1421,29 @@ button { color: inherit; font: inherit; }
   background: #000;
   object-fit: contain;
 }
+
+.video-player--savida .video-player__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.video-player--savida .video-player__native {
+  width: auto;
+  max-width: 100%;
+  max-height: min(68vh, 720px);
+}
+.video-player--savida:fullscreen .video-player__native {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+}
+.video-player--savida:-webkit-full-screen .video-player__native {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+}
 .video-player--native .video-player__controls {
   position: static;
   padding: .65rem clamp(.55rem, 1.6vw, 1.1rem) .35rem;
