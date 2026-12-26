@@ -22,7 +22,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `showreel.html` | Página del showreel: `<video>` nativo del reel completo desde Cloudflare R2, con el póster actual. |
 | `narrativa.html` | Categoría Narrativa: tarjetas de Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía y Noche no te vayas enlazadas a sus fichas. |
 | `musica.html` | Categoría Música: tarjetas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride enlazadas a sus fichas. |
-| `branded-content.html` | Categoría Publicidad: tarjetas de Scarlette Bonnie, Dani Novoa — Fashion Film y Patanel Publi enlazadas a sus fichas. |
+| `branded-content.html` | Categoría Publicidad: bloques Comerciales (Patanel Publi), Moda (Scarlette Bonnie y Dani Novoa — Fashion Film) y Branded Content (próximamente). |
 | `publi.html` | Redirección legacy a `branded-content.html` para no romper enlaces antiguos. |
 | `contacto.html` | Datos de contacto, perfil de «Sobre mí», descarga del CV y copiado del email. |
 | `miniver-noche-abismal.html` | Ficha del videoclip: iframe estándar de YouTube y créditos completos de Míniver — Noche Abismal. |
@@ -103,7 +103,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 
 - **Narrativa**: `narrativa.html` muestra siete tarjetas (Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía y Noche no te vayas) y enlaza a sus fichas. Para añadir otra pieza, crea su ficha con el bloque `.music-project`, añade una tarjeta en `narrativa.html` y, si corresponde, en la selección del home.
 - **Música**: `musica.html` muestra las tarjetas de **Míniver — Noche Abismal** (iframe estándar de YouTube `L_secAidxks`), **No es la vida que esperabas — Rodricc** (iframe estándar de YouTube `Ary0HLS8rUU`), **Esta noche — Carolina Donati** (vídeo nativo desde Cloudflare R2) y **Brooks Neria — Telluride** (vídeo `MPV-2tJxoJ4`), y enlaza a sus fichas.
-- **Publicidad**: `branded-content.html` muestra las tarjetas de **Scarlette Bonnie**, **Dani Novoa — Fashion Film** y **Patanel Publi**, con reproducción directa desde Cloudflare R2, y enlaza a sus fichas. El HTML incluye un comentario de estructura para añadir más piezas.
+- **Publicidad**: `branded-content.html` organiza tres bloques: **Comerciales** (Patanel Publi), **Moda** (Scarlette Bonnie y Dani Novoa — Fashion Film) y **Branded Content** (estado vacío «Próximamente»). El HTML incluye comentarios de estructura para añadir tarjetas en cada bloque sin tocar el resto.
 - **Selección del home**: tres tarjetas fijas (Showreel 2026, Infama y Míniver — Noche Abismal) con imágenes seguras/profesionales y sin créditos. Si se cambia la selección, mantén tres piezas y evita placeholders genéricos.
 - **Tarjetas de proyecto**: todas usan la misma proporción 16:9, `height: 100%` dentro de una cuadrícula con `align-items: stretch` y captions ancladas abajo a la izquierda. Las imágenes y vídeos usan `object-fit: cover`; los pósters de proyecto están normalizados a 16:9 sin bandas negras integradas.
 - Las antiguas tarjetas placeholder y el bloque de «Últimos trabajos» se retiraron. Los SVG `assets/projects/w1.svg`…`w6.svg` quedan como assets legacy sin referencia.

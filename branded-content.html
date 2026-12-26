@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Publicidad — Nicolás Melo</title>
-  <meta name="description" content="Proyectos de publicidad y contenido de marca de Nicolás Melo, director de fotografía.">
+  <meta name="description" content="Comerciales, moda y contenidos de marca de Nicolás Melo, director de fotografía.">
   <meta name="author" content="Nicolás Melo">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#050505">
@@ -12,14 +12,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="nicomelo.com">
   <meta property="og:title" content="Publicidad — Nicolás Melo">
-  <meta property="og:description" content="Proyectos de publicidad y contenido de marca de Nicolás Melo, director de fotografía.">
+  <meta property="og:description" content="Comerciales, moda y contenidos de marca de Nicolás Melo, director de fotografía.">
   <meta property="og:url" content="https://nicomelo.com/branded-content.html">
   <meta property="og:locale" content="es_ES">
   <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Publicidad — Nicolás Melo">
-  <meta name="twitter:description" content="Proyectos de publicidad y contenido de marca de Nicolás Melo, director de fotografía.">
+  <meta name="twitter:description" content="Comerciales, moda y contenidos de marca de Nicolás Melo, director de fotografía.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%23050505'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='27'%20fill='none'%20stroke='%23f5f5f2'%20stroke-width='1.5'/%3E%3Ctext%20x='32'%20y='39'%20font-family='Helvetica,Arial,sans-serif'%20font-size='20'%20letter-spacing='2'%20fill='%23f5f5f2'%20text-anchor='middle'%3ENM%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css">
@@ -102,10 +102,35 @@
         <header class="page-head">
           <p class="eyebrow" data-i18n="projectsPage.eyebrow">PROYECTOS</p>
           <h1 class="section-title" id="branded-title" data-i18n="nav.branded">PUBLICIDAD</h1>
-          <p class="page-desc" data-i18n="branded.description">Proyectos de publicidad y contenido de marca.</p>
+          <p class="page-desc" data-i18n="branded.description">Comerciales, moda y contenido de marca.</p>
         </header>
 
-        <div class="project-grid project-grid--cards">
+        <section class="advertising-group" id="comerciales" aria-labelledby="comerciales-title">
+          <header class="advertising-group__head">
+            <h2 class="advertising-group__title" id="comerciales-title" data-i18n="advertising.commercials">Comerciales</h2>
+            <p class="advertising-group__desc" data-i18n="advertising.commercialsDesc">Spots y piezas de marca.</p>
+          </header>
+          <div class="project-grid project-grid--cards">
+          <a class="project-card project-card--selection" href="patanel-publi.html">
+            <img class="project-card__img" src="assets/posters/patanel-publi.jpg" alt="" width="1280" height="720" decoding="async">
+            <span class="project-card__shade" aria-hidden="true"></span>
+            <span class="project-card__caption">
+              <span class="project-card__category" data-i18n="cat.branded">Publicidad</span>
+              <span class="project-card__title">Patanel Publi</span>
+              <span class="project-card__subtitle">Cerveza Patanel</span>
+              <span class="project-card__cta" data-i18n="project.viewFicha">VER FICHA COMPLETA</span>
+            </span>
+          </a>
+          </div>
+          <!-- Comerciales: duplica una tarjeta .project-card dentro de .project-grid--cards y enlaza su ficha. -->
+        </section>
+
+        <section class="advertising-group" id="moda" aria-labelledby="moda-title">
+          <header class="advertising-group__head">
+            <h2 class="advertising-group__title" id="moda-title" data-i18n="advertising.fashion">Moda</h2>
+            <p class="advertising-group__desc" data-i18n="advertising.fashionDesc">Fashion films y campañas.</p>
+          </header>
+          <div class="project-grid project-grid--cards">
           <a class="project-card project-card--selection" href="scarlette-bonnie.html">
             <img class="project-card__img" src="assets/posters/scarlette-bonnie.jpg" alt="" width="1280" height="720" decoding="async">
             <span class="project-card__shade" aria-hidden="true"></span>
@@ -125,18 +150,21 @@
               <span class="project-card__cta" data-i18n="project.viewFicha">VER FICHA COMPLETA</span>
             </span>
           </a>
-          <a class="project-card project-card--selection" href="patanel-publi.html">
-            <img class="project-card__img" src="assets/posters/patanel-publi.jpg" alt="" width="1280" height="720" decoding="async">
-            <span class="project-card__shade" aria-hidden="true"></span>
-            <span class="project-card__caption">
-              <span class="project-card__category" data-i18n="cat.branded">Publicidad</span>
-              <span class="project-card__title">Patanel Publi</span>
-              <span class="project-card__subtitle">Cerveza Patanel</span>
-              <span class="project-card__cta" data-i18n="project.viewFicha">VER FICHA COMPLETA</span>
-            </span>
-          </a>
-        </div>
-        <!-- Estructura preparada: para añadir una pieza, duplica esta tarjeta, enlázala a su ficha y añade el poster correspondiente. -->
+          </div>
+          <!-- Moda: añade aquí nuevas tarjetas .project-card dentro de .project-grid--cards. -->
+        </section>
+
+        <section class="advertising-group" id="branded-content" aria-labelledby="branded-content-title">
+          <header class="advertising-group__head">
+            <h2 class="advertising-group__title" id="branded-content-title" data-i18n="advertising.branded">Branded Content</h2>
+            <p class="advertising-group__desc" data-i18n="advertising.brandedDesc">Contenido de marca y piezas para redes.</p>
+          </header>
+          <div class="empty-state">
+            <p class="empty-state__title" data-i18n="branded.emptyTitle">PRÓXIMAMENTE</p>
+            <p class="empty-state__text" data-i18n="branded.emptyText">Selección de proyectos de contenido de marca en preparación.</p>
+          </div>
+          <!-- Branded Content: sustituye .empty-state por .project-grid.project-grid--cards y añade las tarjetas .project-card. -->
+        </section>
       </div>
     </section>
   </main>
