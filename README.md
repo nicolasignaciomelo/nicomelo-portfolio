@@ -25,7 +25,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `branded-content.html` | Categoría Branded Content: tarjetas de Scarlette Bonnie y Dani Novoa — Fashion Film enlazadas a sus fichas. |
 | `publi.html` | Categoría Publi: tarjeta de Patanel Publi enlazada a su ficha. |
 | `contacto.html` | Datos de contacto, perfil de «Sobre mí», descarga del CV y copiado del email. |
-| `miniver-noche-abismal.html` | Ficha del videoclip: vídeo nativo desde Cloudflare R2 y créditos completos de Míniver — Noche Abismal. |
+| `miniver-noche-abismal.html` | Ficha del videoclip: iframe estándar de YouTube y créditos completos de Míniver — Noche Abismal. |
 | `no-es-la-vida-que-esperabas.html` | Ficha del videoclip de Rodricc: iframe estándar de YouTube y créditos completos. |
 | `esta-noche.html` | Ficha del videoclip de Carolina Donati: reproductor y créditos completos. |
 | `brooks-neria-telluride.html` | Ficha del directo de Brooks Neria: reproductor, descripción y créditos completos. |
@@ -95,14 +95,14 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - Si cambias de reel, actualiza en `showreel.html` el `source` de `REEL_2026_WEB.mp4` y el póster, además de `assets/showreel-loop.mp4` y `assets/posters/showreel.jpg`.
 - En las fichas con modal de YouTube, el reproductor usa la YouTube IFrame API con `controls=0`, `modestbranding=1`, `rel=0`, `iv_load_policy=3` y controles propios (play/pausa, progreso, tiempo, silencio y pantalla completa). El iframe no se carga hasta el primer play. Al pausar se muestra un poster propio que tapa la interfaz de YouTube; al terminar se tapa la pantalla final con una capa de repetición. Al cerrar el modal se destruye el player.
 - En los reproductores de YouTube, el iframe va dentro de `.yt-clip`, sobredimensionado con escala uniforme 16:9 para recortar la barra superior de título/canal; en pantallas de hasta 1000 px el recorte superior se amplía. El overlay inferior oculta el logo de YouTube. El iframe y el overlay llevan `pointer-events: none`; los controles propios quedan por encima con `z-index` superior.
-- **Showreel**, **Míniver — Noche Abismal**, **A Rececho**, **Haerentia**, **La Cita**, **La Silla Vacía**, **Scarlette Bonnie**, **Dani Novoa — Fashion Film**, **Noche no te vayas** y **Patanel Publi** no usan YouTube ni modal: reproducen directamente MP4 desde Cloudflare R2 con `<video controls preload="metadata" playsinline poster="...">`, manteniendo el póster actual; el vídeo se muestra a su proporción nativa y sin overlays de recorte. Noche no te vayas tiene además una galería de 19 stills de R2 con `loading="lazy"`.
+- **Showreel**, **A Rececho**, **Haerentia**, **La Cita**, **La Silla Vacía**, **Scarlette Bonnie**, **Dani Novoa — Fashion Film**, **Noche no te vayas** y **Patanel Publi** no usan YouTube ni modal: reproducen directamente MP4 desde Cloudflare R2 con `<video controls preload="metadata" playsinline poster="...">`, manteniendo el póster actual; el vídeo se muestra a su proporción nativa y sin overlays de recorte. Noche no te vayas tiene además una galería de 19 stills de R2 con `loading="lazy"`.
 - **Infama** y **Expiación** conservan el modal compartido, pero reproducen un `<video>` nativo desde Cloudflare R2 con controles propios, sonido activo al pulsar play y sin recortes, sombras ni degradados sobre el vídeo.
-- **No es la vida que esperabas — Rodricc** incrusta un iframe estándar de YouTube (`youtube-nocookie.com`) visible directamente en la ficha, sin fachada, modal, recortes ni controles personalizados.
+- **No es la vida que esperabas — Rodricc** y **Míniver — Noche Abismal** incrustan un iframe estándar de YouTube (`youtube-nocookie.com`) visible directamente en la ficha, sin fachada, modal, recortes ni controles personalizados.
 
 ## Categorías y proyectos
 
 - **Narrativa**: `narrativa.html` muestra siete tarjetas (Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía y Noche no te vayas) y enlaza a sus fichas. Para añadir otra pieza, crea su ficha con el bloque `.music-project`, añade una tarjeta en `narrativa.html` y, si corresponde, en la selección del home.
-- **Música**: `musica.html` muestra las tarjetas de **Míniver — Noche Abismal** (vídeo nativo desde Cloudflare R2), **No es la vida que esperabas — Rodricc** (vídeo `Ary0HLS8rUU`), **Esta noche — Carolina Donati** (vídeo `jYKociObBmE`) y **Brooks Neria — Telluride** (vídeo `MPV-2tJxoJ4`), y enlaza a sus fichas.
+- **Música**: `musica.html` muestra las tarjetas de **Míniver — Noche Abismal** (iframe estándar de YouTube `L_secAidxks`), **No es la vida que esperabas — Rodricc** (iframe estándar de YouTube `Ary0HLS8rUU`), **Esta noche — Carolina Donati** (vídeo `jYKociObBmE`) y **Brooks Neria — Telluride** (vídeo `MPV-2tJxoJ4`), y enlaza a sus fichas.
 - **Branded Content**: `branded-content.html` muestra las tarjetas de **Scarlette Bonnie** y **Dani Novoa — Fashion Film**, ambas con reproducción directa desde Cloudflare R2, y enlaza a sus fichas. El HTML incluye un comentario de estructura para añadir más piezas.
 - **Publi**: `publi.html` muestra la tarjeta de **Patanel Publi**, con reproducción nativa desde Cloudflare R2, y enlaza a su ficha.
 - **Selección del home**: tres tarjetas fijas (Showreel 2026, Infama y Míniver — Noche Abismal) con imágenes seguras/profesionales y sin créditos. Si se cambia la selección, mantén tres piezas y evita placeholders genéricos.
@@ -113,7 +113,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 ## Fichas y créditos
 
 - Las fichas son `miniver-noche-abismal.html`, `no-es-la-vida-que-esperabas.html`, `esta-noche.html`, `brooks-neria-telluride.html`, `infama-short-film.html`, `expiacion.html`, `a-rececho.html`, `haerentia.html`, `la-cita.html`, `la-silla-vacia.html`, `noche-no-te-vayas.html`, `scarlette-bonnie.html`, `dani-novoa-fashion-film.html` y `patanel-publi.html`. El vídeo y los créditos están **solo** en ellas; el home y las páginas de categoría solo muestran tarjetas que enlazan a las fichas.
-- **Míniver — Noche Abismal**: categoría **Música / Videoclip**, vídeo MP4 directo desde Cloudflare R2; créditos completos con «Director de fotografía: Nicolás Melo».
+- **Míniver — Noche Abismal**: categoría **Música / Videoclip**, iframe estándar de YouTube `L_secAidxks` incrustado directamente; créditos completos con «Director de fotografía: Nicolás Melo».
 - **No es la vida que esperabas — Rodricc**: categoría **Música / Videoclip**, iframe estándar de YouTube `Ary0HLS8rUU` incrustado directamente; créditos completos con «Director de fotografía: Nicolás Melo», departamento de arte, maquillaje/peluquería/FX, protagonistas y figuración.
 - **Esta noche — Carolina Donati**: categoría **Música / Videoclip**, vídeo de YouTube `jYKociObBmE`; créditos completos con «Director de Fotografía (DoP): Nicolás Melo» y «Edición y Etalonaje: Andrei Arrunategui, Nicolás Melo», más nota «© 2025».
 - **Brooks Neria — Telluride**: categoría **Música / Directo**, vídeo de YouTube `MPV-2tJxoJ4`; descripción propia de la ficha, créditos de equipo, grupo de músicos y ubicación Los Pequeños Seres.
@@ -151,7 +151,7 @@ El idioma inicial es `fr` si el navegador lo pide o si es la última elección g
 - `prefers-reduced-motion`: no se inicia el vídeo (queda el poster), se desactivan animaciones y scroll suave.
 - El modal reproductor (donde existe) y el menú móvil atrapan el foco, se cierran con Escape y devuelven el foco al elemento que los abrió.
 - Cada página tiene un único `h1`; la navegación marca la página activa con `aria-current="page"`.
-- En las fichas con modal de YouTube, los controles son botones nativos con `aria-label` traducidos, la barra de progreso es un `input[type=range]` y el iframe queda fuera del recorrido de teclado; el enlace de play abre YouTube si no hay JavaScript. Showreel, Míniver — Noche Abismal, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Patanel Publi y las dos fichas de Branded Content usan los controles nativos de `<video>`.
+- En las fichas con modal de YouTube, los controles son botones nativos con `aria-label` traducidos, la barra de progreso es un `input[type=range]` y el iframe queda fuera del recorrido de teclado; el enlace de play abre YouTube si no hay JavaScript. Showreel, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Patanel Publi y las dos fichas de Branded Content usan los controles nativos de `<video>`.
 - Enlace «Saltar al contenido», `aria-label` en navegación, selector de idioma, botón de menú, modal y botón de copiar; foco visible; imágenes decorativas con `alt=""`; las tarjetas de proyecto muestran su título/categoría al recibir foco o en dispositivos sin hover.
 
 ## Probar en local
