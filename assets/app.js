@@ -1235,13 +1235,23 @@
     var header = document.getElementById("siteHeader");
     if (!header) return;
 
-    function onScroll() {
+    var ticking = false;
+
+    function updateHeader() {
+      ticking = false;
       if (window.pageYOffset > 24) header.classList.add("is-scrolled");
       else header.classList.remove("is-scrolled");
     }
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    function requestHeaderUpdate() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateHeader);
+    }
+
+    window.addEventListener("scroll", requestHeaderUpdate, { passive: true });
+    window.addEventListener("resize", requestHeaderUpdate, { passive: true });
+    updateHeader();
   })();
 
   /* Menú móvil */
