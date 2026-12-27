@@ -1,0 +1,28 @@
+/* Efecto de scroll del hero (solo Home) */
+[data-hs="hero"] { overflow: hidden; overflow: clip; }
+:where([data-hs="hero"], [data-hs="caption"]) { position: relative; }
+
+[data-hs="media"] {
+  scale: var(--hs-scale, 1);
+  translate: 0 var(--hs-media-y, 0%);
+  transform-origin: center;
+  will-change: scale, translate;
+}
+.hs-scrim {
+  position: absolute; inset: 0; z-index: 1;
+  background: #050505; pointer-events: none;
+  opacity: var(--hs-scrim, 0);
+}
+[data-hs="caption"] {
+  z-index: 2;
+  opacity: var(--hs-cap-o, 1);
+  translate: 0 var(--hs-cap-y, 0px);
+}
+[data-hs="caption"].hs-hidden,
+[data-hs="caption"].hs-hidden * { pointer-events: none !important; }
+[data-hs="caption"]:focus-within { opacity: 1; }
+
+[data-hs="intro"] {
+  opacity: var(--hs-intro-o, 1);
+  translate: 0 var(--hs-intro-y, 0px);
+}
