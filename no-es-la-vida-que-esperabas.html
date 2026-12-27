@@ -23,6 +23,8 @@
   <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css?v=3">
   <script src="assets/app.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/youtube-facade.css?v=1">
+  <script src="assets/youtube-facade.js?v=1" defer></script>
   <noscript>
     <style>
       body.subpage { padding-top: 0; }
@@ -125,8 +127,12 @@
           <p class="page-desc" data-i18n="project.rodriccDescription">«No es la vida que esperabas» habla de la distancia entre lo que se ve desde fuera y lo que se siente dentro: el ruido del escenario frente al aislamiento cotidiano y la presión que siente un artista. Entre la ansiedad y la búsqueda de un refugio, la música se convierte en el camino elegido.</p>
         </header>
         <article class="music-project" id="no-es-la-vida-que-esperabas">
-          <div class="video-embed">
-            <iframe src="https://www.youtube-nocookie.com/embed/Ary0HLS8rUU" title="No es la vida que esperabas — Rodricc" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <div class="video-embed" data-youtube-embed data-youtube-id="Ary0HLS8rUU" data-youtube-title="No es la vida que esperabas — Rodricc">
+            <button class="video-facade" type="button">
+              <img class="video-facade__img" src="assets/posters/no-es-la-vida-que-esperabas.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+              <span class="video-facade__play" aria-hidden="true"></span>
+              <span class="sr-only"><span data-i18n="project.playVideo">Ver el vídeo</span>: No es la vida que esperabas — Rodricc</span>
+            </button>
           </div>
 
           <div class="music-credits">

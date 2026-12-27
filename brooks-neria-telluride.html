@@ -23,6 +23,8 @@
   <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css?v=3">
   <script src="assets/app.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/youtube-facade.css?v=1">
+  <script src="assets/youtube-facade.js?v=1" defer></script>
   <noscript>
     <style>
       body.subpage { padding-top: 0; }
@@ -130,8 +132,12 @@
           <p class="page-desc" data-i18n="project.tellurideDescription">Interpretación en directo de la canción 'Telluride'. Gracias a los músicos, al equipo, a la librería y al personal que hicieron posible este momento. La librería Los Pequeños Seres es un espacio curioso y encantador en el corazón del Rastro de Madrid, que combina una excelente selección de libros nuevos, de segunda mano y descatalogados con objetos y actividad cultural.</p>
         </header>
         <article class="music-project" id="brooks-neria-telluride">
-          <div class="video-embed">
-            <iframe src="https://www.youtube-nocookie.com/embed/CxWo_f2j-cg" title="Brooks Neria — Telluride" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <div class="video-embed" data-youtube-embed data-youtube-id="CxWo_f2j-cg" data-youtube-title="Brooks Neria — Telluride">
+            <button class="video-facade" type="button">
+              <img class="video-facade__img" src="assets/posters/brooks-neria-telluride.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+              <span class="video-facade__play" aria-hidden="true"></span>
+              <span class="sr-only"><span data-i18n="project.playVideo">Ver el vídeo</span>: Brooks Neria — Telluride</span>
+            </button>
           </div>
 
           <div class="music-credits">

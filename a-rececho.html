@@ -23,6 +23,8 @@
   <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css?v=3">
   <script src="assets/app.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/youtube-facade.css?v=1">
+  <script src="assets/youtube-facade.js?v=1" defer></script>
   <noscript>
     <style>
       body.subpage { padding-top: 0; }
@@ -127,8 +129,12 @@
           <p class="page-desc project-synopsis" data-i18n="project.recechoSynopsis">Un cazador dispara a otro sin previo aviso y un tercero es testigo del suceso. La noche anterior, estos tres mismos hombres disfrutaban de unas cervezas juntos en su bar de confianza.</p>
         </header>
         <article class="music-project" id="a-rececho">
-          <div class="video-embed">
-            <iframe src="https://www.youtube-nocookie.com/embed/sr7ixpNV2Bg" title="A Rececho" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <div class="video-embed" data-youtube-embed data-youtube-id="sr7ixpNV2Bg" data-youtube-title="A Rececho">
+            <button class="video-facade" type="button">
+              <img class="video-facade__img" src="assets/posters/a-rececho.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+              <span class="video-facade__play" aria-hidden="true"></span>
+              <span class="sr-only"><span data-i18n="project.playVideo">Ver el vídeo</span>: A Rececho</span>
+            </button>
           </div>
 
           <div class="music-credits">
