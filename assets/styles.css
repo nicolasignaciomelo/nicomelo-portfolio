@@ -327,6 +327,78 @@ body.no-hero .site-header::before {
 .lang-switch button[aria-pressed="true"] { color: var(--fg); }
 .lang-switch > span { color: var(--dim); }
 
+.lang-compact {
+  position: relative;
+  display: none;
+  align-items: center;
+}
+.lang-compact__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 .15rem;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font-size: .58rem;
+  letter-spacing: .18em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.lang-compact__toggle::after {
+  content: "";
+  width: .32rem;
+  height: .32rem;
+  margin-top: -.18rem;
+  margin-left: .3rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .2s ease, margin-top .2s ease;
+}
+.lang-compact__toggle[aria-expanded="true"]::after {
+  margin-top: .18rem;
+  transform: rotate(-135deg);
+}
+.lang-compact__menu {
+  position: absolute;
+  top: calc(100% + .35rem);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  padding: .15rem;
+  border: 1px solid var(--line);
+  background: rgba(5, 5, 5, .96);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .32);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.lang-compact__menu[hidden] { display: none; }
+.lang-compact__menu button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font-size: .58rem;
+  letter-spacing: .18em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .2s ease;
+}
+.lang-compact__menu button:hover,
+.lang-compact__menu button:focus-visible { color: var(--fg); }
+.lang-compact__menu button[aria-pressed="true"] { color: var(--fg); }
+
 .menu-toggle {
   display: none;
   align-items: center;
@@ -2458,8 +2530,10 @@ body.no-hero .site-header::before {
 @media (max-width: 1000px) {
   .site-nav { display: none; }
   .site-header .lang-switch { display: none; }
+  .lang-compact { display: inline-flex; }
+  .site-header__tools { gap: .25rem; }
   .menu-toggle { display: inline-flex; }
-  .site-header__inner { min-height: 4.5rem; }
+  .site-header__inner { min-height: 4.5rem; gap: .75rem; }
 }
 
 @media (max-width: 900px) {

@@ -22,8 +22,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%23050505'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='27'%20fill='none'%20stroke='%23f5f5f2'%20stroke-width='1.5'/%3E%3Ctext%20x='32'%20y='39'%20font-family='Helvetica,Arial,sans-serif'%20font-size='20'%20letter-spacing='2'%20fill='%23f5f5f2'%20text-anchor='middle'%3ENM%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/posters/infama.jpg" as="image">
-  <link rel="stylesheet" href="assets/styles.css?v=5">
-  <script src="assets/app.js?v=8" defer></script>
+  <link rel="stylesheet" href="assets/styles.css?v=6">
+  <script src="assets/app.js?v=9" defer></script>
   <noscript>
     <style>
       body.subpage { padding-top: 0; }
@@ -69,6 +69,16 @@
           <button type="button" data-lang-btn="fr" aria-pressed="false" lang="fr">FR</button>
           <span aria-hidden="true">/</span>
           <button type="button" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <div class="lang-compact" data-lang-compact>
+          <button class="lang-compact__toggle" type="button" data-lang-toggle aria-expanded="false" aria-controls="mobileLangOptions" aria-label="Cambiar idioma (ES)">
+            <span class="lang-compact__current" data-lang-current>ES</span>
+          </button>
+          <div class="lang-compact__menu" id="mobileLangOptions" role="group" aria-label="Idioma" data-i18n-aria-label="lang.label" hidden>
+            <button type="button" data-lang-btn="es" aria-pressed="true" lang="es" aria-label="Español">ES</button>
+            <button type="button" data-lang-btn="fr" aria-pressed="false" lang="fr" aria-label="Français">FR</button>
+            <button type="button" data-lang-btn="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+          </div>
         </div>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú" data-i18n-aria-label="menu.open">
           <span class="menu-toggle__icon" aria-hidden="true"></span>

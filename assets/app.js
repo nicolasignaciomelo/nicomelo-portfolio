@@ -48,6 +48,7 @@
       "skip": "Saltar al contenido",
       "backToTop": "Volver arriba",
       "lang.label": "Idioma",
+      "lang.change": "Cambiar idioma",
       "nav.label": "Principal",
       "nav.showreel": "SHOWREEL",
       "nav.narrativa": "NARRATIVE",
@@ -445,6 +446,7 @@
       "skip": "Aller au contenu",
       "backToTop": "Retour en haut",
       "lang.label": "Langue",
+      "lang.change": "Changer de langue",
       "nav.label": "Navigation",
       "nav.showreel": "SHOWREEL",
       "nav.narrativa": "NARRATIVE",
@@ -842,6 +844,7 @@
       "skip": "Skip to content",
       "backToTop": "Back to top",
       "lang.label": "Language",
+      "lang.change": "Change language",
       "nav.label": "Main",
       "nav.showreel": "SHOWREEL",
       "nav.narrativa": "NARRATIVE",
@@ -1289,15 +1292,26 @@
       else buttons[k].removeAttribute("aria-current");
     }
 
+    var currentLabels = document.querySelectorAll("[data-lang-current]");
+    for (var c = 0; c < currentLabels.length; c++) {
+      currentLabels[c].textContent = lang.toUpperCase();
+    }
+    var compactToggles = document.querySelectorAll("[data-lang-toggle]");
+    for (var t = 0; t < compactToggles.length; t++) {
+      compactToggles[t].setAttribute("aria-label", translate("lang.change") + " (" + lang.toUpperCase() + ")");
+    }
+
     syncVideoButton();
     if (syncVideoPlayerLabels) syncVideoPlayerLabels();
   }
 
-  var stored = recall();
+  var stored = (recall() || "").toLowerCase();
   var browserLang = (navigator.language || "").toLowerCase();
   var initial = (stored === "fr" || stored === "es" || stored === "en")
     ? stored
-    : (browserLang.indexOf("fr") === 0 ? "fr" : (browserLang.indexOf("en") === 0 ? "en" : "es"));
+    : (browserLang.indexOf("es") === 0 ? "es"
+      : (browserLang.indexOf("fr") === 0 ? "fr"
+        : (browserLang.indexOf("en") === 0 ? "en" : "en")));
   apply(initial);
 
   var langButtons = document.querySelectorAll("[data-lang-btn]");
@@ -1308,6 +1322,75 @@
       remember(lang);
     });
   }
+
+  /* Selector de idioma compacto de la cabecera móvil */
+  (function setupCompactLanguage() {
+    var compact = document.querySelector("[data-lang-compact]");
+    if (!compact) return;
+    var toggle = compact.querySelector("[data-lang-toggle]");
+    var menu = compact.querySelector(".lang-compact__menu");
+    if (!toggle || !menu) return;
+    var options = menu.querySelectorAll("[data-lang-btn]");
+
+    function openMenu() {
+      menu.hidden = false;
+      toggle.setAttribute("aria-expanded", "true");
+    }
+
+    function closeMenu(restoreFocus) {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+      if (restoreFocus) toggle.focus();
+    }
+
+    toggle.addEventListener("click", function () {
+      if (menu.hidden) openMenu();
+      else closeMenu(false);
+    });
+
+    toggle.addEventListener("keydown", function (event) {
+      if (event.key !== "ArrowDown") return;
+      event.preventDefault();
+      openMenu();
+      if (options[0]) options[0].focus();
+    });
+
+    for (var i = 0; i < options.length; i++) {
+      options[i].addEventListener("click", function () { closeMenu(true); });
+    }
+
+    menu.addEventListener("keydown", function (event) {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      event.preventDefault();
+      var current = Array.prototype.indexOf.call(options, document.activeElement);
+      var next = event.key === "ArrowDown" ? current + 1 : current - 1;
+      if (next < 0) next = options.length - 1;
+      if (next >= options.length) next = 0;
+      if (options[next]) options[next].focus();
+    });
+
+    document.addEventListener("click", function (event) {
+      if (menu.hidden || compact.contains(event.target)) return;
+      closeMenu(false);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (!menu.hidden && event.key === "Escape") {
+        event.preventDefault();
+        closeMenu(true);
+      }
+    });
+
+    var desktopQuery = window.matchMedia ? window.matchMedia("(max-width: 1000px)") : null;
+    function handleBreakpoint(event) {
+      if (!event.matches) closeMenu(false);
+    }
+    if (desktopQuery) {
+      if (desktopQuery.addEventListener) desktopQuery.addEventListener("change", handleBreakpoint);
+      else if (desktopQuery.addListener) desktopQuery.addListener(handleBreakpoint);
+    }
+  })();
 
   function trapFocus(container, event) {
     var candidates = container.querySelectorAll('a[href], button:not([disabled]), iframe, input, select, textarea, [tabindex]:not([tabindex="-1"])');
