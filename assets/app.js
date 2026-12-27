@@ -9,6 +9,8 @@
       "meta.showreel.desc": "Showreel de Nicolás Melo, director de fotografía. Selección de trabajos en ficción, videoclip, moda y publicidad.",
       "meta.narrativa.title": "Narrative — Nicolás Melo",
       "meta.narrativa.desc": "Cortometrajes y piezas narrativas como director de fotografía.",
+      "meta.cervezaambar.title": "Cerveza Ámbar — Nicolás Melo",
+      "meta.cervezaambar.desc": "Cerveza Ámbar, pieza publicitaria de Nicolás Melo y Luis Acevedo.",
       "meta.branded.title": "Publicidad — Nicolás Melo",
       "meta.branded.desc": "Spots, moda y branded content como director de fotografía.",
       "meta.patanel.title": "Cerveza Patanel — Nicolás Melo",
@@ -72,6 +74,10 @@
       "project.laCitaDescription": "Cortometraje de ficción realizado en colaboración con el Instituto del Cine de Madrid. Como director de fotografía, trabajé junto al equipo para construir la atmósfera visual de esta historia, cuidando la iluminación y el tratamiento del color para acompañar la narrativa.",
       "project.laSillaDescription": "Cortometraje de ficción en el que participé como director de fotografía, trabajando la iluminación y el tratamiento visual para acompañar la narrativa de la historia.",
       "project.gallery": "Galería",
+      "project.enlargeImage": "Ampliar imagen",
+      "lightbox.label": "Galería de imágenes",
+      "lightbox.prev": "Imagen anterior",
+      "lightbox.next": "Imagen siguiente",
       "project.stillAlt": "Fotograma de Noche no te vayas, cortometraje de Nicolás Melo.",
       "project.liveSubtitle": "Directo en Los Pequeños Seres",
       "project.tellurideDescription": "Interpretación en directo de la canción 'Telluride'. Gracias a los músicos, al equipo, a la librería y al personal que hicieron posible este momento. La librería Los Pequeños Seres es un espacio curioso y encantador en el corazón del Rastro de Madrid, que combina una excelente selección de libros nuevos, de segunda mano y descatalogados con objetos y actividad cultural.",
@@ -79,6 +85,7 @@
       "project.haerentiaPresentation": "Un cortometraje de Karina López.",
       "project.miniverDescription": "‘Noche abismal’ es un intento de no temerle a nuestras propias sombras. Por eso, y porque es uno de los temas más destacados de Sinariadna, hemos querido darle vida en pantalla.",
       "project.rodriccDescription": "«No es la vida que esperabas» habla de la distancia entre lo que se ve desde fuera y lo que se siente dentro: el ruido del escenario frente al aislamiento cotidiano y la presión que siente un artista. Entre la ansiedad y la búsqueda de un refugio, la música se convierte en el camino elegido.",
+      "project.ambarDescription": "Pieza publicitaria para Cerveza Ámbar.",
       "project.backMusic": "VOLVER A MÚSICA",
       "project.backNarrative": "VOLVER A NARRATIVE",
       "project.backBranded": "VOLVER A PUBLICIDAD",
@@ -120,6 +127,7 @@
       "credit.music": "Música:",
       "credit.artDirection": "Dirección de arte:",
       "credit.extra.direccion_de_arte_y_traduccion": "Dirección de arte y traducción:",
+      "credit.extra.realizadores": "Realizadores:",
       "credit.makeup": "Jefa de maquillaje y peluquería:",
       "credit.soundHead": "Jefe de sonido y postproducción:",
       "credit.microphone": "Microfonistas:",
@@ -202,6 +210,8 @@
       "cat.comerciales": "Comerciales",
       "cat.branded": "Publicidad",
       "cat.fashionBranded": "Fashion Film / Publicidad",
+      "cat.commercial": "Comercial",
+      "cat.advertisingCommercial": "Publicidad / Comercial",
       "cat.musicLive": "Música / Directo",
       "field.role": "ROL",
       "field.specs": "FICHA TÉCNICA",
@@ -344,6 +354,22 @@
       "alt.scarlette": "Mujer pelirroja mirando desde un lateral, fotograma del fashion film Scarlette Bonnie.",
       "alt.dani": "Mujer de pelo rizado junto a una pared de piedra, fotograma del fashion film Dani Novoa.",
       "alt.patanel": "Dos personas sonriendo mientras brindan con botellas de Cerveza Patanel, fotograma de la pieza publicitaria.",
+      "alt.ambar1": "Cerveza Ámbar servida desde la botella en un vaso.",
+      "alt.ambar2": "Primer plano de la espuma de Cerveza Ámbar.",
+      "alt.ambar3": "Cerveza Ámbar llenando un vaso.",
+      "alt.ambar4": "Detalle de un vaso de Cerveza Ámbar con espuma.",
+      "alt.ambar5": "Una mano abriendo una botella de Cerveza Ámbar.",
+      "alt.ambar6": "Detalle de la etiqueta de Cerveza Ámbar en la botella.",
+      "alt.ambar7": "Botella y etiqueta de Cerveza Ámbar en primer plano.",
+      "alt.ambar8": "Textura de la espuma y el vidrio de Cerveza Ámbar.",
+      "alt.ambar9": "Cerveza Ámbar sirviéndose en un vaso alto.",
+      "alt.ambar10": "Cuello y cápsula de una botella de Cerveza Ámbar.",
+      "alt.ambar11": "Vaso de Cerveza Ámbar con una corona de espuma.",
+      "alt.ambar12": "Vaso de Cerveza Ámbar con una corona de espuma.",
+      "alt.ambar14": "Botella de Cerveza Ámbar iluminada desde atrás.",
+      "alt.ambar15": "Botella de Cerveza Ámbar con luz cálida.",
+      "alt.ambar16": "Detalle de la cápsula roja de Cerveza Ámbar.",
+      "alt.ambar17": "Vaso de Cerveza Ámbar con espuma.",
       "alt.richard": "Richard Gere sentado ante una ventana, fotograma de la entrevista Richard Gere — ONU-Hábitat.",
       "alt.savida": "Puerta de cristal con el logotipo de Savida, fotograma de las piezas para redes sociales.",
       "alt.melos": "Hombre sonriendo en la cocina de Melo's, fotograma del micro documental.",
@@ -376,6 +402,8 @@
       "meta.showreel.desc": "Showreel de Nicolás Melo, directeur de la photographie. Sélection de travaux en fiction, clip, mode et publicité.",
       "meta.narrativa.title": "Narrative — Nicolás Melo",
       "meta.narrativa.desc": "Courts-métrages et pièces narratives comme directeur de la photographie.",
+      "meta.cervezaambar.title": "Cerveza Ámbar — Nicolás Melo",
+      "meta.cervezaambar.desc": "Cerveza Ámbar, pièce publicitaire de Nicolás Melo et Luis Acevedo.",
       "meta.branded.title": "Publicité — Nicolás Melo",
       "meta.branded.desc": "Spots, mode et contenu de marque comme directeur de la photographie.",
       "meta.patanel.title": "Cerveza Patanel — Nicolás Melo",
@@ -439,6 +467,10 @@
       "project.laCitaDescription": "Court-métrage de fiction réalisé en collaboration avec l'Instituto del Cine de Madrid. En tant que directeur de la photographie, j'ai travaillé avec l'équipe pour construire l'atmosphère visuelle de cette histoire, en soignant la lumière et le traitement de la couleur pour accompagner le récit.",
       "project.laSillaDescription": "Court-métrage de fiction auquel j'ai participé en tant que directeur de la photographie, en travaillant la lumière et le traitement de l'image pour accompagner le récit.",
       "project.gallery": "Galerie",
+      "project.enlargeImage": "Agrandir l’image",
+      "lightbox.label": "Galerie d’images",
+      "lightbox.prev": "Image précédente",
+      "lightbox.next": "Image suivante",
       "project.stillAlt": "Image de Noche no te vayas, court-métrage de Nicolás Melo.",
       "project.liveSubtitle": "En direct à Los Pequeños Seres",
       "project.tellurideDescription": "Interprétation en direct de la chanson « Telluride ». Merci aux musiciens, à l'équipe, à la librairie et au personnel qui ont rendu ce moment possible. La librairie Los Pequeños Seres est un lieu singulier et attachant au cœur du Rastro de Madrid, qui associe une excellente sélection de livres neufs, d'occasion et épuisés à des objets et à une programmation culturelle.",
@@ -446,6 +478,7 @@
       "project.haerentiaPresentation": "Un court-métrage de Karina López.",
       "project.miniverDescription": "« Noche abismal » est une tentative de ne pas craindre nos propres ombres. C’est pourquoi, et parce qu’il s’agit de l’un des morceaux phares de Sinariadna, nous avons voulu lui donner vie à l’écran.",
       "project.rodriccDescription": "« No es la vida que esperabas » parle de la distance entre ce que l’on voit de l’extérieur et ce que l’on ressent à l’intérieur : le bruit de la scène face à l’isolement quotidien et la pression que porte un artiste. Entre l’angoisse et la quête d’un refuge, la musique devient le chemin choisi.",
+      "project.ambarDescription": "Pièce publicitaire pour Cerveza Ámbar.",
       "project.backMusic": "RETOUR À LA MUSIQUE",
       "project.backNarrative": "RETOUR À NARRATIVE",
       "project.backBranded": "RETOUR À LA PUBLICITÉ",
@@ -487,6 +520,7 @@
       "credit.music": "Musique :",
       "credit.artDirection": "Direction artistique :",
       "credit.extra.direccion_de_arte_y_traduccion": "Direction artistique et traduction :",
+      "credit.extra.realizadores": "Réalisateurs :",
       "credit.makeup": "Cheffe maquillage et coiffure :",
       "credit.soundHead": "Chef du son et de la postproduction :",
       "credit.microphone": "Microphonistes :",
@@ -569,6 +603,8 @@
       "cat.comerciales": "Publicités",
       "cat.branded": "Publicité",
       "cat.fashionBranded": "Film de mode / Publicité",
+      "cat.commercial": "Commercial",
+      "cat.advertisingCommercial": "Publicité / Commercial",
       "cat.musicLive": "Musique / En direct",
       "field.role": "RÔLE",
       "field.specs": "FICHE TECHNIQUE",
@@ -711,6 +747,22 @@
       "alt.scarlette": "Femme rousse regardant depuis le côté, image du film de mode Scarlette Bonnie.",
       "alt.dani": "Femme aux cheveux bouclés près d'un mur de pierre, image du film de mode Dani Novoa.",
       "alt.patanel": "Deux personnes souriant en trinquant avec des bouteilles de Cerveza Patanel, image de la publicité.",
+      "alt.ambar1": "Cerveza Ámbar versée de la bouteille dans un verre.",
+      "alt.ambar2": "Gros plan sur la mousse de Cerveza Ámbar.",
+      "alt.ambar3": "Cerveza Ámbar remplissant un verre.",
+      "alt.ambar4": "Détail d’un verre de Cerveza Ámbar avec de la mousse.",
+      "alt.ambar5": "Une main ouvrant une bouteille de Cerveza Ámbar.",
+      "alt.ambar6": "Détail de l’étiquette de Cerveza Ámbar sur la bouteille.",
+      "alt.ambar7": "Bouteille et étiquette de Cerveza Ámbar en gros plan.",
+      "alt.ambar8": "Texture de la mousse et du verre de Cerveza Ámbar.",
+      "alt.ambar9": "Cerveza Ámbar versée dans un verre haut.",
+      "alt.ambar10": "Goulot et capsule d’une bouteille de Cerveza Ámbar.",
+      "alt.ambar11": "Verre de Cerveza Ámbar avec une couronne de mousse.",
+      "alt.ambar12": "Verre de Cerveza Ámbar avec une couronne de mousse.",
+      "alt.ambar14": "Bouteille de Cerveza Ámbar éclairée par l’arrière.",
+      "alt.ambar15": "Bouteille de Cerveza Ámbar dans une lumière chaude.",
+      "alt.ambar16": "Détail de la capsule rouge de Cerveza Ámbar.",
+      "alt.ambar17": "Verre de Cerveza Ámbar avec de la mousse.",
       "alt.richard": "Richard Gere assis devant une fenêtre, image de l'entretien Richard Gere — ONU-Hábitat.",
       "alt.savida": "Porte en verre avec le logo de Savida, image des pièces pour les réseaux sociaux.",
       "alt.melos": "Homme souriant dans la cuisine de Melo's, image du micro-documentaire.",
@@ -743,6 +795,8 @@
       "meta.showreel.desc": "Showreel by Nicolás Melo, director of photography. Selection of work in fiction, music videos, fashion and advertising.",
       "meta.narrativa.title": "Narrative — Nicolás Melo",
       "meta.narrativa.desc": "Short films and narrative pieces as director of photography.",
+      "meta.cervezaambar.title": "Cerveza Ámbar — Nicolás Melo",
+      "meta.cervezaambar.desc": "Cerveza Ámbar, advertising piece by Nicolás Melo and Luis Acevedo.",
       "meta.branded.title": "Advertising — Nicolás Melo",
       "meta.branded.desc": "Commercials, fashion and branded content as director of photography.",
       "meta.patanel.title": "Cerveza Patanel — Nicolás Melo",
@@ -806,6 +860,10 @@
       "project.laCitaDescription": "Short fiction film made in collaboration with the Instituto del Cine de Madrid. As director of photography, I worked with the team to build the visual atmosphere of this story, shaping the lighting and color grading to support the narrative.",
       "project.laSillaDescription": "Short fiction film I worked on as director of photography, shaping the lighting and visual treatment to support the narrative.",
       "project.gallery": "Gallery",
+      "project.enlargeImage": "Enlarge image",
+      "lightbox.label": "Image gallery",
+      "lightbox.prev": "Previous image",
+      "lightbox.next": "Next image",
       "project.stillAlt": "Still from Noche no te vayas, a short film by Nicolás Melo.",
       "project.liveSubtitle": "Live at Los Pequeños Seres",
       "project.tellurideDescription": "Live performance of the song 'Telluride'. Thanks to the musicians, the crew, the bookstore and the staff who made this moment possible. Los Pequeños Seres is a curious, charming bookstore in the heart of the Rastro in Madrid, combining an excellent selection of new, used and out-of-print books with objects and cultural programming.",
@@ -813,6 +871,7 @@
       "project.haerentiaPresentation": "A short film by Karina López.",
       "project.miniverDescription": "‘Noche abismal’ is an attempt not to fear our own shadows. That is why, and because it is one of the standout tracks from Sinariadna, we wanted to bring it to life on screen.",
       "project.rodriccDescription": "‘No es la vida que esperabas’ speaks to the distance between what is seen from the outside and what is felt within: the noise of the stage set against everyday isolation and the pressure an artist carries. Between anxiety and the search for shelter, music becomes the chosen path.",
+      "project.ambarDescription": "Advertising piece for Cerveza Ámbar.",
       "project.backMusic": "BACK TO MUSIC",
       "project.backNarrative": "BACK TO NARRATIVE",
       "project.backBranded": "BACK TO ADVERTISING",
@@ -854,6 +913,7 @@
       "credit.music": "Music:",
       "credit.artDirection": "Art Direction:",
       "credit.extra.direccion_de_arte_y_traduccion": "Art direction and translation:",
+      "credit.extra.realizadores": "Directors / Filmmakers:",
       "credit.makeup": "Head of Makeup and Hair:",
       "credit.soundHead": "Head of Sound and Post-production:",
       "credit.microphone": "Boom Operators:",
@@ -936,6 +996,8 @@
       "cat.comerciales": "Commercials",
       "cat.branded": "Advertising",
       "cat.fashionBranded": "Fashion Film / Advertising",
+      "cat.commercial": "Commercial",
+      "cat.advertisingCommercial": "Advertising / Commercial",
       "cat.musicLive": "Music / Live",
       "field.role": "ROLE",
       "field.specs": "TECHNICAL DETAILS",
@@ -1078,6 +1140,22 @@
       "alt.scarlette": "Red-haired woman peeking from the side, still from the fashion film Scarlette Bonnie.",
       "alt.dani": "Woman with curly hair beside a stone wall, still from the fashion film Dani Novoa.",
       "alt.patanel": "Two people smiling as they toast with Cerveza Patanel bottles, still from the commercial.",
+      "alt.ambar1": "Cerveza Ámbar poured from the bottle into a glass.",
+      "alt.ambar2": "Close-up of Cerveza Ámbar foam.",
+      "alt.ambar3": "Cerveza Ámbar filling a glass.",
+      "alt.ambar4": "Close-up of a glass of Cerveza Ámbar with foam.",
+      "alt.ambar5": "A hand opening a bottle of Cerveza Ámbar.",
+      "alt.ambar6": "Close-up of the Cerveza Ámbar label on the bottle.",
+      "alt.ambar7": "Cerveza Ámbar bottle and label in close-up.",
+      "alt.ambar8": "Texture of Cerveza Ámbar foam and glass.",
+      "alt.ambar9": "Cerveza Ámbar being poured into a tall glass.",
+      "alt.ambar10": "Neck and cap of a Cerveza Ámbar bottle.",
+      "alt.ambar11": "Glass of Cerveza Ámbar with a crown of foam.",
+      "alt.ambar12": "Glass of Cerveza Ámbar with a crown of foam.",
+      "alt.ambar14": "Cerveza Ámbar bottle lit from behind.",
+      "alt.ambar15": "Cerveza Ámbar bottle in warm light.",
+      "alt.ambar16": "Close-up of the red cap of Cerveza Ámbar.",
+      "alt.ambar17": "Glass of Cerveza Ámbar with foam.",
       "alt.richard": "Richard Gere seated in front of a window, still from the interview Richard Gere — ONU-Hábitat.",
       "alt.savida": "Glass door with the Savida logo, still from the social media pieces.",
       "alt.melos": "Man smiling in the Melo's kitchen, still from the micro-documentary.",
@@ -2300,6 +2378,236 @@
         .then(function () {
           setSubmitting(false);
         });
+    });
+  })();
+
+  /* Reproductor nativo inline con controles personalizados */
+  (function setupInlineVideo() {
+    var host = document.querySelector("[data-inline-video]");
+    if (!host) return;
+    var video = host.querySelector("video");
+    if (!video) return;
+
+    var playButton = host.querySelector("[data-video-play]");
+    var progress = host.querySelector("[data-video-progress]");
+    var timeLabel = host.querySelector("[data-video-time]");
+    var muteButton = host.querySelector("[data-video-mute]");
+    var fullscreenButton = host.querySelector("[data-video-fullscreen]");
+    var errorBox = host.querySelector("[data-video-error]");
+    var seeking = false;
+    var fullscreenSupported = !!(host.requestFullscreen || host.webkitRequestFullscreen);
+    if (fullscreenButton && !fullscreenSupported) fullscreenButton.hidden = true;
+
+    function formatTime(seconds) {
+      var total = Math.max(0, Math.floor(Number(seconds) || 0));
+      var minutes = Math.floor(total / 60);
+      var secs = total % 60;
+      return minutes + ":" + (secs < 10 ? "0" : "") + secs;
+    }
+
+    function isPlaying() {
+      return !video.paused && !video.ended;
+    }
+
+    function isMuted() {
+      return video.muted || video.volume === 0;
+    }
+
+    function syncLabels() {
+      if (playButton) {
+        var labelKey = video.ended ? "player.replay" : (isPlaying() ? "player.pause" : "player.play");
+        playButton.setAttribute("aria-label", translate(labelKey));
+      }
+      if (muteButton) {
+        muteButton.setAttribute("aria-label", translate(isMuted() ? "player.unmute" : "player.mute"));
+      }
+      if (fullscreenButton) {
+        var fullscreenActive = document.fullscreenElement === host || document.webkitFullscreenElement === host;
+        fullscreenButton.setAttribute("aria-label", translate(fullscreenActive ? "player.exitFullscreen" : "player.fullscreen"));
+      }
+      host.classList.toggle("is-playing", isPlaying());
+      host.classList.toggle("is-muted", isMuted());
+    }
+
+    syncVideoPlayerLabels = syncLabels;
+
+    function updateTime() {
+      var duration = Number(video.duration);
+      if (!isFinite(duration)) duration = 0;
+      var current = Number(video.currentTime) || 0;
+      if (progress) {
+        var percent = duration ? Math.min(100, (current / duration) * 100) : 0;
+        if (!seeking) progress.value = percent;
+        progress.setAttribute("aria-valuetext", formatTime(current) + " / " + formatTime(duration));
+      }
+      if (timeLabel) timeLabel.textContent = formatTime(current) + " / " + formatTime(duration);
+    }
+
+    function togglePlayback() {
+      if (video.ended) video.currentTime = 0;
+      if (video.paused) {
+        var attempt = video.play();
+        if (attempt && typeof attempt.catch === "function") attempt.catch(function () {});
+      } else {
+        video.pause();
+      }
+    }
+
+    function toggleMute() {
+      if (video.muted || video.volume === 0) {
+        video.muted = false;
+        if (video.volume === 0) video.volume = 1;
+      } else {
+        video.muted = true;
+      }
+      syncLabels();
+    }
+
+    video.muted = false;
+    if (video.volume === 0) video.volume = 1;
+
+    video.addEventListener("play", syncLabels);
+    video.addEventListener("pause", syncLabels);
+    video.addEventListener("ended", function () {
+      updateTime();
+      syncLabels();
+    });
+    video.addEventListener("volumechange", syncLabels);
+    video.addEventListener("loadedmetadata", function () {
+      if (errorBox) errorBox.hidden = true;
+      updateTime();
+      syncLabels();
+    });
+    video.addEventListener("error", function () {
+      if (errorBox) errorBox.hidden = false;
+      syncLabels();
+    });
+    video.addEventListener("timeupdate", updateTime);
+    video.addEventListener("click", togglePlayback);
+
+    if (playButton) playButton.addEventListener("click", togglePlayback);
+    if (muteButton) muteButton.addEventListener("click", toggleMute);
+    if (fullscreenButton) {
+      fullscreenButton.addEventListener("click", function () {
+        if (document.fullscreenElement === host) {
+          if (document.exitFullscreen) document.exitFullscreen();
+        } else if (document.webkitFullscreenElement === host) {
+          if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        } else if (host.requestFullscreen) {
+          host.requestFullscreen().catch(function () {});
+        } else if (host.webkitRequestFullscreen) {
+          host.webkitRequestFullscreen();
+        }
+      });
+    }
+
+    if (progress) {
+      progress.addEventListener("pointerdown", function () {
+        seeking = true;
+      });
+      progress.addEventListener("input", function () {
+        if (!isFinite(video.duration)) return;
+        video.currentTime = video.duration * (Number(progress.value) / 100);
+        updateTime();
+      });
+      progress.addEventListener("change", function () {
+        seeking = false;
+      });
+      progress.addEventListener("pointerup", function () {
+        if (!seeking) return;
+        seeking = false;
+        updateTime();
+      });
+      progress.addEventListener("keydown", function (event) {
+        if (event.key === " " || event.key === "Enter") {
+          event.preventDefault();
+          togglePlayback();
+        }
+      });
+    }
+
+    document.addEventListener("fullscreenchange", syncLabels);
+    document.addEventListener("webkitfullscreenchange", syncLabels);
+
+    syncLabels();
+    updateTime();
+  })();
+
+  /* Galería: lightbox modal accesible */
+  (function setupGalleryLightbox() {
+    var lightbox = document.getElementById("galleryLightbox");
+    if (!lightbox) return;
+    var triggers = document.querySelectorAll("[data-lightbox-index]");
+    if (!triggers.length) return;
+
+    var image = lightbox.querySelector(".lightbox__img");
+    var caption = lightbox.querySelector(".lightbox__caption");
+    var counter = lightbox.querySelector(".lightbox__counter");
+    var closeButton = lightbox.querySelector(".lightbox__close");
+    var dialog = lightbox.querySelector(".lightbox__dialog");
+    var prevButton = lightbox.querySelector(".lightbox__nav--prev");
+    var nextButton = lightbox.querySelector(".lightbox__nav--next");
+    var current = 0;
+    var lastTrigger = null;
+
+    function pad(value) {
+      return (value < 10 ? "0" : "") + value;
+    }
+
+    function show(index) {
+      current = (index + triggers.length) % triggers.length;
+      var source = triggers[current].querySelector("img");
+      if (!source || !image) return;
+      image.src = source.currentSrc || source.src;
+      image.alt = source.alt;
+      if (caption) caption.textContent = source.alt;
+      if (counter) counter.textContent = pad(current + 1) + " / " + pad(triggers.length);
+    }
+
+    function open(index, trigger) {
+      lastTrigger = trigger || null;
+      show(index);
+      lightbox.hidden = false;
+      root.classList.add("modal-open");
+      if (closeButton) closeButton.focus();
+    }
+
+    function close() {
+      if (lightbox.hidden) return;
+      lightbox.hidden = true;
+      root.classList.remove("modal-open");
+      if (lastTrigger) {
+        lastTrigger.focus();
+        lastTrigger = null;
+      }
+    }
+
+    for (var i = 0; i < triggers.length; i++) {
+      triggers[i].addEventListener("click", (function (index) {
+        return function () { open(index, this); };
+      })(i));
+    }
+
+    if (prevButton) prevButton.addEventListener("click", function () { show(current - 1); });
+    if (nextButton) nextButton.addEventListener("click", function () { show(current + 1); });
+
+    lightbox.addEventListener("click", function (event) {
+      if (event.target.closest("[data-lightbox-close]")) close();
+    });
+
+    lightbox.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        show(current - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        show(current + 1);
+      } else if (event.key === "Tab" && dialog) {
+        trapFocus(dialog, event);
+      }
     });
   })();
 })();

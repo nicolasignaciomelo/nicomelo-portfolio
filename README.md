@@ -1,6 +1,6 @@
 # nicomelo.com — Nicolás Melo · Director de Fotografía
 
-Portafolio estático multipágina de Nicolás Melo, director de fotografía. Home cinematográfica minimalista en blanco y negro con reel en bucle, una selección de tres piezas destacadas, CTA, sección de Instagram y footer; Showreel, Narrativa, Música, Publicidad y Contacto tienen páginas propias. Contacto integra además la bio con imagen. Incluye fichas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Richard Gere — ONU-Hábitat, Savida, Melo's — Micro documental, Scarlette Bonnie, Dani Novoa — Fashion Film y Cerveza Patanel.
+Portafolio estático multipágina de Nicolás Melo, director de fotografía. Home cinematográfica minimalista en blanco y negro con reel en bucle, una selección de tres piezas destacadas, CTA, sección de Instagram y footer; Showreel, Narrativa, Música, Publicidad y Contacto tienen páginas propias. Contacto integra además la bio con imagen. Incluye fichas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Richard Gere — ONU-Hábitat, Savida, Melo's — Micro documental, Scarlette Bonnie, Dani Novoa — Fashion Film y Cerveza Patanel, además de Cerveza Ámbar.
 
 - Sin build ni dependencias de npm: el CSS, el JS, la fuente, los posters y el loop viven en `assets/`. La API de IFrame de YouTube solo se carga al pulsar play en las fichas que siguen usando YouTube.
 - Todos los pósters de proyecto y del showreel están centralizados en `assets/posters/` y se referencian con rutas relativas.
@@ -8,7 +8,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 - Navegación multipágina real: `index.html`, `showreel.html`, `narrativa.html`, `musica.html`, `branded-content.html`, `contacto.html` y las fichas de cada proyecto. Las antiguas URLs `proyectos.html` y `sobre-mi.html` redirigen para no romper enlaces.
 - Hero `100vh` en el home con loop local seguro del showreel, botón de pausa/reanudar y botón `SCROLL` (sin monograma).
 - El reel completo se reproduce en `showreel.html` con un `<video>` nativo desde Cloudflare R2.
-- Las fichas de Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Richard Gere — ONU-Hábitat, Savida, Melo's — Micro documental, Scarlette Bonnie, Dani Novoa — Fashion Film y Cerveza Patanel concentran el vídeo y los créditos; las tarjetas y el home solo enlazan a ellas.
+- Las fichas de Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati, Brooks Neria — Telluride, Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Richard Gere — ONU-Hábitat, Savida, Melo's — Micro documental, Scarlette Bonnie, Dani Novoa — Fashion Film, Cerveza Patanel y Cerveza Ámbar concentran el vídeo y los créditos; las tarjetas y el home solo enlazan a ellas.
 - Reproductor cinematográfico compartido para las fichas de YouTube: modal oscuro, controles propios, sin chrome ni recomendaciones de YouTube.
 - Home con una selección fija de tres piezas (Showreel 2026, Infama y Míniver), con imágenes seguras y sin créditos.
 - Contacto con email y copiar al portapapeles, teléfono, Instagram y LinkedIn, e incluye la bio de «Sobre mí» con imagen y un formulario que envía los mensajes mediante FormSubmit AJAX.
@@ -22,7 +22,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `showreel.html` | Página del showreel: `<video>` nativo del reel completo desde Cloudflare R2, con el póster actual. |
 | `narrativa.html` | Categoría Narrativa: tarjetas de Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía y Noche no te vayas enlazadas a sus fichas. |
 | `musica.html` | Categoría Música: tarjetas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride enlazadas a sus fichas. |
-| `branded-content.html` | Categoría Publicidad: bloques Comerciales (Cerveza Patanel), Moda (Scarlette Bonnie y Dani Novoa — Fashion Film) y Branded Content (Richard Gere — ONU-Hábitat, Savida y Melo's — Micro documental). |
+| `branded-content.html` | Categoría Publicidad: bloques Comerciales (Cerveza Patanel y Cerveza Ámbar), Moda (Scarlette Bonnie y Dani Novoa — Fashion Film) y Branded Content (Richard Gere — ONU-Hábitat, Savida y Melo's — Micro documental). |
 | `publi.html` | Redirección legacy a `branded-content.html` para no romper enlaces antiguos. |
 | `contacto.html` | Contacto en dos columnas: imagen + datos a la izquierda; bio + formulario a la derecha. Incluye copiado del email y formulario con FormSubmit. |
 | `aviso-legal.html` | Aviso legal: titular, contacto, carácter de portfolio, propiedad intelectual y enlaces. |
@@ -42,12 +42,13 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `scarlette-bonnie.html` | Ficha del fashion film Scarlette Bonnie: reproductor y créditos base. |
 | `dani-novoa-fashion-film.html` | Ficha del fashion film de Dani Novoa: reproductor, descripción y créditos. |
 | `patanel-publi.html` | Ficha de Cerveza Patanel: vídeo nativo desde Cloudflare R2 y créditos ES/FR/EN. |
+| `cerveza-ambar.html` | Ficha de Cerveza Ámbar: vídeo nativo con controles personalizados, créditos y galería de 16 stills desde R2 con lightbox. |
 | `richard-gere-onu-habitat.html` | Ficha de Richard Gere — ONU-Hábitat: modal con vídeo nativo desde R2, descripción y crédito base de fotografía. |
 | `savida.html` | Ficha de Savida: modal con vídeo vertical nativo desde R2, descripción y crédito base de fotografía. |
 | `melos-micro-documental.html` | Ficha de Melo's — Micro documental: modal con vídeo nativo desde R2, descripción y crédito base de fotografía. |
 | `proyectos.html` | Redirección legacy a `index.html` (no tiene enlace en el menú). |
 | `sobre-mi.html` | Redirección legacy a `contacto.html#sobre-mi` (no tiene enlace en el menú). |
-| `sitemap.xml` | Sitemap de las 26 URLs reales (home, categorías, Showreel, Contacto, 17 fichas y 3 páginas legales); excluye las redirecciones legacy. |
+| `sitemap.xml` | Sitemap de las 27 URLs reales (home, categorías, Showreel, Contacto, 18 fichas y 3 páginas legales); excluye las redirecciones legacy. |
 | `robots.txt` | Permite el rastreo y declara `sitemap.xml`. |
 | `assets/styles.css` | Estilos compartidos por todas las páginas, incluidos subtítulos de proyecto, parrilla de tarjetas y selección del home. |
 | `assets/app.js` | Traducciones ES/FR/EN, idioma persistente, menú móvil, vídeo del hero, reproductor de YouTube y reproductor nativo en modal, copiar email y SCROLL. |
@@ -68,6 +69,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `assets/posters/scarlette-bonnie.jpg` | Poster 16:9 del fashion film Scarlette Bonnie. |
 | `assets/posters/dani-novoa-fashion-film.jpg` | Poster 16:9 del fashion film de Dani Novoa. |
 | `assets/posters/patanel-publi.jpg` | Póster 16:9 de «Cerveza Patanel», extraído del vídeo. |
+| `assets/posters/cerveza-ambar.jpg` | Póster 16:9 de «Cerveza Ámbar», optimizado a partir de `Cerveza Ambar_WEB1.jpg`. |
 | `assets/posters/richard-gere-onu-habitat.jpg` | Póster nativo 1280×676 de «Richard Gere — ONU-Hábitat». |
 | `assets/posters/savida.jpg` | Póster vertical 1080×1920 de «Savida». |
 | `assets/posters/melos-micro-documental.jpg` | Póster nativo 1280×824 de «Melo's — Micro documental». |
@@ -82,7 +84,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 
 - La marca `NICO MELO` de la cabecera (y del menú móvil) enlaza siempre a `index.html`.
 - La cabecera de la Home se muestra transparente sobre el hero con un degradado y `text-shadow`; al superar 24 px de scroll recibe `.is-scrolled` con fondo `rgba(10,10,10,.88)`, blur, borde inferior y una sombra sutil. Las páginas interiores llevan `body.no-hero` y muestran la cabecera siempre sólida en `#0A0A0A`, sin degradado.
-- Las 26 páginas reales incluyen un botón fijo «Volver arriba» (`href="#top"`, `id="top"` en el `<body>`). Aparece cuando `window.scrollY > 400`, usa scroll suave y respeta `prefers-reduced-motion`; no se añade a las 3 redirecciones.
+- Las 27 páginas reales incluyen un botón fijo «Volver arriba» (`href="#top"`, `id="top"` en el `<body>`). Aparece cuando `window.scrollY > 400`, usa scroll suave y respeta `prefers-reduced-motion`; no se añade a las 3 redirecciones.
 - El menú superior y el menú móvil tienen exactamente cinco entradas: `SHOWREEL` → `showreel.html`, `NARRATIVA`/`NARRATIVE` → `narrativa.html`, `MÚSICA`/`MUSIQUE`/`MUSIC` → `musica.html`, `PUBLICIDAD`/`PUBLICITÉ`/`ADVERTISING` → `branded-content.html` y `CONTACTO`/`CONTACT` → `contacto.html`. La página actual se marca con `aria-current="page"`.
 - El botón `SCROLL` del hero baja a la sección `#seleccion` del home mediante JavaScript. Se conservan los anclajes heredados `#proyectos` y `#trabajos` dentro de esa sección para enlaces antiguos.
 - El home contiene: hero con showreel, selección de tres piezas, CTA `HABLEMOS / RODEMOS` (FR `PARLONS / TOURNONS`, EN `LET'S TALK / LET'S SHOOT`) y footer. No muestra créditos.
@@ -108,6 +110,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - En las fichas con modal de YouTube, el reproductor usa la YouTube IFrame API con `controls=0`, `modestbranding=1`, `rel=0`, `iv_load_policy=3` y controles propios (play/pausa, progreso, tiempo, silencio y pantalla completa). El iframe no se carga hasta el primer play. Al pausar se muestra un poster propio que tapa la interfaz de YouTube; al terminar se tapa la pantalla final con una capa de repetición. Al cerrar el modal se destruye el player.
 - En los reproductores de YouTube, el iframe va dentro de `.yt-clip`, sobredimensionado con escala uniforme 16:9 para recortar la barra superior de título/canal; en pantallas de hasta 1000 px el recorte superior se amplía. El overlay inferior oculta el logo de YouTube. El iframe y el overlay llevan `pointer-events: none`; los controles propios quedan por encima con `z-index` superior.
 - **Showreel**, **Haerentia**, **La Cita**, **La Silla Vacía**, **Scarlette Bonnie**, **Dani Novoa — Fashion Film**, **Noche no te vayas** y **Cerveza Patanel** no usan YouTube ni modal: reproducen directamente MP4 desde Cloudflare R2 con `<video controls preload="metadata" playsinline poster="...">`, manteniendo el póster actual; el vídeo se muestra a su proporción nativa y sin overlays de recorte. Noche no te vayas tiene además una galería de 19 stills de R2 con `loading="lazy"`.
+- **Cerveza Ámbar** se reproduce como MP4 directo desde R2 con controles personalizados inline (play/pausa, progreso, tiempo, silencio y pantalla completa) y una galería de 16 stills con lightbox accesible.
 - **Infama**, **Expiación**, **Esta noche — Carolina Donati**, **Richard Gere — ONU-Hábitat**, **Savida** y **Melo's — Micro documental** conservan el modal compartido, pero reproducen un `<video>` nativo desde Cloudflare R2 con controles propios, sonido activo al pulsar play y sin recortes, sombras ni degradados sobre el vídeo. Savida es vertical y limita su altura en el modal.
 - **No es la vida que esperabas — Rodricc**, **Míniver — Noche Abismal**, **A Rececho** y **Brooks Neria — Telluride** incrustan un iframe estándar de YouTube (`youtube-nocookie.com`) visible directamente en la ficha, sin fachada, modal, recortes ni controles personalizados.
 
@@ -138,11 +141,12 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - **Scarlette Bonnie**: categoría **Publicidad**, vídeo MP4 directo desde Cloudflare R2; crédito base «Director de fotografía: Nicolás Melo» y espacio comentado para más créditos.
 - **Dani Novoa — Fashion Film**: categoría **Fashion Film / Publicidad**, vídeo MP4 directo desde Cloudflare R2; descripción propia de la ficha y créditos de modelo, producción y dirección de fotografía, con el bloque preparado para más nombres.
 - **Cerveza Patanel**: categoría **Publicidad**, vídeo MP4 directo desde Cloudflare R2; créditos completos con roles traducidos ES/FR/EN.
+- **Cerveza Ámbar**: categoría **Publicidad / Comercial**, vídeo MP4 directo desde Cloudflare R2 con controles personalizados y galería de 16 stills con lightbox; créditos ES/FR/EN y bloque preparado para más cargos.
 - **Richard Gere — ONU-Hábitat**: categoría **Branded Content / Publicidad**, modal nativo con vídeo desde R2 y crédito base «Director de fotografía: Nicolás Melo»; incluye `VideoObject` JSON-LD con `contentUrl` de R2.
 - **Savida**: categoría **Branded Content / Publicidad**, modal nativo con vídeo vertical desde R2 y crédito base «Director de fotografía: Nicolás Melo»; incluye `VideoObject` JSON-LD con `contentUrl` de R2.
 - **Melo's — Micro documental**: categoría **Branded Content / Publicidad**, modal nativo con vídeo desde R2 y crédito base «Director de fotografía: Nicolás Melo»; incluye `VideoObject` JSON-LD con `contentUrl` de R2.
 - Los créditos están en `.music-credits__grid` (dos columnas en escritorio, una en móvil) y `.music-credits__notes`. Los rótulos de función y las notas se traducen en ES/FR/EN con claves `credit.*`; los nombres propios, cargos de marca y títulos de obra se mantienen.
-- Los enlaces de vuelta de Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía y Noche no te vayas apuntan a `narrativa.html`; los de Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride, a `musica.html`, y los de Richard Gere — ONU-Hábitat, Savida, Melo's — Micro documental, Scarlette Bonnie, Dani Novoa — Fashion Film y Cerveza Patanel, a `branded-content.html`.
+- Los enlaces de vuelta de Infama, Expiación, A Rececho, Haerentia, La Cita, La Silla Vacía y Noche no te vayas apuntan a `narrativa.html`; los de Míniver, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride, a `musica.html`, y los de Richard Gere — ONU-Hábitat, Savida, Melo's — Micro documental, Scarlette Bonnie, Dani Novoa — Fashion Film, Cerveza Patanel y Cerveza Ámbar, a `branded-content.html`.
 - Los títulos visibles de proyecto y de modal no usan guiones bajos. Los identificadores originales de YouTube y el handle de Script de La Silla se conservan tal cual.
 
 ## Contacto y contenido provisional
@@ -179,25 +183,25 @@ El idioma inicial es `fr` o `en` si el navegador lo pide o si es la última elec
 El selector ES/FR/EN es en cliente: hay una sola URL por página. El inglés usa el locale `en_US`. Si en el futuro se quiere SEO multilingüe real, habría que crear versiones estáticas `/fr/` y `/en/` con `hreflang`.
 
 ## SEO y rendimiento
-- `sitemap.xml` incluye las 26 URLs reales con `lastmod`, y `robots.txt` permite el rastreo y apunta al sitemap. Las redirecciones `publi.html`, `proyectos.html` y `sobre-mi.html` quedan fuera.
+- `sitemap.xml` incluye las 27 URLs reales con `lastmod`, y `robots.txt` permite el rastreo y apunta al sitemap. Las redirecciones `publi.html`, `proyectos.html` y `sobre-mi.html` quedan fuera.
 - Cada página real tiene `title`, `meta description`, canonical, Open Graph y Twitter Cards únicos; las redirecciones están marcadas con `noindex`.
-- Home y Contacto incluyen `Person` JSON-LD con `sameAs` a Instagram, LinkedIn y YouTube. Showreel y las 17 fichas con vídeo incluyen `VideoObject` con el póster, la URL de R2 o el `embedUrl` de YouTube.
+- Home y Contacto incluyen `Person` JSON-LD con `sameAs` a Instagram, LinkedIn y YouTube. Showreel y las 18 fichas con vídeo incluyen `VideoObject` con el póster, la URL de R2 o el `embedUrl` de YouTube.
 - Las imágenes usan pósters JPEG optimizados, `loading="lazy"`, `decoding="async"` y `alt` descriptivo traducido ES/FR/EN. El póster del hero del home se precarga con `fetchpriority="high"`.
 - Los vídeos usan `preload="metadata"` y el JS de la página se carga con `defer`. La fuente local Jost ya usa `font-display: swap`.
 - Analítica Cloudflare Web Analytics sin cookies y sin píxeles publicitarios.
 
 ## Legal, cookies y analítica
-- Las páginas legales son `aviso-legal.html`, `politica-privacidad.html` y `politica-cookies.html`; están enlazadas en el footer de las 26 páginas reales y redactadas en español como versión de referencia.
+- Las páginas legales son `aviso-legal.html`, `politica-privacidad.html` y `politica-cookies.html`; están enlazadas en el footer de las 27 páginas reales y redactadas en español como versión de referencia.
 - Las páginas legales no incluyen NIF, DNI ni domicilio. No añadir datos fiscales personales sin indicación expresa.
 - La web no usa cookies de análisis ni de terceros. La analítica activa es Cloudflare Web Analytics (Cloudflare, Inc.), con `type='module'`, sin cookies y sin identificadores persistentes; no requiere banner. FormSubmit no añade cookies. La preferencia de idioma se guarda en `localStorage` (`nm-lang`), no en una cookie.
 - El contacto incluye email, teléfono, redes sociales y un formulario con FormSubmit. La casilla «He leído y acepto la política de privacidad» no está premarcada y enlaza a `politica-privacidad.html`. El tratamiento (finalidad, base jurídica y proveedor) está documentado en la política de privacidad.
-- **Cloudflare Web Analytics (activo, sin cookies, sin banner)**: instalado con el token `d313039e20374446ac3fe36c6a2b6806` en las 26 páginas reales, justo antes de `</body>`:
+- **Cloudflare Web Analytics (activo, sin cookies, sin banner)**: instalado con el token `d313039e20374446ac3fe36c6a2b6806` en las 27 páginas reales, justo antes de `</body>`:
   ```html
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d313039e20374446ac3fe36c6a2b6806"}'></script>
   <!-- End Cloudflare Web Analytics -->
   ```
-- Plausible ya no está activo: su script se ha retirado de las 26 páginas y no se carga en las redirecciones legacy.
+- Plausible ya no está activo: su script se ha retirado de las 27 páginas y no se carga en las redirecciones legacy.
 - **Umami (alternativa futura, sin cookies, sin banner)**: añadir una línea equivalente con el ID del sitio; también puede autoalojarse:
   ```html
   <script defer src="https://cloud.umami.is/script.js" data-website-id="UUID_DEL_SITIO" data-domains="nicomelo.com"></script>
@@ -219,7 +223,7 @@ El selector ES/FR/EN es en cliente: hay una sola URL por página. El inglés usa
 - `prefers-reduced-motion`: no se inicia el vídeo (queda el poster), se desactivan animaciones y scroll suave.
 - El modal reproductor (donde existe) y el menú móvil atrapan el foco, se cierran con Escape y devuelven el foco al elemento que los abrió.
 - Cada página tiene un único `h1`; la navegación marca la página activa con `aria-current="page"`.
-- En las fichas con modal de YouTube, los controles son botones nativos con `aria-label` traducidos, la barra de progreso es un `input[type=range]` y el iframe queda fuera del recorrido de teclado; el enlace de play abre YouTube si no hay JavaScript. Showreel, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Cerveza Patanel y las dos fichas de Publicidad usan los controles nativos de `<video>`. A Rececho, Míniver y Rodricc usan el iframe estándar de YouTube. Las nuevas fichas de Branded Content usan el modal nativo con controles propios.
+- En las fichas con modal de YouTube, los controles son botones nativos con `aria-label` traducidos, la barra de progreso es un `input[type=range]` y el iframe queda fuera del recorrido de teclado; el enlace de play abre YouTube si no hay JavaScript. Showreel, Haerentia, La Cita, La Silla Vacía, Noche no te vayas, Cerveza Patanel y las dos fichas de Publicidad usan los controles nativos de `<video>`. A Rececho, Míniver y Rodricc usan el iframe estándar de YouTube. Las nuevas fichas de Branded Content usan el modal nativo con controles propios. Cerveza Ámbar usa un reproductor inline con controles propios y galería con lightbox accesible.
 - Enlace «Saltar al contenido», `aria-label` en navegación, selector de idioma, botón de menú, modal y botón de copiar; foco visible; imágenes con `alt` descriptivo traducido; las tarjetas de proyecto muestran su título/categoría al recibir foco o en dispositivos sin hover.
 
 ## Probar en local
