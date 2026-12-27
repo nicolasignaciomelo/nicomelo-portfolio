@@ -186,7 +186,8 @@ button { color: inherit; font: inherit; }
     border-color .32s cubic-bezier(0.215, 0.61, 0.355, 1),
     -webkit-backdrop-filter .32s cubic-bezier(0.215, 0.61, 0.355, 1),
     backdrop-filter .32s cubic-bezier(0.215, 0.61, 0.355, 1),
-    text-shadow .32s cubic-bezier(0.215, 0.61, 0.355, 1);
+    text-shadow .32s cubic-bezier(0.215, 0.61, 0.355, 1),
+    box-shadow .32s cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 .site-header::before {
   content: "";
@@ -206,6 +207,7 @@ button { color: inherit; font: inherit; }
   border-bottom-color: rgba(252, 251, 250, .14);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .32);
   text-shadow: none;
 }
 .site-header.is-scrolled::before {
@@ -226,6 +228,7 @@ body.no-hero .site-header.is-scrolled {
   border-bottom-color: rgba(252, 251, 250, .14);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+  box-shadow: none;
   text-shadow: none;
 }
 body.no-hero .site-header::before {

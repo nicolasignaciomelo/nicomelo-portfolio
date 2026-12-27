@@ -1238,7 +1238,7 @@
 
   /* Cabecera y botón volver arriba: fondo/visibilidad al hacer scroll */
   (function setupHeader() {
-    var header = document.getElementById("siteHeader");
+    var header = document.querySelector(".site-header");
     var backToTop = document.querySelector(".back-to-top");
     if (!header && !backToTop) return;
 
@@ -1265,6 +1265,8 @@
 
     window.addEventListener("scroll", requestHeaderUpdate, { passive: true });
     window.addEventListener("resize", requestHeaderUpdate, { passive: true });
+    window.addEventListener("load", requestHeaderUpdate);
+    window.addEventListener("pageshow", requestHeaderUpdate);
     updateHeader();
 
     if (backToTop) {
