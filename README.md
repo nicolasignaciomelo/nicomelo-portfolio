@@ -73,8 +73,8 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `assets/posters/richard-gere-onu-habitat.jpg` | Póster nativo 1280×676 de «Richard Gere — ONU-Hábitat». |
 | `assets/posters/savida.jpg` | Póster vertical 1080×1920 de «Savida». |
 | `assets/posters/melos-micro-documental.jpg` | Póster nativo 1280×824 de «Melo's — Micro documental». |
-| `assets/instagram/instagram-01.jpg`…`instagram-06.jpg` | Seis imágenes 1080×1350 (4:5) del carrusel; se sustituyen manualmente por publicaciones reales manteniendo los nombres. |
-| `assets/instagram/instagram-placeholder.jpg` | Monograma NM de respaldo para el carrusel; solo se muestra si una de las seis imágenes falla o no existe. |
+| `assets/instagram/instagram-2026-01.jpg`…`instagram-2026-07.jpg` | Siete imágenes 4:5 (1080×1350; las piezas 04 y 07 son menores para no ampliarlas) del carrusel. |
+| `assets/instagram/instagram-placeholder.jpg` | Monograma NM de respaldo para el carrusel; solo se muestra si una de las siete imágenes falla o no existe. |
 | `assets/img/nico-bio.jpg` | Imagen optimizada de la bio de Contacto (1080 × 1489). |
 | `assets/projects/w1.svg`…`w6.svg` | Placeholders gráficos legacy, retirados de las páginas y no referenciados actualmente. |
 | `CNAME` | Dominio personalizado de GitHub Pages. **No lo borres.** |
@@ -167,11 +167,11 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - FormSubmit no añade cookies. El formulario no almacena los datos en una base de datos propia.
 
 ## Instagram en la Home
-- La sección aparece después del CTA «Hablemos / Rodemos» y antes del footer. Tiene la etiqueta pequeña «Últimas publicaciones», un carrusel horizontal de 6 imágenes con `scroll-snap`, botones «‹ / ›», contador `01 / 06`, soporte de teclado (flechas izquierda/derecha, Inicio y Fin) y el enlace «Ver más en Instagram».
+- La sección aparece después del CTA «Hablemos / Rodemos» y antes del footer. Tiene la etiqueta pequeña «Últimas publicaciones», un carrusel horizontal de 7 imágenes con `scroll-snap`, botones «‹ / ›», contador `01 / 07`, soporte de teclado (flechas izquierda/derecha, Inicio y Fin) y el enlace «Ver más en Instagram».
 - El carrusel muestra 3 tarjetas a la vez en escritorio, 2 en tablet y 1 con un ligero asomo de la siguiente en móvil. Las tarjetas tienen proporción 4:5, sin autoplay. Los botones y el contador se actualizan al deslizar; el contador indica la primera publicación visible y `prefers-reduced-motion` desactiva el desplazamiento suave.
-- Las seis imágenes se sustituyen manualmente en `assets/instagram/instagram-01.jpg` … `instagram-06.jpg`; no hay Action, API, tokens ni feed dinámico. Si una imagen no existe o falla, se usa el fallback NM. No se usan iframes, scripts ni recursos de Instagram/Meta. Las tarjetas enlazan al perfil y se abren fuera del sitio con `rel="noopener noreferrer"`; el CTA superior apunta a `https://www.instagram.com/soyelmelo_/`.
-- `assets/instagram/instagram-placeholder.jpg` es el fallback NM. HTML y JS lo usan solo cuando una imagen no existe o falla la carga; si las seis existen, el fallback no se activa. La carpeta incluye una nota breve en `assets/instagram/README.md`.
-- El `alt` genérico y traducido es «Publicación de Instagram de Nicolás Melo» / «Publication Instagram de Nicolás Melo» / «Instagram post by Nicolás Melo» mediante `instagram.alt` en `assets/app.js`. Si quieres descripciones por imagen, crea claves `instagram.alt1`…`instagram.alt6` y cambia cada atributo.
+- Las siete imágenes se sustituyen manualmente en `assets/instagram/instagram-2026-01.jpg` … `instagram-2026-07.jpg`; no hay Action, API, tokens ni feed dinámico. Si una imagen no existe o falla, se usa el fallback NM. No se usan iframes, scripts ni recursos de Instagram/Meta. Las tarjetas enlazan al perfil y se abren fuera del sitio con `rel="noopener noreferrer"`; el CTA superior apunta a `https://www.instagram.com/soyelmelo_/`.
+- `assets/instagram/instagram-placeholder.jpg` es el fallback NM. HTML y JS lo usan solo cuando una imagen no existe o falla la carga; si las siete existen, el fallback no se activa. La carpeta incluye una nota breve en `assets/instagram/README.md`.
+- El `alt` genérico y traducido es «Publicación de Instagram de Nicolás Melo» / «Publication Instagram de Nicolás Melo» / «Instagram post by Nicolás Melo» mediante `instagram.alt` en `assets/app.js`. Si quieres descripciones por imagen, crea claves `instagram.alt1`…`instagram.alt7` y cambia cada atributo.
 - El handle correcto en todo el sitio es `@soyelmelo_`; se usa en el footer, en `contacto.html`, en el CTA de la sección y en el `sameAs` del JSON-LD `Person`.
 
 ## Editar textos y traducciones
