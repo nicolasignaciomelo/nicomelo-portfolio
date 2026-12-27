@@ -698,6 +698,54 @@ body.no-hero .site-header::before {
   opacity: 1;
   transform: none;
 }
+.selection-feature .project-card {
+  aspect-ratio: 21 / 9;
+}
+.selection-carousel {
+  --selection-gap: clamp(.4rem, 1vw, .85rem);
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+}
+.selection-carousel__viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.selection-carousel__viewport::-webkit-scrollbar { display: none; }
+.selection-carousel__viewport:focus { outline: none; }
+.selection-carousel__viewport:focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: 4px;
+}
+.selection-carousel__track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--selection-gap);
+}
+.selection-carousel__slide {
+  flex: 0 0 calc((100% - (2 * var(--selection-gap))) / 3);
+  width: auto;
+  min-width: 0;
+  height: auto;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+@media (max-width: 1100px) {
+  .selection-carousel__slide {
+    flex-basis: calc((100% - var(--selection-gap)) / 2);
+  }
+}
+@media (max-width: 720px) {
+  .selection-feature .project-card {
+    aspect-ratio: 16 / 9;
+  }
+  .selection-carousel__slide {
+    flex-basis: calc(100% / 1.2 - var(--selection-gap));
+  }
+}
 .projects__footer { display: flex; justify-content: flex-end; margin-top: clamp(2rem, 4vw, 3rem); }
 
 /* Estado vacío de categorías preparadas */
@@ -2490,6 +2538,7 @@ body.no-hero .site-header::before {
   .music-poster:hover .music-poster__img { transform: none; }
   .music-poster:hover .music-poster__play { transform: translate(-50%, -50%); }
   .instagram-carousel__viewport { scroll-behavior: auto; }
+  .selection-carousel__viewport { scroll-behavior: auto; }
   .instagram-carousel__item:hover .instagram-carousel__img,
   .instagram-carousel__item:focus-visible .instagram-carousel__img { transform: none; }
   .video-player__paused:hover .video-player__center-play { transform: none; }

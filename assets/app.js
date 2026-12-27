@@ -157,6 +157,10 @@
       "selection.eyebrow": "SELECCIÓN",
       "selection.title": "PIEZAS DESTACADAS",
       "selection.description": "Showreel, narrativa y música. Dirección de fotografía en Madrid y Barcelona.",
+      "selection.carousel": "Carrusel de piezas destacadas",
+      "selection.controls": "Controles del carrusel",
+      "selection.prev": "Proyecto anterior",
+      "selection.next": "Proyecto siguiente",
       "about.title": "SOBRE MÍ",
       "about.imageAlt": "Nicolás Melo, director de fotografía, durante un rodaje en un bosque.",
       "about.bio1": "Soy Nicolás Melo, director de fotografía afincado en Madrid y disponible para rodar en toda España.",
@@ -550,6 +554,10 @@
       "selection.eyebrow": "SÉLECTION",
       "selection.title": "PIÈCES SÉLECTIONNÉES",
       "selection.description": "Showreel, narration et musique. Direction de la photographie à Madrid et Barcelone.",
+      "selection.carousel": "Carrousel des pièces sélectionnées",
+      "selection.controls": "Contrôles du carrousel",
+      "selection.prev": "Projet précédent",
+      "selection.next": "Projet suivant",
       "about.title": "À PROPOS",
       "about.imageAlt": "Nicolás Melo, directeur de la photographie, pendant un tournage en forêt.",
       "about.bio1": "Je suis Nicolás Melo, directeur de la photographie basé à Madrid et disponible pour tourner dans toute l’Espagne.",
@@ -943,6 +951,10 @@
       "selection.eyebrow": "SELECTION",
       "selection.title": "FEATURED WORK",
       "selection.description": "Showreel, narrative and music. Cinematography in Madrid and Barcelona.",
+      "selection.carousel": "Featured work carousel",
+      "selection.controls": "Carousel controls",
+      "selection.prev": "Previous project",
+      "selection.next": "Next project",
       "about.title": "ABOUT",
       "about.imageAlt": "Nicolás Melo, director of photography, on set in a forest.",
       "about.bio1": "I am Nicolás Melo, a director of photography based in Madrid and available to shoot across Spain.",
@@ -2621,6 +2633,80 @@
   var prev = document.getElementById("instagramPrev");
   var next = document.getElementById("instagramNext");
   var counter = document.getElementById("instagramCounter");
+  var reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var ticking = false;
+
+  function pad(value) {
+    return (value < 10 ? "0" : "") + value;
+  }
+  function step() {
+    if (items.length < 2) return items[0].getBoundingClientRect().width;
+    return items[1].offsetLeft - items[0].offsetLeft;
+  }
+  function maxIndex() {
+    var size = Math.max(1, step());
+    return Math.max(0, Math.round((viewport.scrollWidth - viewport.clientWidth) / size));
+  }
+  function currentIndex() {
+    var size = Math.max(1, step());
+    return Math.min(maxIndex(), Math.max(0, Math.round(viewport.scrollLeft / size)));
+  }
+  function update() {
+    var index = currentIndex();
+    if (counter) counter.textContent = pad(index + 1) + " / " + pad(total);
+    if (prev) prev.disabled = index <= 0;
+    if (next) next.disabled = index >= maxIndex();
+  }
+  function goTo(index) {
+    var target = Math.min(maxIndex(), Math.max(0, index));
+    viewport.scrollTo({
+      left: target * Math.max(1, step()),
+      behavior: reduceMotion && reduceMotion.matches ? "auto" : "smooth"
+    });
+  }
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      ticking = false;
+      update();
+    });
+  }
+
+  if (prev) prev.addEventListener("click", function () { goTo(currentIndex() - 1); });
+  if (next) next.addEventListener("click", function () { goTo(currentIndex() + 1); });
+  viewport.addEventListener("scroll", onScroll, { passive: true });
+  viewport.addEventListener("keydown", function (event) {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      goTo(currentIndex() - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      goTo(currentIndex() + 1);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      goTo(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      goTo(maxIndex());
+    }
+  });
+  window.addEventListener("resize", function () {
+    window.requestAnimationFrame(update);
+  });
+  update();
+})();
+(function () {
+  var track = document.getElementById("selectionTrack");
+  var viewport = document.getElementById("selectionViewport");
+  if (!track || !viewport) return;
+  var items = track.children;
+  var total = items.length;
+  if (!total) return;
+  var prev = document.getElementById("selectionPrev");
+  var next = document.getElementById("selectionNext");
+  var counter = document.getElementById("selectionCounter");
   var reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   var ticking = false;
 
