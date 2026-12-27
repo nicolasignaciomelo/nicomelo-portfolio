@@ -698,6 +698,9 @@ body.no-hero .site-header::before {
   opacity: 1;
   transform: none;
 }
+.selection-block + .selection-block {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
 .selection-feature .project-card {
   aspect-ratio: 21 / 9;
 }
