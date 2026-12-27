@@ -152,10 +152,33 @@
           <h1 class="section-title" id="showreel-title"><span data-i18n="showreel.title">SHOWREEL</span><span class="sr-only" data-i18n="showreel.h1Suffix"> — Nicolás Melo, director de fotografía</span></h1>
           <p class="page-desc" data-i18n="showreel.description">Reel completo como director de fotografía. Una selección de trabajos en ficción, videoclip y moda.</p>
         </header>
-        <video class="project-video project-video--showreel" controls preload="metadata" playsinline poster="assets/posters/showreel.jpg" width="3840" height="2160" aria-label="Showreel 2026">
-          <source src="https://pub-51c9199f03a24ca8a08aa63f84f72d41.r2.dev/Videos/REEL_2026_WEB.mp4" type="video/mp4">
-          <a href="https://pub-51c9199f03a24ca8a08aa63f84f72d41.r2.dev/Videos/REEL_2026_WEB.mp4" data-i18n="project.playVideo">Ver el vídeo</a>
-        </video>
+        <div class="video-player video-player--native video-player--inline" data-inline-video>
+          <div class="video-player__stage">
+            <video class="video-player__native" preload="metadata" playsinline poster="assets/posters/showreel.jpg" width="3840" height="2160" aria-label="Showreel 2026">
+              <source src="https://pub-51c9199f03a24ca8a08aa63f84f72d41.r2.dev/Videos/REEL_2026_WEB.mp4" type="video/mp4">
+              <a href="https://pub-51c9199f03a24ca8a08aa63f84f72d41.r2.dev/Videos/REEL_2026_WEB.mp4" data-i18n="project.playVideo">Ver el vídeo</a>
+            </video>
+            <div class="video-player__error" data-video-error role="alert" hidden>
+              <span data-i18n="player.error">No se pudo cargar el vídeo.</span>
+              <a href="https://pub-51c9199f03a24ca8a08aa63f84f72d41.r2.dev/Videos/REEL_2026_WEB.mp4" data-video-fallback data-i18n="project.playVideo">Ver el vídeo</a>
+            </div>
+          </div>
+          <div class="video-player__controls video-player__controls--native">
+            <button class="video-player__btn" type="button" data-video-play aria-label="Reproducir" data-i18n-aria-label="player.play">
+              <svg class="video-player__icon video-player__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="video-player__icon video-player__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <input class="video-player__progress" data-video-progress type="range" min="0" max="100" step="0.1" value="0" aria-label="Progreso del vídeo" data-i18n-aria-label="player.progress">
+            <span class="video-player__time" data-video-time aria-hidden="true">0:00 / 0:00</span>
+            <button class="video-player__btn" type="button" data-video-mute aria-label="Silenciar" data-i18n-aria-label="player.mute">
+              <svg class="video-player__icon video-player__icon--volume" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <svg class="video-player__icon video-player__icon--muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <button class="video-player__btn" type="button" data-video-fullscreen aria-label="Pantalla completa" data-i18n-aria-label="player.fullscreen">
+              <svg class="video-player__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
