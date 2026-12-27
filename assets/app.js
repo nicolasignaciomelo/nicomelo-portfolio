@@ -44,6 +44,7 @@
       "meta.haerentia.title": "Haerentia — Nicolás Melo",
       "meta.haerentia.desc": "Haerentia, cortometraje con Nicolás Melo como director de fotografía.",
       "skip": "Saltar al contenido",
+      "backToTop": "Volver arriba",
       "lang.label": "Idioma",
       "nav.label": "Principal",
       "nav.showreel": "SHOWREEL",
@@ -406,6 +407,7 @@
       "meta.haerentia.title": "Haerentia — Nicolás Melo",
       "meta.haerentia.desc": "Haerentia, court-métrage avec Nicolás Melo comme directeur de la photographie.",
       "skip": "Aller au contenu",
+      "backToTop": "Retour en haut",
       "lang.label": "Langue",
       "nav.label": "Navigation",
       "nav.showreel": "SHOWREEL",
@@ -768,6 +770,7 @@
       "meta.haerentia.title": "Haerentia — Nicolás Melo",
       "meta.haerentia.desc": "Haerentia, a short film with Nicolás Melo as director of photography.",
       "skip": "Skip to content",
+      "backToTop": "Back to top",
       "lang.label": "Language",
       "nav.label": "Main",
       "nav.showreel": "SHOWREEL",
@@ -1230,17 +1233,25 @@
     }
   }
 
-  /* Cabecera: fondo al hacer scroll */
+  /* Cabecera y botón volver arriba: fondo/visibilidad al hacer scroll */
   (function setupHeader() {
     var header = document.getElementById("siteHeader");
-    if (!header) return;
+    var backToTop = document.querySelector(".back-to-top");
+    if (!header && !backToTop) return;
 
     var ticking = false;
 
     function updateHeader() {
       ticking = false;
-      if (window.pageYOffset > 24) header.classList.add("is-scrolled");
-      else header.classList.remove("is-scrolled");
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (header) {
+        if (y > 24) header.classList.add("is-scrolled");
+        else header.classList.remove("is-scrolled");
+      }
+      if (backToTop) {
+        if (y > 400) backToTop.classList.add("is-visible");
+        else backToTop.classList.remove("is-visible");
+      }
     }
 
     function requestHeaderUpdate() {
@@ -1252,6 +1263,26 @@
     window.addEventListener("scroll", requestHeaderUpdate, { passive: true });
     window.addEventListener("resize", requestHeaderUpdate, { passive: true });
     updateHeader();
+
+    if (backToTop) {
+      var reducedMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+      function scrollToTop(event) {
+        if (event) event.preventDefault();
+        window.scrollTo({
+          top: 0,
+          behavior: reducedMotion && reducedMotion.matches ? "auto" : "smooth"
+        });
+      }
+
+      backToTop.addEventListener("click", scrollToTop);
+      backToTop.addEventListener("keydown", function (event) {
+        if (event.key === " " || event.key === "Spacebar" || event.code === "Space") {
+          event.preventDefault();
+          scrollToTop(event);
+        }
+      });
+    }
   })();
 
   /* Menú móvil */

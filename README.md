@@ -82,6 +82,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 
 - La marca `NICO MELO` de la cabecera (y del menú móvil) enlaza siempre a `index.html`.
 - La cabecera de la Home se muestra transparente sobre el hero con un degradado y `text-shadow`; al superar 24 px de scroll recibe `.is-scrolled` con fondo `rgba(10,10,10,.88)`, blur y borde inferior. Las páginas interiores llevan `body.no-hero` y muestran la cabecera siempre sólida en `#0A0A0A`, sin degradado.
+- Las 26 páginas reales incluyen un botón fijo «Volver arriba» (`href="#top"`, `id="top"` en el `<body>`). Aparece cuando `window.scrollY > 400`, usa scroll suave y respeta `prefers-reduced-motion`; no se añade a las 3 redirecciones.
 - El menú superior y el menú móvil tienen exactamente cinco entradas: `SHOWREEL` → `showreel.html`, `NARRATIVA`/`NARRATIVE` → `narrativa.html`, `MÚSICA`/`MUSIQUE`/`MUSIC` → `musica.html`, `PUBLICIDAD`/`PUBLICITÉ`/`ADVERTISING` → `branded-content.html` y `CONTACTO`/`CONTACT` → `contacto.html`. La página actual se marca con `aria-current="page"`.
 - El botón `SCROLL` del hero baja a la sección `#seleccion` del home mediante JavaScript. Se conservan los anclajes heredados `#proyectos` y `#trabajos` dentro de esa sección para enlaces antiguos.
 - El home contiene: hero con showreel, selección de tres piezas, CTA `HABLEMOS / RODEMOS` (FR `PARLONS / TOURNONS`, EN `LET'S TALK / LET'S SHOOT`) y footer. No muestra créditos.
