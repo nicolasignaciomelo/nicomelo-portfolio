@@ -2570,7 +2570,7 @@
       current = (index + triggers.length) % triggers.length;
       var source = triggers[current].querySelector("img");
       if (!source || !image) return;
-      image.src = source.currentSrc || source.src;
+      image.src = source.getAttribute("data-lightbox-src") || source.currentSrc || source.src;
       image.alt = source.alt;
       if (caption) caption.textContent = source.alt;
       if (counter) counter.textContent = pad(current + 1) + " / " + pad(triggers.length);
