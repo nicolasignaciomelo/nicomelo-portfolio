@@ -175,7 +175,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - Archivos: `brief-9f3k2x.html` y `assets/brief-form.js`.
 - El formulario genera un PDF en el cliente con jsPDF. El PDF usa Helvetica estándar, texto nativo, compresión y no incrusta imágenes ni capturas; las referencias se incluyen como texto. En la prueba de humo ocupó unos 4 KB y una página A4. El resumen también viaja en el cuerpo del correo.
 - Campos obligatorios: nombre y empresa, email, tipo de proyecto, descripción, referencias, fechas, localización y política de privacidad. El presupuesto es opcional y el honeypot es `_gotcha`.
-- El PDF se adjunta con la variable `brief_pdf` y el nombre de archivo con `brief_pdf_filename`.
+- El envío a EmailJS no adjunta PDF: envía `summary` (resumen breve) y `brief_text` (todos los campos ordenados). El PDF de jsPDF se genera solo bajo demanda con el botón «Descargar PDF» y se guarda localmente; no se envía.
 
 ### Configurar EmailJS
 
@@ -184,18 +184,14 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
    - **To Email:** `nicolasignacio.melo@gmail.com`
    - **Subject:** `{{subject}}`
    - **Reply To:** `{{from_email}}`
-   - **Body:** `{{summary}}` (o una versión HTML con los campos: `{{name_company}}`, `{{from_email}}`, `{{project_type}}`, `{{description}}`, `{{references}}`, `{{shoot_dates}}`, `{{location}}`, `{{budget}}`, `{{submitted_at}}`).
-   - **Attachments → Add attachment → Variable Attachment**:
-     - Parameter name: `brief_pdf`
-     - Content type: `application/pdf`
-     - Filename: `{{brief_pdf_filename}}`
+   - **Body:** `{{brief_text}}` (texto completo). También se envía `{{summary}}` como resumen breve y `{{from_email}}` para Reply To.
 3. Copiar la **Public Key** desde **Account → General**.
 4. Pegar las tres claves en `assets/brief-form.js`, sustituyendo los placeholders `YOUR_EMAILJS_SERVICE_ID`, `YOUR_EMAILJS_TEMPLATE_ID` y `YOUR_EMAILJS_PUBLIC_KEY`. No hay credenciales reales en el repositorio.
 5. Probar el formulario. El botón no envía si faltan claves: mostrará el aviso de configuración pendiente.
 
-**Plan de EmailJS:** los adjuntos no están disponibles en el plan gratuito y el plan Personal permite hasta 500 KB. Para enviar el PDF hace falta al menos el plan Personal. La cuenta gratuita limita además cada petición a 50 KB.
+**Plan de EmailJS:** el envío es solo texto, sin adjuntos, así que el plan gratuito es suficiente. La cuenta gratuita limita cada petición a 50 KB y permite 200 peticiones al mes; el brief de texto queda muy por debajo.
 
-**Privacidad:** la política de privacidad ya recoge el formulario de brief, EmailJS y el envío del PDF adjunto, además de FormSubmit para el formulario de contacto. La página se mantiene oculta, pero `README.md` también se sirve públicamente en GitHub Pages.
+**Privacidad:** la política de privacidad ya recoge el formulario de brief, EmailJS y el envío del contenido en el cuerpo del correo, además de FormSubmit para el formulario de contacto. La página se mantiene oculta, pero `README.md` también se sirve públicamente en GitHub Pages.
 
 ## Instagram en la Home
 - La sección aparece después del CTA «Hablemos / Rodemos» y antes del footer. Tiene la etiqueta pequeña «Últimas publicaciones», un carrusel horizontal de 7 imágenes con `scroll-snap`, botones «‹ / ›», contador `01 / 07`, soporte de teclado (flechas izquierda/derecha, Inicio y Fin) y el enlace «Ver más en Instagram».

@@ -13,6 +13,7 @@
 
   var status = document.getElementById("briefStatus");
   var submitButton = document.getElementById("briefSubmit");
+  var downloadButton = document.getElementById("briefDownload");
   var fields = {
     nameCompany: document.getElementById("briefNameCompany"),
     email: document.getElementById("briefEmail"),
@@ -247,7 +248,7 @@
     addField("Política de privacidad", data.privacy ? "Aceptada" : "No aceptada");
 
     return {
-      dataUrl: doc.output("datauristring"),
+      doc: doc,
       filename: "brief-proyecto-" + fileStamp(data.submittedAt) + ".pdf",
       pages: doc.getNumberOfPages(),
       dateText: dateText
@@ -258,21 +259,49 @@
     return [
       "Brief de proyecto — Nicolás Melo",
       "Fecha de envío: " + dateText,
+      "Nombre y empresa: " + data.nameCompany,
+      "Email: " + data.email,
+      "Tipo de proyecto: " + data.projectType,
+      "Presupuesto orientativo: " + (data.budget || "No indicado")
+    ].join("\n");
+  }
+
+  function buildBriefText(data, dateText) {
+    return [
+      "Brief de proyecto — Nicolás Melo",
+      "Fecha de envío: " + dateText,
       "",
       "Nombre y empresa: " + data.nameCompany,
-      "Email de contacto: " + data.email,
+      "Email: " + data.email,
       "Tipo de proyecto: " + data.projectType,
-      "Fechas estimadas de rodaje: " + data.shootDates,
-      "Localización prevista: " + data.location,
-      "Presupuesto orientativo: " + (data.budget || "No indicado"),
-      "Política de privacidad: Aceptada",
       "",
       "Descripción del proyecto:",
       data.description,
       "",
       "Referencias visuales o enlaces:",
-      data.references
+      data.references,
+      "",
+      "Fechas estimadas de rodaje: " + data.shootDates,
+      "Localización prevista: " + data.location,
+      "Presupuesto orientativo: " + (data.budget || "No indicado"),
+      "Política de privacidad: " + (data.privacy ? "Aceptada" : "No aceptada")
     ].join("\n");
+  }
+
+  if (downloadButton) {
+    downloadButton.addEventListener("click", function () {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        setStatus("brief.pdfError", "error");
+        return;
+      }
+      try {
+        var data = collect();
+        var pdf = buildPdf(data);
+        pdf.doc.save(pdf.filename);
+      } catch (error) {
+        setStatus("brief.pdfError", "error");
+      }
+    });
   }
 
   form.addEventListener("submit", function (event) {
@@ -290,34 +319,18 @@
       setStatus("brief.config", "error");
       return;
     }
-    if (!window.emailjs || !window.jspdf || !window.jspdf.jsPDF) {
+    if (!window.emailjs) {
       setStatus("brief.error", "error");
       return;
     }
 
     var data = collect();
-    var pdf;
-    try {
-      pdf = buildPdf(data);
-    } catch (error) {
-      setStatus("brief.error", "error");
-      return;
-    }
-
+    var dateText = formatDateTime(data.submittedAt);
     var params = {
       subject: "Brief de proyecto — " + data.nameCompany,
-      name_company: data.nameCompany,
       from_email: data.email,
-      project_type: data.projectType,
-      description: data.description,
-      references: data.references,
-      shoot_dates: data.shootDates,
-      location: data.location,
-      budget: data.budget || "No indicado",
-      submitted_at: pdf.dateText,
-      summary: buildSummary(data, pdf.dateText),
-      brief_pdf_filename: pdf.filename,
-      brief_pdf: pdf.dataUrl
+      summary: buildSummary(data, dateText),
+      brief_text: buildBriefText(data, dateText)
     };
 
     setSubmitting(true);
