@@ -25,6 +25,8 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `branded-content.html` | Categoría Publicidad: bloques Comerciales (Cerveza Patanel y Cerveza Ámbar), Moda (Scarlette Bonnie y Dani Novoa — Fashion Film) y Branded Content (Richard Gere — ONU-Hábitat, Savida y Melo's — Micro documental). |
 | `publi.html` | Redirección legacy a `branded-content.html` para no romper enlaces antiguos. |
 | `contacto.html` | Contacto en dos columnas: imagen + datos a la izquierda; bio + formulario a la derecha. Incluye copiado del email y formulario con FormSubmit. |
+| `brief-9f3k2x.html` | Formulario brief oculto: `noindex, nofollow`, fuera del menú y del sitemap; envía un PDF por EmailJS. |
+| `assets/brief-form.js` | Lógica del brief: validación, PDF con jsPDF y envío con EmailJS. |
 | `aviso-legal.html` | Aviso legal: titular, contacto, carácter de portfolio, propiedad intelectual y enlaces. |
 | `politica-privacidad.html` | Política de privacidad: responsable, formulario de contacto, FormSubmit, base jurídica, destinatarios, transferencias, conservación, derechos y AEPD. |
 | `politica-cookies.html` | Política de cookies: Cloudflare Web Analytics y FormSubmit sin cookies; localStorage de idioma. |
@@ -165,6 +167,35 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - La primera vez que se use, FormSubmit envía a `nicolasignacio.melo@gmail.com` un correo de activación; hay que abrir el enlace de ese correo para que los mensajes siguientes se entreguen. El correo de activación no se activa desde el repositorio.
 - Los estados de carga, éxito y error se muestran en la propia página y están traducidos en ES/FR/EN.
 - FormSubmit no añade cookies. El formulario no almacena los datos en una base de datos propia.
+
+## Brief oculto (EmailJS + PDF)
+
+- **URL:** https://nicomelo.com/brief-9f3k2x.html
+- La página lleva `meta robots="noindex, nofollow"`, no está enlazada en la navegación y no se incluye en `sitemap.xml`. Mantiene cabecera sólida y footer.
+- Archivos: `brief-9f3k2x.html` y `assets/brief-form.js`.
+- El formulario genera un PDF en el cliente con jsPDF. El PDF usa Helvetica estándar, texto nativo, compresión y no incrusta imágenes ni capturas; las referencias se incluyen como texto. En la prueba de humo ocupó unos 4 KB y una página A4. El resumen también viaja en el cuerpo del correo.
+- Campos obligatorios: nombre y empresa, email, tipo de proyecto, descripción, referencias, fechas, localización y política de privacidad. El presupuesto es opcional y el honeypot es `_gotcha`.
+- El PDF se adjunta con la variable `brief_pdf` y el nombre de archivo con `brief_pdf_filename`.
+
+### Configurar EmailJS
+
+1. Crear una cuenta en https://www.emailjs.com y abrir **Email Services → Add New Service → Gmail**. Conectar la cuenta de Gmail y copiar el **Service ID**.
+2. Abrir **Email Templates → Create New Template**. Copiar el **Template ID**. Configurar:
+   - **To Email:** `nicolasignacio.melo@gmail.com`
+   - **Subject:** `{{subject}}`
+   - **Reply To:** `{{from_email}}`
+   - **Body:** `{{summary}}` (o una versión HTML con los campos: `{{name_company}}`, `{{from_email}}`, `{{project_type}}`, `{{description}}`, `{{references}}`, `{{shoot_dates}}`, `{{location}}`, `{{budget}}`, `{{submitted_at}}`).
+   - **Attachments → Add attachment → Variable Attachment**:
+     - Parameter name: `brief_pdf`
+     - Content type: `application/pdf`
+     - Filename: `{{brief_pdf_filename}}`
+3. Copiar la **Public Key** desde **Account → General**.
+4. Pegar las tres claves en `assets/brief-form.js`, sustituyendo los placeholders `YOUR_EMAILJS_SERVICE_ID`, `YOUR_EMAILJS_TEMPLATE_ID` y `YOUR_EMAILJS_PUBLIC_KEY`. No hay credenciales reales en el repositorio.
+5. Probar el formulario. El botón no envía si faltan claves: mostrará el aviso de configuración pendiente.
+
+**Plan de EmailJS:** los adjuntos no están disponibles en el plan gratuito y el plan Personal permite hasta 500 KB. Para enviar el PDF hace falta al menos el plan Personal. La cuenta gratuita limita además cada petición a 50 KB.
+
+**Privacidad:** la política de privacidad ya recoge el formulario de brief, EmailJS y el envío del PDF adjunto, además de FormSubmit para el formulario de contacto. La página se mantiene oculta, pero `README.md` también se sirve públicamente en GitHub Pages.
 
 ## Instagram en la Home
 - La sección aparece después del CTA «Hablemos / Rodemos» y antes del footer. Tiene la etiqueta pequeña «Últimas publicaciones», un carrusel horizontal de 7 imágenes con `scroll-snap`, botones «‹ / ›», contador `01 / 07`, soporte de teclado (flechas izquierda/derecha, Inicio y Fin) y el enlace «Ver más en Instagram».
