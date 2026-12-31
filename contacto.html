@@ -21,8 +21,8 @@
   <meta name="twitter:description" content="Contacto y sobre mí: bio de Nicolás Melo, director de fotografía en Madrid, email, teléfono, Instagram y formulario.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%23050505'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='27'%20fill='none'%20stroke='%23f5f5f2'%20stroke-width='1.5'/%3E%3Ctext%20x='32'%20y='39'%20font-family='Helvetica,Arial,sans-serif'%20font-size='20'%20letter-spacing='2'%20fill='%23f5f5f2'%20text-anchor='middle'%3ENM%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/styles.css?v=16">
-  <script src="assets/app.js?v=16" defer></script>
+  <link rel="stylesheet" href="assets/styles.css?v=17">
+  <script src="assets/app.js?v=17" defer></script>
   <noscript>
     <style>
       body.subpage { padding-top: 0; }
@@ -176,18 +176,26 @@
                 <p class="about__text" data-i18n="about.bio1">Director de fotografía chileno afincado en Madrid.</p>
                 <p class="about__text" data-i18n="about.bio2">Estudié Publicidad porque me dijeron que «del cine no se vive». Trabajé unos años como creativo en agencia, me colé en el documental y terminé aquí de todas formas. Desde entonces: cortos, videoclips, spots y lo que venga con una buena historia.</p>
               </div>
+              <div class="contact-chooser" id="contactChooser">
+                <h3 class="contact-chooser__title" id="contactChooserTitle" data-i18n="contact.chooserTitle">¿Qué necesitas?</h3>
+                <div class="contact-chooser__grid" role="group" aria-labelledby="contactChooserTitle">
+                  <button class="contact-choice" type="button" data-contact-choice="quick" aria-controls="contactQuick" aria-expanded="false">
+                    <span class="contact-choice__title" data-i18n="contact.choiceQuickTitle">Primer contacto</span>
+                    <span class="contact-choice__desc" data-i18n="contact.choiceQuickDesc">Consultas rápidas, disponibilidad o saludar.</span>
+                  </button>
+                  <button class="contact-choice" type="button" data-contact-choice="brief" aria-controls="contactBrief" aria-expanded="false">
+                    <span class="contact-choice__title" data-i18n="contact.choiceBriefTitle">Brief de proyecto</span>
+                    <span class="contact-choice__desc" data-i18n="contact.choiceBriefDesc">Fechas, referencias e idea clara para preparar un presupuesto.</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="contact-path" id="contactQuick" hidden>
+                <button class="contact-change" type="button" data-contact-reset>
+                  <span aria-hidden="true">←</span> <span data-i18n="contact.changeOption">Cambiar opción</span>
+                </button>
               <form class="contact-form" id="contactForm" action="https://formsubmit.co/nicolasignacio.melo@gmail.com" method="post" aria-labelledby="contactFormTitle">
                 <h3 class="eyebrow" id="contactFormTitle" data-i18n="contact.formTitle">ESCRÍBEME</h3>
-                <div class="contact-access" role="group" aria-label="Formas de contacto" data-i18n-aria-label="contact.accessLabel">
-                  <a class="contact-access__card" href="#contactName">
-                    <span class="contact-access__title" data-i18n="contact.accessPrimary">Primer contacto</span>
-                    <span class="contact-access__desc" data-i18n="contact.accessPrimaryDesc">Para consultas rápidas, disponibilidad o saludar.</span>
-                  </a>
-                  <a class="contact-access__card" href="brief.html">
-                    <span class="contact-access__title" data-i18n="contact.accessBrief">Brief de proyecto</span>
-                    <span class="contact-access__desc" data-i18n="contact.accessBriefDesc">¿Ya tienes fechas, referencias y una idea clara? Rellena un brief detallado para un presupuesto más preciso.</span>
-                  </a>
-                </div>
                 <div class="contact-form__grid">
                   <div class="contact-form__field">
                     <label class="contact-form__label" for="contactName" data-i18n="contact.formName">Nombre</label>
@@ -232,6 +240,18 @@
                   <p class="contact-form__status" id="contactStatus" role="status" aria-live="polite" aria-atomic="true"></p>
                 </div>
               </form>
+              </div>
+
+              <div class="contact-path" id="contactBrief" hidden>
+                <button class="contact-change" type="button" data-contact-reset>
+                  <span aria-hidden="true">←</span> <span data-i18n="contact.changeOption">Cambiar opción</span>
+                </button>
+                <div class="contact-brief-prompt">
+                  <h3 class="contact-brief-prompt__title" id="contactBriefTitle" tabindex="-1" data-i18n="contact.choiceBriefTitle">Brief de proyecto</h3>
+                  <p class="contact-brief-prompt__desc" data-i18n="contact.choiceBriefDesc">Fechas, referencias e idea clara para preparar un presupuesto.</p>
+                  <a class="contact-brief-prompt__cta" href="brief.html" data-i18n="contact.briefCta">Ir al brief →</a>
+                </div>
+              </div>
             </div>
           </div>
         </section>

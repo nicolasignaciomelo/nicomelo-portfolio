@@ -179,11 +179,13 @@
       "contact.emailLabel": "CORREO / EMAIL",
       "contact.phoneLabel": "TELÉFONO",
       "contact.copy": "COPIAR",
-      "contact.accessLabel": "Formas de contacto",
-      "contact.accessPrimary": "Primer contacto",
-      "contact.accessPrimaryDesc": "Para consultas rápidas, disponibilidad o saludar.",
-      "contact.accessBrief": "Brief de proyecto",
-      "contact.accessBriefDesc": "¿Ya tienes fechas, referencias y una idea clara? Rellena un brief detallado para un presupuesto más preciso.",
+      "contact.chooserTitle": "¿Qué necesitas?",
+      "contact.choiceQuickTitle": "Primer contacto",
+      "contact.choiceQuickDesc": "Consultas rápidas, disponibilidad o saludar.",
+      "contact.choiceBriefTitle": "Brief de proyecto",
+      "contact.choiceBriefDesc": "Fechas, referencias e idea clara para preparar un presupuesto.",
+      "contact.changeOption": "Cambiar opción",
+      "contact.briefCta": "Ir al brief →",
       "contact.formTitle": "ESCRÍBEME",
       "contact.formName": "Nombre",
       "contact.formEmail": "CORREO / EMAIL",
@@ -616,11 +618,13 @@
       "contact.emailLabel": "E-MAIL",
       "contact.phoneLabel": "TÉLÉPHONE",
       "contact.copy": "COPIER",
-      "contact.accessLabel": "Modes de contact",
-      "contact.accessPrimary": "Premier contact",
-      "contact.accessPrimaryDesc": "Pour des demandes rapides, disponibilité ou un bonjour.",
-      "contact.accessBrief": "Brief de projet",
-      "contact.accessBriefDesc": "Vous avez déjà des dates, des références et une idée claire ? Remplissez un brief détaillé pour un devis plus précis.",
+      "contact.chooserTitle": "De quoi avez-vous besoin ?",
+      "contact.choiceQuickTitle": "Premier contact",
+      "contact.choiceQuickDesc": "Demandes rapides, disponibilité ou un bonjour.",
+      "contact.choiceBriefTitle": "Brief de projet",
+      "contact.choiceBriefDesc": "Dates, références et idée claire pour préparer un devis.",
+      "contact.changeOption": "Changer d’option",
+      "contact.briefCta": "Aller au brief →",
       "contact.formTitle": "ÉCRIVEZ-MOI",
       "contact.formName": "Nom",
       "contact.formEmail": "E-MAIL",
@@ -1053,11 +1057,13 @@
       "contact.emailLabel": "EMAIL",
       "contact.phoneLabel": "PHONE",
       "contact.copy": "COPY",
-      "contact.accessLabel": "Ways to contact",
-      "contact.accessPrimary": "First contact",
-      "contact.accessPrimaryDesc": "For quick enquiries, availability or a hello.",
-      "contact.accessBrief": "Project brief",
-      "contact.accessBriefDesc": "Already have dates, references and a clear idea? Fill in a detailed brief for a more accurate quote.",
+      "contact.chooserTitle": "What do you need?",
+      "contact.choiceQuickTitle": "First contact",
+      "contact.choiceQuickDesc": "Quick enquiries, availability or a hello.",
+      "contact.choiceBriefTitle": "Project brief",
+      "contact.choiceBriefDesc": "Dates, references and a clear idea to prepare a quote.",
+      "contact.changeOption": "Change option",
+      "contact.briefCta": "Go to the brief →",
       "contact.formTitle": "WRITE TO ME",
       "contact.formName": "Name",
       "contact.formEmail": "EMAIL",
@@ -2591,6 +2597,73 @@
           setSubmitting(false);
         });
     });
+  })();
+
+  /* Selector de camino en Contacto */
+  (function setupContactChooser() {
+    var chooser = document.getElementById("contactChooser");
+    var quickPanel = document.getElementById("contactQuick");
+    var briefPanel = document.getElementById("contactBrief");
+    if (!chooser || !quickPanel || !briefPanel) return;
+
+    var buttons = chooser.querySelectorAll("[data-contact-choice]");
+    var resets = document.querySelectorAll("[data-contact-reset]");
+    var firstField = document.getElementById("contactName");
+    var briefTitle = document.getElementById("contactBriefTitle");
+    var reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var lastChoice = null;
+
+    function focusElement(element) {
+      if (!element) return;
+      if (typeof element.focus === "function") element.focus({ preventScroll: true });
+      if (typeof element.scrollIntoView === "function") {
+        element.scrollIntoView({
+          behavior: reduceMotion && reduceMotion.matches ? "auto" : "smooth",
+          block: "start"
+        });
+      }
+    }
+
+    function setExpanded(active) {
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].setAttribute("aria-expanded", String(buttons[i] === active));
+      }
+    }
+
+    function show(choice, trigger) {
+      lastChoice = trigger;
+      chooser.hidden = true;
+      quickPanel.hidden = choice !== "quick";
+      briefPanel.hidden = choice !== "brief";
+      setExpanded(trigger);
+      if (choice === "quick") focusElement(firstField);
+      else focusElement(briefTitle);
+    }
+
+    function reset() {
+      quickPanel.hidden = true;
+      briefPanel.hidden = true;
+      chooser.hidden = false;
+      setExpanded(null);
+      focusElement(lastChoice || buttons[0]);
+    }
+
+    for (var b = 0; b < buttons.length; b++) {
+      buttons[b].addEventListener("click", function () {
+        show(this.getAttribute("data-contact-choice"), this);
+      });
+    }
+    for (var r = 0; r < resets.length; r++) {
+      resets[r].addEventListener("click", reset);
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      if (quickPanel.hidden && briefPanel.hidden) return;
+      reset();
+    });
+
+    setExpanded(null);
   })();
 
   /* Reproductor nativo inline con controles personalizados */

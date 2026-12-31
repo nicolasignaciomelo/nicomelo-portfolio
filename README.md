@@ -24,7 +24,7 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `musica.html` | Categoría Música: tarjetas de Míniver — Noche Abismal, No es la vida que esperabas — Rodricc, Esta noche — Carolina Donati y Brooks Neria — Telluride enlazadas a sus fichas. |
 | `branded-content.html` | Categoría Publicidad: bloques Comerciales (Cerveza Patanel y Cerveza Ámbar), Moda (Scarlette Bonnie y Dani Novoa — Fashion Film) y Branded Content (Richard Gere — ONU-Hábitat, Savida y Melo's — Micro documental). |
 | `publi.html` | Redirección legacy a `branded-content.html` para no romper enlaces antiguos. |
-| `contacto.html` | Contacto en dos columnas: imagen + datos a la izquierda; bio + formulario a la derecha. Incluye copiado del email y formulario con FormSubmit. |
+| `contacto.html` | Contacto en dos columnas: imagen + datos a la izquierda; bio + selector de camino a la derecha. El selector muestra el formulario rápido o el acceso al brief; FormSubmit y privacidad se mantienen. |
 | `brief.html` | Formulario brief: `noindex, nofollow`, accesible desde Contacto y fuera del menú principal y del sitemap. |
 | `brief-9f3k2x.html` | Redirección legacy a `brief.html` para enlaces antiguos. |
 | `assets/brief-form.js` | Lógica del brief: validación, PDF con jsPDF y envío con EmailJS. |
