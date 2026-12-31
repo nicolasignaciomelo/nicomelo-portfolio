@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es" data-page="brief">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brief de proyecto — Nicolás Melo</title>
+  <meta name="description" content="Formulario para preparar el brief de un proyecto.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%23050505'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='27'%20fill='none'%20stroke='%23f5f5f2'%20stroke-width='1.5'/%3E%3Ctext%20x='32'%20y='39'%20font-family='Helvetica,Arial,sans-serif'%20font-size='20'%20letter-spacing='2'%20fill='%23f5f5f2'%20text-anchor='middle'%3ENM%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css?v=14">
+  <script src="assets/app.js?v=14" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" defer></script>
+  <script src="assets/brief-form.js?v=2" defer></script>
+</head>
+<body id="top" class="subpage no-hero">
+  <a class="skip-link" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Nico Melo — DOP / director de fotografía — inicio" data-i18n-aria-label="brand.home">
+        <span class="brand__name">NICO MELO</span>
+        <span class="brand__rule" aria-hidden="true">·</span>
+        <span class="brand__role" data-i18n="brand.role">DOP / DIRECTOR DE FOTOGRAFÍA</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Principal" data-i18n-aria-label="nav.label">
+        <a href="showreel.html" data-i18n="nav.showreel">SHOWREEL</a>
+        <a href="narrativa.html" data-i18n="nav.narrativa">NARRATIVE</a>
+        <a href="musica.html" data-i18n="nav.music">MÚSICA</a>
+        <a href="branded-content.html" data-i18n="nav.branded">PUBLICIDAD</a>
+        <a href="contacto.html" data-i18n="nav.contact">CONTACTO</a>
+      </nav>
+
+      <div class="site-header__tools">
+        <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria-label="lang.label">
+          <button type="button" data-lang-btn="es" aria-pressed="true" lang="es">ES</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-lang-btn="fr" aria-pressed="false" lang="fr">FR</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <div class="lang-compact" data-lang-compact>
+          <button class="lang-compact__toggle" type="button" data-lang-toggle aria-expanded="false" aria-controls="mobileLangOptions" aria-label="Cambiar idioma (ES)">
+            <span class="lang-compact__current" data-lang-current>ES</span>
+          </button>
+          <div class="lang-compact__menu" id="mobileLangOptions" role="group" aria-label="Idioma" data-i18n-aria-label="lang.label" hidden>
+            <button type="button" data-lang-btn="es" aria-pressed="true" lang="es" aria-label="Español">ES</button>
+            <button type="button" data-lang-btn="fr" aria-pressed="false" lang="fr" aria-label="Français">FR</button>
+            <button type="button" data-lang-btn="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+          </div>
+        </div>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú" data-i18n-aria-label="menu.open">
+          <span class="menu-toggle__icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menú" data-i18n-aria-label="menu.label" hidden>
+    <div class="container mobile-menu__top">
+      <a class="brand" href="index.html" data-menu-link>
+        <span class="brand__name">NICO MELO</span>
+        <span class="brand__rule" aria-hidden="true">·</span>
+        <span class="brand__role" data-i18n="brand.role">DOP / DIRECTOR DE FOTOGRAFÍA</span>
+      </a>
+      <button class="menu-close" type="button" data-menu-close data-i18n="menu.close">CERRAR</button>
+    </div>
+    <nav class="container mobile-menu__nav" aria-label="Principal" data-i18n-aria-label="nav.label">
+      <a href="showreel.html" data-i18n="nav.showreel" data-menu-link>SHOWREEL</a>
+      <a href="narrativa.html" data-i18n="nav.narrativa" data-menu-link>NARRATIVE</a>
+      <a href="musica.html" data-i18n="nav.music" data-menu-link>MÚSICA</a>
+      <a href="branded-content.html" data-i18n="nav.branded" data-menu-link>PUBLICIDAD</a>
+      <a href="contacto.html" data-i18n="nav.contact" data-menu-link>CONTACTO</a>
+    </nav>
+    <div class="container mobile-menu__bottom">
+      <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria-label="lang.label">
+        <button type="button" data-lang-btn="es" aria-pressed="true" lang="es">ES</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-lang-btn="fr" aria-pressed="false" lang="fr">FR</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="contenido">
+    <section class="section page" aria-labelledby="brief-title">
+      <div class="container">
+        <header class="page-head">
+          <p class="eyebrow">BRIEF</p>
+          <h1 class="project-title" id="brief-title" data-i18n="brief.title">Brief de proyecto</h1>
+          <p class="page-desc" data-i18n="brief.intro">Cuéntame lo que necesitas para preparar el brief de tu proyecto.</p>
+        </header>
+
+        <form class="contact-form" id="briefForm" novalidate aria-labelledby="briefFormTitle">
+          <h2 class="eyebrow" id="briefFormTitle" data-i18n="brief.formTitle">DETALLES DEL PROYECTO</h2>
+          <div class="contact-form__grid">
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="briefNameCompany" data-i18n="brief.nameCompany">Nombre y empresa</label>
+              <input class="contact-form__input" id="briefNameCompany" name="name_company" type="text" autocomplete="name" placeholder="Tu nombre o empresa" data-i18n-placeholder="brief.nameCompanyPlaceholder" required>
+            </div>
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="briefEmail" data-i18n="brief.email">Email de contacto</label>
+              <input class="contact-form__input" id="briefEmail" name="email" type="email" autocomplete="email" placeholder="tu@email.com" data-i18n-placeholder="brief.emailPlaceholder" required>
+            </div>
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="briefProjectType" data-i18n="brief.projectType">Tipo de proyecto</label>
+              <select class="contact-form__select" id="briefProjectType" name="project_type" autocomplete="off" required>
+                <option value="" data-i18n="brief.projectPlaceholder">Selecciona una opción</option>
+                <option value="Cortometraje" data-i18n="contact.formProjectShortfilm">Cortometraje</option>
+                <option value="Videoclip" data-i18n="contact.formProjectMusicVideo">Videoclip</option>
+                <option value="Fashion film" data-i18n="contact.formProjectFashion">Fashion film</option>
+                <option value="Publicidad" data-i18n="contact.formProjectAdvertising">Publicidad</option>
+                <option value="Branded content" data-i18n="brief.projectBranded">Branded content</option>
+                <option value="Otro" data-i18n="contact.formProjectOther">Otro</option>
+              </select>
+            </div>
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="briefBudget" data-i18n="brief.budget">Presupuesto orientativo (opcional)</label>
+              <input class="contact-form__input" id="briefBudget" name="budget" type="text" autocomplete="off" placeholder="Ej. 3.000 €" data-i18n-placeholder="brief.budgetPlaceholder">
+            </div>
+            <div class="contact-form__field contact-form__field--full">
+              <label class="contact-form__label" for="briefDescription" data-i18n="brief.description">Descripción del proyecto</label>
+              <textarea class="contact-form__textarea" id="briefDescription" name="description" rows="7" placeholder="Cuéntame qué necesitas…" data-i18n-placeholder="brief.descriptionPlaceholder" required></textarea>
+            </div>
+            <div class="contact-form__field contact-form__field--full">
+              <label class="contact-form__label" for="briefReferences" data-i18n="brief.references">Referencias visuales o enlaces</label>
+              <textarea class="contact-form__textarea" id="briefReferences" name="references" rows="4" placeholder="Enlaces, referencias, moodboard…" data-i18n-placeholder="brief.referencesPlaceholder" required></textarea>
+            </div>
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="briefShootDates" data-i18n="brief.shootDates">Fechas estimadas de rodaje</label>
+              <input class="contact-form__input" id="briefShootDates" name="shoot_dates" type="text" autocomplete="off" placeholder="Ej. marzo 2026, 2 días" data-i18n-placeholder="brief.shootDatesPlaceholder" required>
+            </div>
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="briefLocation" data-i18n="brief.location">Localización prevista</label>
+              <input class="contact-form__input" id="briefLocation" name="location" type="text" autocomplete="off" placeholder="Madrid, Barcelona…" data-i18n-placeholder="brief.locationPlaceholder" required>
+            </div>
+          </div>
+
+          <div class="contact-form__honey" aria-hidden="true">
+            <label for="briefGotcha">No completar</label>
+            <input id="briefGotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <label class="contact-form__privacy" for="briefPrivacy">
+            <input class="contact-form__checkbox" id="briefPrivacy" name="privacy" type="checkbox" required>
+            <span><span data-i18n="contact.formPrivacyPrefix">He leído y acepto la </span><a href="politica-privacidad.html" data-i18n="contact.formPrivacyLink">política de privacidad</a>.</span>
+          </label>
+
+          <div class="contact-form__actions">
+            <button class="contact-form__submit" id="briefSubmit" type="submit"><span data-i18n="brief.submit">ENVIAR BRIEF</span></button>
+            <button class="contact-form__submit" id="briefDownload" type="button"><span data-i18n="brief.download">DESCARGAR PDF</span></button>
+            <p class="contact-form__status" id="briefStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+
+          <div class="brief-form__templates" hidden aria-hidden="true">
+            <span data-i18n="brief.sending"></span>
+            <span data-i18n="brief.success"></span>
+            <span data-i18n="brief.error"></span>
+            <span data-i18n="brief.config"></span>
+            <span data-i18n="brief.pdfError"></span>
+            <span data-i18n="contact.formInvalid"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__links">
+        <a href="mailto:nicolasignacio.melo@gmail.com">EMAIL</a>
+        <a href="https://www.instagram.com/soyelmelo_/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+        <a href="https://www.linkedin.com/in/nicol%C3%A1s-ignacio-melo-04525894/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+        <a href="aviso-legal.html" data-i18n="footer.legal">Aviso legal</a>
+        <a href="politica-privacidad.html" data-i18n="footer.privacy">Privacidad</a>
+        <a href="politica-cookies.html" data-i18n="footer.cookies">Cookies</a>
+      </div>
+      <p class="site-footer__copy">© 2026 Nicolás Melo</p>
+    </div>
+  </footer>
+
+
+  <a href="#top" class="back-to-top" aria-label="Volver arriba" data-i18n-aria-label="backToTop">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </a>
+
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d313039e20374446ac3fe36c6a2b6806"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

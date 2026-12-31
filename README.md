@@ -25,7 +25,8 @@ Portafolio estático multipágina de Nicolás Melo, director de fotografía. Hom
 | `branded-content.html` | Categoría Publicidad: bloques Comerciales (Cerveza Patanel y Cerveza Ámbar), Moda (Scarlette Bonnie y Dani Novoa — Fashion Film) y Branded Content (Richard Gere — ONU-Hábitat, Savida y Melo's — Micro documental). |
 | `publi.html` | Redirección legacy a `branded-content.html` para no romper enlaces antiguos. |
 | `contacto.html` | Contacto en dos columnas: imagen + datos a la izquierda; bio + formulario a la derecha. Incluye copiado del email y formulario con FormSubmit. |
-| `brief-9f3k2x.html` | Formulario brief oculto: `noindex, nofollow`, fuera del menú y del sitemap; envía un PDF por EmailJS. |
+| `brief.html` | Formulario brief: `noindex, nofollow`, accesible desde Contacto y fuera del menú principal y del sitemap. |
+| `brief-9f3k2x.html` | Redirección legacy a `brief.html` para enlaces antiguos. |
 | `assets/brief-form.js` | Lógica del brief: validación, PDF con jsPDF y envío con EmailJS. |
 | `aviso-legal.html` | Aviso legal: titular, contacto, carácter de portfolio, propiedad intelectual y enlaces. |
 | `politica-privacidad.html` | Política de privacidad: responsable, formulario de contacto, FormSubmit, base jurídica, destinatarios, transferencias, conservación, derechos y AEPD. |
@@ -168,11 +169,11 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - Los estados de carga, éxito y error se muestran en la propia página y están traducidos en ES/FR/EN.
 - FormSubmit no añade cookies. El formulario no almacena los datos en una base de datos propia.
 
-## Brief oculto (EmailJS + PDF)
+## Brief de proyecto (EmailJS + PDF)
 
-- **URL:** https://nicomelo.com/brief-9f3k2x.html
-- La página lleva `meta robots="noindex, nofollow"`, no está enlazada en la navegación y no se incluye en `sitemap.xml`. Mantiene cabecera sólida y footer.
-- Archivos: `brief-9f3k2x.html` y `assets/brief-form.js`.
+- **URL:** https://nicomelo.com/brief.html
+- La página lleva `meta robots="noindex, nofollow"`, no está en el menú principal ni en `sitemap.xml`, y se accede desde las tarjetas de Contacto. Mantiene cabecera sólida y footer. La antigua URL `brief-9f3k2x.html` redirige a `brief.html`.
+- Archivos: `brief.html`, `brief-9f3k2x.html` (redirección legacy) y `assets/brief-form.js`.
 - El formulario genera un PDF en el cliente con jsPDF. El PDF usa Helvetica estándar, texto nativo, compresión y no incrusta imágenes ni capturas; las referencias se incluyen como texto. En la prueba de humo ocupó unos 4 KB y una página A4. El resumen también viaja en el cuerpo del correo.
 - Campos obligatorios: nombre y empresa, email, tipo de proyecto, descripción, referencias, fechas, localización y política de privacidad. El presupuesto es opcional y el honeypot es `_gotcha`.
 - El envío a EmailJS no adjunta PDF: envía `summary` (resumen breve) y `brief_text` (todos los campos ordenados). El PDF de jsPDF se genera solo bajo demanda con el botón «Descargar PDF» y se guarda localmente; no se envía.
@@ -191,7 +192,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 
 **Plan de EmailJS:** el envío es solo texto, sin adjuntos, así que el plan gratuito es suficiente. La cuenta gratuita limita cada petición a 50 KB y permite 200 peticiones al mes; el brief de texto queda muy por debajo.
 
-**Privacidad:** la política de privacidad ya recoge el formulario de brief, EmailJS y el envío del contenido en el cuerpo del correo, además de FormSubmit para el formulario de contacto. La página se mantiene oculta, pero `README.md` también se sirve públicamente en GitHub Pages.
+**Privacidad:** la política de privacidad ya recoge el formulario de brief, EmailJS y el envío del contenido en el cuerpo del correo, además de FormSubmit para el formulario de contacto. La página sigue siendo noindex y no está en el menú principal ni en el sitemap, pero `README.md` también se sirve públicamente en GitHub Pages.
 
 ## Instagram en la Home
 - La sección aparece después del CTA «Hablemos / Rodemos» y antes del footer. Tiene la etiqueta pequeña «Últimas publicaciones», un carrusel horizontal de 7 imágenes con `scroll-snap`, botones «‹ / ›», contador `01 / 07`, soporte de teclado (flechas izquierda/derecha, Inicio y Fin) y el enlace «Ver más en Instagram».
