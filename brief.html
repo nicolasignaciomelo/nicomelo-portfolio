@@ -10,8 +10,8 @@
   <meta name="theme-color" content="#050505">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%23050505'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='27'%20fill='none'%20stroke='%23f5f5f2'%20stroke-width='1.5'/%3E%3Ctext%20x='32'%20y='39'%20font-family='Helvetica,Arial,sans-serif'%20font-size='20'%20letter-spacing='2'%20fill='%23f5f5f2'%20text-anchor='middle'%3ENM%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/styles.css?v=14">
-  <script src="assets/app.js?v=14" defer></script>
+  <link rel="stylesheet" href="assets/styles.css?v=16">
+  <script src="assets/app.js?v=16" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" defer></script>
   <script src="assets/brief-form.js?v=2" defer></script>
@@ -88,12 +88,13 @@
   </div>
 
   <main id="contenido">
-    <section class="section page" aria-labelledby="brief-title">
+    <section class="section page brief-page" aria-labelledby="brief-title">
       <div class="container">
+        <a class="back-link" href="contacto.html"><span aria-hidden="true">←</span> <span data-i18n="brief.backToContact">Volver a contacto</span></a>
         <header class="page-head">
           <p class="eyebrow">BRIEF</p>
           <h1 class="project-title" id="brief-title" data-i18n="brief.title">Brief de proyecto</h1>
-          <p class="page-desc" data-i18n="brief.intro">Cuéntame lo que necesitas para preparar el brief de tu proyecto.</p>
+          <p class="page-desc" data-i18n="brief.intro">Para preparar un presupuesto más preciso, cuéntame fechas, referencias y necesidades del proyecto.</p>
         </header>
 
         <form class="contact-form" id="briefForm" novalidate aria-labelledby="briefFormTitle">
@@ -166,6 +167,7 @@
             <span data-i18n="contact.formInvalid"></span>
           </div>
         </form>
+        <p class="brief-signature" data-i18n="brief.signature">Nicolás Melo — Director de fotografía, Madrid</p>
       </div>
     </section>
   </main>
