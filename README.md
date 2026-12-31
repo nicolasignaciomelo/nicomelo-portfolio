@@ -169,14 +169,15 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - Los estados de carga, éxito y error se muestran en la propia página y están traducidos en ES/FR/EN.
 - FormSubmit no añade cookies. El formulario no almacena los datos en una base de datos propia.
 
-## Brief de proyecto (EmailJS + PDF)
+## Brief de proyecto (EmailJS + PDF en R2)
 
 - **URL:** https://nicomelo.com/brief.html
 - La página lleva `meta robots="noindex, nofollow"`, no está en el menú principal ni en `sitemap.xml`, y se accede desde las tarjetas de Contacto. Mantiene cabecera sólida y footer. La antigua URL `brief-9f3k2x.html` redirige a `brief.html`.
 - Archivos: `brief.html`, `brief-9f3k2x.html` (redirección legacy) y `assets/brief-form.js`.
-- El formulario genera un PDF en el cliente con jsPDF. El PDF usa Helvetica estándar, texto nativo, compresión y no incrusta imágenes ni capturas; las referencias se incluyen como texto. En la prueba de humo ocupó unos 4 KB y una página A4. El resumen también viaja en el cuerpo del correo.
+- El formulario genera un PDF en el cliente con jsPDF. El PDF usa Helvetica estándar, texto nativo, compresión y no incrusta imágenes ni capturas; las referencias se incluyen como texto. En la prueba de humo ocupó unos 4 KB y una página A4.
+- Al enviar, el PDF se sube con `fetch` a `BRIEF_UPLOAD_URL` (`https://brief.nicomelo.com/upload`, Worker de Cloudflare) y la URL pública devuelta viaja en `brief_pdf_url`. El botón «Descargar PDF» sigue disponible para una copia local opcional y no depende de la subida.
 - Campos obligatorios: nombre y empresa, email, tipo de proyecto, descripción, referencias, fechas, localización y política de privacidad. El presupuesto es opcional y el honeypot es `_gotcha`.
-- El envío a EmailJS no adjunta PDF: envía `summary` (resumen breve) y `brief_text` (todos los campos ordenados). El PDF de jsPDF se genera solo bajo demanda con el botón «Descargar PDF» y se guarda localmente; no se envía.
+- El envío a EmailJS no adjunta PDF: envía `summary` (resumen breve), `brief_text` (todos los campos ordenados) y `brief_pdf_url` (enlace al PDF en R2). Si falla la subida del PDF, el formulario muestra un error y no envía el brief.
 
 ### Configurar EmailJS
 
@@ -185,14 +186,92 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
    - **To Email:** `nicolasignacio.melo@gmail.com`
    - **Subject:** `{{subject}}`
    - **Reply To:** `{{from_email}}`
-   - **Body:** `{{brief_text}}` (texto completo). También se envía `{{summary}}` como resumen breve y `{{from_email}}` para Reply To.
+   - **Body:** `{{brief_text}}` (texto completo) y `PDF: {{brief_pdf_url}}` (enlace al PDF en R2). También se envía `{{summary}}` como resumen breve y `{{from_email}}` para Reply To.
 3. Copiar la **Public Key** desde **Account → General**.
 4. Las credenciales de EmailJS (`SERVICE_ID`, `TEMPLATE_ID` y `PUBLIC_KEY`) están configuradas en `assets/brief-form.js`. La public key es pública por diseño; no hay claves privadas en el repositorio.
 5. Probar el formulario. El botón no envía si faltan claves: mostrará el aviso de configuración pendiente.
 
-**Plan de EmailJS:** el envío es solo texto, sin adjuntos, así que el plan gratuito es suficiente. La cuenta gratuita limita cada petición a 50 KB y permite 200 peticiones al mes; el brief de texto queda muy por debajo.
+### Configurar el Worker de subida en Cloudflare
 
-**Privacidad:** la política de privacidad ya recoge el formulario de brief, EmailJS y el envío del contenido en el cuerpo del correo, además de FormSubmit para el formulario de contacto. La página sigue siendo noindex y no está en el menú principal ni en el sitemap, pero `README.md` también se sirve públicamente en GitHub Pages.
+`assets/brief-form.js` usa `BRIEF_UPLOAD_URL = "https://brief.nicomelo.com/upload"`. Hay que confirmar que el Worker está desplegado y que la URL coincide.
+
+1. Crear un bucket R2 llamado `briefs` y habilitar su acceso público mediante `r2.dev` o un dominio público de Cloudflare. El bucket raíz del ejemplo es `https://pub-51c9199f03a24ca8a08aa63f84f72d41.r2.dev`.
+2. Crear un Worker, vincular el bucket con el binding `BRIEFS` y definir la variable `PUBLIC_BUCKET_URL` con la URL pública del bucket.
+3. Publicar el Worker en el dominio personalizado `brief.nicomelo.com` y comprobar que responde en `/upload`. Esta URL debe coincidir con `BRIEF_UPLOAD_URL` en `assets/brief-form.js`.
+4. El Worker acepta `multipart/form-data` con el campo `file`, valida que sea un PDF y que no supere 500 KB, guarda el archivo en `briefs/brief-<uuid>.pdf` y devuelve `{ "url": "..." }`.
+
+Código mínimo del Worker:
+
+```js
+export default {
+  async fetch(request, env) {
+    const allowedOrigin = "https://nicomelo.com";
+    const cors = {
+      "Access-Control-Allow-Origin": allowedOrigin,
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Vary": "Origin"
+    };
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: cors });
+    }
+    if (request.method !== "POST" || new URL(request.url).pathname !== "/upload") {
+      return Response.json({ error: "Not found" }, { status: 404, headers: cors });
+    }
+    if (request.headers.get("Origin") !== allowedOrigin) {
+      return Response.json({ error: "Forbidden" }, { status: 403, headers: cors });
+    }
+
+    const contentType = request.headers.get("Content-Type") || "";
+    if (!contentType.includes("multipart/form-data")) {
+      return Response.json({ error: "Expected multipart/form-data" }, { status: 415, headers: cors });
+    }
+
+    const form = await request.formData();
+    const file = form.get("file");
+    if (!(file instanceof File) || file.type !== "application/pdf") {
+      return Response.json({ error: "Missing PDF" }, { status: 400, headers: cors });
+    }
+    if (file.size > 500 * 1024) {
+      return Response.json({ error: "PDF too large" }, { status: 413, headers: cors });
+    }
+
+    const key = `briefs/brief-${crypto.randomUUID()}.pdf`;
+    await env.BRIEFS.put(key, await file.arrayBuffer(), {
+      httpMetadata: {
+        contentType: "application/pdf",
+        contentDisposition: 'inline; filename="brief.pdf"',
+        cacheControl: "public, max-age=31536000, immutable"
+      }
+    });
+
+    const base = env.PUBLIC_BUCKET_URL.replace(/\/$/, "");
+    return Response.json({ url: `${base}/${key}` }, { headers: cors });
+  }
+};
+```
+
+`wrangler.toml` mínimo:
+
+```toml
+name = "brief-upload"
+main = "src/index.js"
+compatibility_date = "2026-12-31"
+
+[[r2_buckets]]
+binding = "BRIEFS"
+bucket_name = "briefs"
+
+[vars]
+PUBLIC_BUCKET_URL = "https://pub-51c9199f03a24ca8a08aa63f84f72d41.r2.dev"
+```
+
+Después: `npx wrangler deploy`. La comprobación de `Origin` no sustituye a una autenticación; si el Worker se usa masivamente, conviene añadir un token o Turnstile y una política de retención en R2. Las URLs de los PDFs son públicas y contienen un UUID aleatorio.
+
+**Plan de EmailJS:** el envío es solo texto y un enlace, sin adjuntos, así que el plan gratuito es suficiente. La cuenta gratuita limita cada petición a 50 KB y permite 200 peticiones al mes; el brief de texto y la URL quedan muy por debajo.
+
+**Privacidad:** la política de privacidad recoge el formulario de brief, EmailJS, la subida del PDF a Cloudflare R2 y el envío del enlace en el correo, además de FormSubmit para el formulario de contacto. La página sigue siendo noindex y no está en el menú principal ni en el sitemap, pero `README.md` también se sirve públicamente en GitHub Pages.
 
 ## Instagram en la Home
 - La sección aparece después del CTA «Hablemos / Rodemos» y antes del footer. Tiene la etiqueta pequeña «Últimas publicaciones», un carrusel horizontal de 7 imágenes con `scroll-snap`, botones «‹ / ›», contador `01 / 07`, soporte de teclado (flechas izquierda/derecha, Inicio y Fin) y el enlace «Ver más en Instagram».

@@ -7,6 +7,8 @@
     TEMPLATE_ID: "template_3dytn6i",
     PUBLIC_KEY: "YWUZ6WAtgcUJkwCB_"
   };
+  /* URL del Worker que sube el PDF a R2. Confirmar que está desplegado. */
+  var BRIEF_UPLOAD_URL = "https://brief.nicomelo.com/upload";
 
   var form = document.getElementById("briefForm");
   if (!form) return;
@@ -109,6 +111,23 @@
   function fileStamp(date) {
     function pad(value) { return value < 10 ? "0" + value : String(value); }
     return date.getFullYear() + pad(date.getMonth() + 1) + pad(date.getDate()) + "-" + pad(date.getHours()) + pad(date.getMinutes());
+  }
+
+  function uploadPdf(pdf) {
+    var formData = new FormData();
+    formData.append("file", new Blob([pdf.doc.output("arraybuffer")], { type: "application/pdf" }), pdf.filename);
+    return fetch(BRIEF_UPLOAD_URL, {
+      method: "POST",
+      body: formData
+    }).then(function (response) {
+      if (!response.ok) throw new Error("upload");
+      return response.json();
+    }).then(function (result) {
+      if (!result || typeof result.url !== "string" || !/^https:\/\//.test(result.url)) {
+        throw new Error("upload");
+      }
+      return result.url;
+    });
   }
 
   function collect() {
@@ -323,27 +342,42 @@
       setStatus("brief.error", "error");
       return;
     }
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      setStatus("brief.pdfError", "error");
+      return;
+    }
 
     var data = collect();
-    var dateText = formatDateTime(data.submittedAt);
-    var params = {
-      subject: "Brief de proyecto — " + data.nameCompany,
-      from_email: data.email,
-      summary: buildSummary(data, dateText),
-      brief_text: buildBriefText(data, dateText)
-    };
+    var pdf;
+    try {
+      pdf = buildPdf(data);
+    } catch (error) {
+      setStatus("brief.pdfError", "error");
+      return;
+    }
 
     setSubmitting(true);
     setStatus("brief.sending", "pending");
 
-    window.emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, params, {
-      publicKey: EMAILJS_CONFIG.PUBLIC_KEY
-    }).then(function () {
-      form.reset();
-      for (var i = 0; i < editable.length; i++) clearInvalid(editable[i]);
-      setStatus("brief.success", "success");
-    }).catch(function () {
-      setStatus("brief.error", "error");
+    uploadPdf(pdf).then(function (pdfUrl) {
+      var params = {
+        subject: "Brief de proyecto — " + data.nameCompany,
+        from_email: data.email,
+        summary: buildSummary(data, pdf.dateText),
+        brief_text: buildBriefText(data, pdf.dateText),
+        brief_pdf_url: pdfUrl
+      };
+      return window.emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, params, {
+        publicKey: EMAILJS_CONFIG.PUBLIC_KEY
+      }).then(function () {
+        form.reset();
+        for (var i = 0; i < editable.length; i++) clearInvalid(editable[i]);
+        setStatus("brief.success", "success");
+      }, function () {
+        setStatus("brief.error", "error");
+      });
+    }, function () {
+      setStatus("brief.uploadError", "error");
     }).then(function () {
       setSubmitting(false);
     });
