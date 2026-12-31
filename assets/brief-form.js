@@ -1,11 +1,11 @@
 (function () {
   "use strict";
 
-  /* Credenciales de EmailJS. Sustituye estos placeholders en el README. */
+  /* Credenciales de EmailJS para el envío del brief. La public key es pública por diseño. */
   var EMAILJS_CONFIG = {
-    SERVICE_ID: "YOUR_EMAILJS_SERVICE_ID",
-    TEMPLATE_ID: "YOUR_EMAILJS_TEMPLATE_ID",
-    PUBLIC_KEY: "YOUR_EMAILJS_PUBLIC_KEY"
+    SERVICE_ID: "service_qp4hzh2",
+    TEMPLATE_ID: "template_3dytn6i",
+    PUBLIC_KEY: "YWUZ6WAtgcUJkwCB_"
   };
 
   var form = document.getElementById("briefForm");

@@ -187,7 +187,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
    - **Reply To:** `{{from_email}}`
    - **Body:** `{{brief_text}}` (texto completo). También se envía `{{summary}}` como resumen breve y `{{from_email}}` para Reply To.
 3. Copiar la **Public Key** desde **Account → General**.
-4. Pegar las tres claves en `assets/brief-form.js`, sustituyendo los placeholders `YOUR_EMAILJS_SERVICE_ID`, `YOUR_EMAILJS_TEMPLATE_ID` y `YOUR_EMAILJS_PUBLIC_KEY`. No hay credenciales reales en el repositorio.
+4. Las credenciales de EmailJS (`SERVICE_ID`, `TEMPLATE_ID` y `PUBLIC_KEY`) están configuradas en `assets/brief-form.js`. La public key es pública por diseño; no hay claves privadas en el repositorio.
 5. Probar el formulario. El botón no envía si faltan claves: mostrará el aviso de configuración pendiente.
 
 **Plan de EmailJS:** el envío es solo texto, sin adjuntos, así que el plan gratuito es suficiente. La cuenta gratuita limita cada petición a 50 KB y permite 200 peticiones al mes; el brief de texto queda muy por debajo.
