@@ -7,8 +7,8 @@
     TEMPLATE_ID: "template_3dytn6i",
     PUBLIC_KEY: "YWUZ6WAtgcUJkwCB_"
   };
-  /* URL del Worker que sube el PDF a R2. Confirmar que está desplegado. */
-  var BRIEF_UPLOAD_URL = "https://brief.nicomelo.com/upload";
+  /* Worker desplegado en Cloudflare con el binding TU_BUCKET al bucket R2 webnicomelo. */
+  var BRIEF_UPLOAD_URL = "https://brief-uploader.nicolasignacio-melo.workers.dev";
 
   var form = document.getElementById("briefForm");
   if (!form) return;

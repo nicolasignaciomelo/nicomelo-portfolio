@@ -175,7 +175,7 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 - La página lleva `meta robots="noindex, nofollow"`, no está en el menú principal ni en `sitemap.xml`, y se accede desde las tarjetas de Contacto. Mantiene cabecera sólida y footer. La antigua URL `brief-9f3k2x.html` redirige a `brief.html`.
 - Archivos: `brief.html`, `brief-9f3k2x.html` (redirección legacy) y `assets/brief-form.js`.
 - El formulario genera un PDF en el cliente con jsPDF. El PDF usa Helvetica estándar, texto nativo, compresión y no incrusta imágenes ni capturas; las referencias se incluyen como texto. En la prueba de humo ocupó unos 4 KB y una página A4.
-- Al enviar, el PDF se sube con `fetch` a `BRIEF_UPLOAD_URL` (`https://brief.nicomelo.com/upload`, Worker de Cloudflare) y la URL pública devuelta viaja en `brief_pdf_url`. El botón «Descargar PDF» sigue disponible para una copia local opcional y no depende de la subida.
+- Al enviar, el PDF se sube con `fetch` a `BRIEF_UPLOAD_URL` (`https://brief-uploader.nicolasignacio-melo.workers.dev`, Worker de Cloudflare) y la URL pública devuelta viaja en `brief_pdf_url`. El botón «Descargar PDF» sigue disponible para una copia local opcional y no depende de la subida.
 - Campos obligatorios: nombre y empresa, email, tipo de proyecto, descripción, referencias, fechas, localización y política de privacidad. El presupuesto es opcional y el honeypot es `_gotcha`.
 - El envío a EmailJS no adjunta PDF: envía `summary` (resumen breve), `brief_text` (todos los campos ordenados) y `brief_pdf_url` (enlace al PDF en R2). Si falla la subida del PDF, el formulario muestra un error y no envía el brief.
 
@@ -193,11 +193,11 @@ El loop actual del hero es `assets/showreel-loop.mp4` (12 s, H.264, 1080p, sin a
 
 ### Configurar el Worker de subida en Cloudflare
 
-`assets/brief-form.js` usa `BRIEF_UPLOAD_URL = "https://brief.nicomelo.com/upload"`. Hay que confirmar que el Worker está desplegado y que la URL coincide.
+`assets/brief-form.js` usa `BRIEF_UPLOAD_URL = "https://brief-uploader.nicolasignacio-melo.workers.dev"`. El Worker ya está desplegado con el binding `TU_BUCKET` al bucket R2 `webnicomelo`; la URL debe seguir coincidiendo con la del formulario.
 
-1. Crear un bucket R2 llamado `briefs` y habilitar su acceso público mediante `r2.dev` o un dominio público de Cloudflare. El bucket raíz del ejemplo es `https://pub-51c9199f03a24ca8a08aa63f84f72d41.r2.dev`.
-2. Crear un Worker, vincular el bucket con el binding `BRIEFS` y definir la variable `PUBLIC_BUCKET_URL` con la URL pública del bucket.
-3. Publicar el Worker en el dominio personalizado `brief.nicomelo.com` y comprobar que responde en `/upload`. Esta URL debe coincidir con `BRIEF_UPLOAD_URL` en `assets/brief-form.js`.
+1. El Worker usa el bucket R2 `webnicomelo`, con acceso público mediante `r2.dev` o un dominio público de Cloudflare. En el ejemplo, la URL pública del bucket es `https://pub-51c9199f03a24ca8a08aa63f84f72d41.r2.dev`.
+2. El Worker desplegado usa el binding `TU_BUCKET` y la variable `PUBLIC_BUCKET_URL` con la URL pública del bucket.
+3. El Worker está desplegado en `https://brief-uploader.nicolasignacio-melo.workers.dev` y acepta el POST en la raíz. Esta URL debe coincidir con `BRIEF_UPLOAD_URL` en `assets/brief-form.js`.
 4. El Worker acepta `multipart/form-data` con el campo `file`, valida que sea un PDF y que no supere 500 KB, guarda el archivo en `briefs/brief-<uuid>.pdf` y devuelve `{ "url": "..." }`.
 
 Código mínimo del Worker:
@@ -216,7 +216,7 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: cors });
     }
-    if (request.method !== "POST" || new URL(request.url).pathname !== "/upload") {
+    if (request.method !== "POST") {
       return Response.json({ error: "Not found" }, { status: 404, headers: cors });
     }
     if (request.headers.get("Origin") !== allowedOrigin) {
@@ -238,7 +238,7 @@ export default {
     }
 
     const key = `briefs/brief-${crypto.randomUUID()}.pdf`;
-    await env.BRIEFS.put(key, await file.arrayBuffer(), {
+    await env.TU_BUCKET.put(key, await file.arrayBuffer(), {
       httpMetadata: {
         contentType: "application/pdf",
         contentDisposition: 'inline; filename="brief.pdf"',
@@ -255,13 +255,13 @@ export default {
 `wrangler.toml` mínimo:
 
 ```toml
-name = "brief-upload"
+name = "brief-uploader"
 main = "src/index.js"
 compatibility_date = "2026-12-31"
 
 [[r2_buckets]]
-binding = "BRIEFS"
-bucket_name = "briefs"
+binding = "TU_BUCKET"
+bucket_name = "webnicomelo"
 
 [vars]
 PUBLIC_BUCKET_URL = "https://pub-51c9199f03a24ca8a08aa63f84f72d41.r2.dev"
